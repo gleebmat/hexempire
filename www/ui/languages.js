@@ -184,6 +184,30 @@ Leaving ends the match for everyone.|离开会结束所有玩家的对局。|छ
 const aliases={
   'create a lobby':'create lobby','join a lobby':'join lobby','find your rivals':'search for rivals','choose your daily path':'daily quests','spend royal gems':'royal gems','top lords':'hall of fame','make it your kingdom':'shop','enter a code':'room code','invite friends':'multiplayer','the council’s quests':'personal quests','all terrains':'all terrain','all resources':'all terrain','your kingdom':'your realm','standard match · no quests':'classic match','with personal quests':'with quests','a place at the council':'your council chamber','four rulers. one table.':'multiplayer','edit your guest profile':'your name','create your account':'create account','lord name':'your name','waiting for the council…':'choosing…','realm updated':'tile placed','the royal emporium':'shop'
 };
+addPhrases(`
+Auction · Build · Rule|竞拍 · 建造 · 统治|बोली · निर्माण · शासन|Puja · Construye · Gobierna|زايد · ابنِ · احكم|Enchérissez · Bâtissez · Régnez|দর দিন · গড়ুন · শাসন করুন|Dê lances · Construa · Governe|Торгуйтесь · Стройте · Правьте|Tawar · Bangun · Pimpin
+Password|密码|पासवर्ड|Contraseña|كلمة المرور|Mot de passe|পাসওয়ার্ড|Senha|Пароль|Kata sandi
+Password (6+ characters)|密码（至少6位）|पासवर्ड (कम से कम 6 अक्षर)|Contraseña (6 caracteres o más)|كلمة المرور (٦ أحرف فأكثر)|Mot de passe (6 caractères ou plus)|পাসওয়ার্ড (অন্তত ৬ অক্ষর)|Senha (6 caracteres ou mais)|Пароль (от 6 символов)|Kata sandi (minimal 6 karakter)
+Choose your emblem|选择徽章|अपना चिह्न चुनें|Elige tu emblema|اختر شعارك|Choisissez votre emblème|প্রতীক বাছুন|Escolha seu emblema|Выберите эмблему|Pilih lambang
+Original|原版|मूल|Original|الأصلي|D’origine|মূল|Original|Исходный|Asli
+Match menu|对局菜单|मैच मेनू|Menú de partida|قائمة المباراة|Menu de partie|ম্যাচ মেনু|Menu da partida|Меню матча|Menu laga
+No available quest|无可用任务|कोई अभियान नहीं|Sin misión disponible|لا توجد مهمة متاحة|Aucune quête disponible|কোনো অভিযান নেই|Sem missão disponível|Нет задания|Tidak ada misi
+No commission selected.|尚未选择任务。|कोई अभियान नहीं चुना।|No se ha elegido misión.|لم تُختر مهمة.|Aucune quête choisie.|কোনো অভিযান নেওয়া হয়নি।|Nenhuma missão escolhida.|Задание не выбрано.|Belum memilih misi.
+Online standings unavailable.|线上排名暂不可用。|ऑनलाइन रैंकिंग उपलब्ध नहीं है।|Clasificación en línea no disponible.|الترتيب عبر الإنترنت غير متاح.|Classement en ligne indisponible.|অনলাইন তালিকা এখন নেই।|Classificação online indisponível.|Сетевой рейтинг недоступен.|Peringkat daring tidak tersedia.
+Frontier Camp|边境营地|सीमांत शिविर|Campamento fronterizo|مخيم الحدود|Camp frontalier|সীমান্ত শিবির|Acampamento da fronteira|Пограничный лагерь|Perkemahan perbatasan
+Timber Outpost|林间哨所|वन चौकी|Puesto del bosque|مخفر الخشب|Avant-poste forestier|বনের চৌকি|Posto florestal|Лесная застава|Pos hutan
+Ironhold|铁堡|लौहगढ़|Fortaleza de hierro|حصن الحديد|Fort de fer|লৌহদুর্গ|Fortaleza de ferro|Железная крепость|Benteng besi
+Bronze Bastion|青铜堡垒|कांस्य गढ़|Bastión de bronce|معقل البرونز|Bastion de bronze|ব্রোঞ্জের দুর্গ|Bastião de bronze|Бронзовый бастион|Kubu perunggu
+Silver Citadel|白银要塞|रजत दुर्ग|Ciudadela de plata|قلعة الفضة|Citadelle d’argent|রুপোর কেল্লা|Cidadela de prata|Серебряная цитадель|Puri perak
+Golden Throne|黄金王座|स्वर्ण सिंहासन|Trono dorado|العرش الذهبي|Trône d’or|সোনার সিংহাসন|Trono dourado|Золотой трон|Takhta emas
+Unranked|未定级|बिना श्रेणी|Sin rango|بدون تصنيف|Sans rang|ক্রমহীন|Sem classificação|Без ранга|Tanpa peringkat
+Wooden|木级|काष्ठ|Madera|خشبي|Bois|কাঠ|Madeira|Дерево|Kayu
+Bronze|青铜|कांस्य|Bronce|برونزي|Bronze|ব্রোঞ্জ|Bronze|Бронза|Perunggu
+Silver|白银|रजत|Plata|فضي|Argent|রুপা|Prata|Серебро|Perak
+Workshop rules|工坊规则|कार्यशाला के नियम|Reglas del taller|قواعد الورشة|Règles de l’atelier|কর্মশালার নিয়ম|Regras da oficina|Правила мастерской|Aturan bengkel
+workshop.help|工坊算作每种相连资源的一块地。两块木材夹一座工坊可得 3 × 3 × 20 = 180 金。相邻工坊能延长资源组。每场有六块工坊。|कार्यशाला हर जुड़े संसाधन का एक हेक्स है। दो लकड़ी और बीच की कार्यशाला 3 × 3 × 20 = 180 देती हैं। जुड़ी कार्यशालाएँ समूह बढ़ाती हैं। हर मैच में छह हैं।|El taller cuenta como una ficha de cada recurso conectado. Madera, taller y madera dan 3 × 3 × 20 = 180. Los talleres contiguos amplían grupos. Hay seis por partida.|تُحسب الورشة خلية من كل مورد متصل بها. خشب وورشة وخشب يعطي ٣ × ٣ × ٢٠ = ١٨٠. تمدد الورش المتجاورة المجموعة. في كل مباراة ست ورش.|Un atelier compte pour chaque ressource connectée. Bois, atelier, bois donnent 3 × 3 × 20 = 180. Des ateliers voisins prolongent le groupe. Il y en a six par partie.|কর্মশালা প্রতিটি সংযুক্ত সম্পদের এক ঘর। কাঠ–কর্মশালা–কাঠ দেয় ৩ × ৩ × ২০ = ১৮০। পাশাপাশি কর্মশালা দল বাড়ায়। প্রতি ম্যাচে ছয়টি।|A oficina conta como um hexágono de cada recurso conectado. Madeira, oficina e madeira rendem 3 × 3 × 20 = 180. Oficinas vizinhas expandem o grupo. Há seis por partida.|Мастерская считается гексом каждого соединённого с ней ресурса. Древесина–мастерская–древесина дают 3 × 3 × 20 = 180. Соседние мастерские удлиняют группу. В матче их шесть.|Bengkel dihitung sebagai satu petak untuk setiap sumber daya yang terhubung. Kayu–bengkel–kayu memberi 3 × 3 × 20 = 180. Bengkel bersebelahan memperpanjang kelompok. Ada enam per laga.
+`);
+aliases[WORKSHOP_RULE.toLowerCase()]='workshop.help';
 for(const [id,entry] of Object.entries(guideCopy))aliases[entry[2].toLowerCase()]='intro.'+id;
 const objectives=new Map(QUEST_POOL.map(q=>[q.description,q]));
 const questTitles=new Map(QUEST_POOL.map(q=>[q.name,q]));
@@ -214,7 +238,7 @@ function gameText(value){
 const translatedNodes=new WeakMap(),translatedAttrs=new WeakMap();
 function translateScreen(root=app){
   if(!root)return;
-  const skip='script,style,#defs,.road-track .waystone,.pn2 b,.oi b,.who .nm,.oh b,.quest-owner>b,.hall-row>div>b,.rival-seat h2,.lobby-seats section>b,.selection-players b,.realm-heading b,#language';
+  const skip='script,style,#defs,.road-track .waystone,.pn2 b,.oi b,.who .nm,.who>b,.who .wn>b,.kvh .nm,.oh b,.quest-owner>b,.hall-row>div>b,.rival-seat h2,.lobby-seats section>b,.selection-players b,.realm-heading b,#language';
   function changeNode(n){if(!n.parentElement||n.parentElement.closest(skip))return;
     const old=translatedNodes.get(n),source=old&&n.nodeValue===old.shown?old.source:n.nodeValue,shown=gameText(source);
     if(n.nodeValue!==shown)n.nodeValue=shown;
@@ -234,6 +258,9 @@ function useLanguage(lang){
 }
 const settingsWithoutLanguages=settingsScreen;
 settingsScreen=function(){settingsWithoutLanguages();const first=app.querySelector('.theme-choice')||app.querySelector('.setr');
+  const credits=app.querySelector('[data-a=credits]'),creditLine=credits?.closest('.music-credit');
+  if(creditLine&&credits)creditLine.replaceWith(credits);
+  app.querySelector('.credit')?.remove();
   first.insertAdjacentHTML('beforebegin','<label class="setr settings-language"><span>Language</span><select id="language">'+Object.entries(gameLanguages).map(([id,name])=>'<option value="'+id+'" '+(gameLanguage===id?'selected':'')+'>'+name+'</option>').join('')+'</select></label>');
   if(acc)app.querySelector('[data-a=sback]').insertAdjacentHTML('beforebegin','<button data-a="tutorial">'+iconSVG('knight',21)+' Learn again</button>');
   translateScreen(app);

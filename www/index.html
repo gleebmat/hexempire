@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hexdomino</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=IM+Fell+English&family=MedievalSharp&display=swap" rel="stylesheet">
 
 <style>
@@ -847,7 +847,7 @@ function lock(){if(!G||G.phase!=='bid'||me().sub)return;sfx('lock');const m=me()
   if(G.P.some(p=>p.h&&!p.sub)){G.wait=1;render();return}resolve()}
 function tmo(){const m=me();if(!m.sub){m.rank=[...G.ord];m.bid=Math.min(+G.bidv||0,m.coins);m.sub=1}resolve()}
 function resolve(){stop();G.wait=0;G.P.forEach(p=>{if(p.h&&!p.sub){p.rank=[0,1,2,3];p.bid=0}});
- G.P.forEach(p=>{if(p.h)return;const vs=G.tiles.map((t,i)=>({i,g:botMove(p,t,4).g})).sort((a,b)=>b.g-a.g);p.rank=vs.map(x=>x.i);
+ G.P.forEach(p=>{if(p.h||p.sub)return;const vs=G.tiles.map((t,i)=>({i,g:botMove(p,t,4).g})).sort((a,b)=>b.g-a.g);p.rank=vs.map(x=>x.i);
   const riv=G.P.filter(o=>o!==p&&topChoice(o)===p.rank[0]).length,gap=Math.max(0,vs[0].g-vs[1].g);
   p.bid=riv?Math.min(Math.floor(p.coins*.55),Math.round(gap/7*(.7+Math.random()*.7))+rnd(3)):(Math.random()<.25?1:0);p.bid=Math.min(Math.round(p.bid*BOT_LEVELS[p.botLevel||'medium'].bid),p.coins)});
  const used={};[...G.P].sort((a,b)=>b.bid-a.bid||a.score-b.score).forEach(p=>{
@@ -946,7 +946,7 @@ function render(){const m=me(),ph=G.phase,ix=PHASE[ph],same=renderedGame===G&&re
 
 
 function pv(k){if(G.pv===k)return;G.pv=k;previewBonusSound(k);$('#bd').innerHTML=boardHTML()}
-app.onclick=e=>{const t=e.target.closest('button,[data-k]');if(!t)return;const d=t.dataset;au();fs();
+app.onclick=e=>{const t=e.target.closest('button,[data-k]');if(!t)return;const d=t.dataset;au();
  if(d.a){if(d.a!=='mus')sfx('click');return A[d.a]()}
  if(d.av){sfx('click');draft.n=$('#nm').value;draft.a=d.av;return menu(1)}
  if(!G)return;
@@ -957,7 +957,7 @@ app.onmouseover=null;
 app.onmouseout=null;
 app.oninput=e=>{if(e.target.id==='rg'){G.bidv=+e.target.value;$('#bv').textContent=e.target.value;e.target.style.setProperty('--bid-pct',(G.bidv/Math.max(1,me().coins)*100)+'%');const v=$('#bv');v.classList.remove('bid-changed');void v.offsetWidth;v.classList.add('bid-changed')}};
 document.onkeydown=e=>{if((e.key==='r'||e.key==='R')&&!e.ctrlKey&&!e.metaKey&&!/INPUT|TEXTAREA/.test(e.target.tagName)&&G&&G.phase==='place')A.rot()};
-let fsd=0;function fs(){if(fsd||!matchMedia('(pointer:coarse)').matches)return;fsd=1;try{const e=document.documentElement;(e.requestFullscreen?e.requestFullscreen():Promise.reject()).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(x){}}
+
 /* ===== ONLINE: Firebase accounts, lobbies, matchmaking queue (free Spark plan, no server of your own) ===== */
 /* ====== PASTE YOUR FIREBASE CONFIG HERE (replace "null" with the { ... } block), or use "Set up online play" in the game ====== */
 const firebaseConfig = {
@@ -976,7 +976,7 @@ const CODE=()=>Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[rnd(24)]).jo
 const b64u=s=>btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const unb64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return atob(s)};
 const cfgOk=c=>!!(c&&c.apiKey&&c.projectId&&/^https:\/\//.test(c.databaseURL||''));
-function getCfg(){const m=location.hash.match(/cfg=([\w-]+)/);if(m){try{const c=JSON.parse(unb64u(m[1]));if(c&&c.apiKey)S.set('hxfb',c)}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}return S.get('hxfb')||firebaseConfig}
+function getCfg(){const m=location.hash.match(/cfg=([\w-]+)/);if(m){try{const c=JSON.parse(unb64u(m[1]));if(cfgOk(c))S.set('hxfb',c)}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}return S.get('hxfb')||firebaseConfig}
 function fbReady(ok,fail){const cfg=getCfg();if(!cfgOk(cfg))return fail&&fail('nocfg');if(FB)return ok();if(fbQ){fbQ.push([ok,fail]);return}fbQ=[[ok,fail]];
  const done=err=>{const q=fbQ;fbQ=null;q.forEach(([o,f])=>err?f&&f(err):o())};
  const go=()=>{try{if(!firebase.apps.length)firebase.initializeApp(cfg);FB={auth:firebase.auth(),db:firebase.database()};hookAuth();done()}catch(e){done(String(e&&e.message||e))}};
@@ -992,8 +992,8 @@ function loadFirebase(done){let pi=0;const names=['app','auth','database'];
 const inPreview=()=>{try{return window.self!==window.top}catch(e){return true}};
 const loadMsg=()=>inPreview()||CSPV.length?'This page is shown inside a preview window that blocks online services. Download hexdomino.html and open it directly in Chrome, Edge or Firefox (double-click the file), or open your website link.':'Could not load the online service ('+([...new Set(FBLOG)].join(', ')||'no answer')+'). Check the internet connection, switch off ad blockers for this page, or try another browser.'
 function fbFail(e){const m=String(e&&(e.code||e.message)||e);
- netErr(m==='nocfg'?'Online play is not set up yet.':m==='load'?loadMsg():/permission/i.test(m)?'The database refused access. In Firebase open Realtime Database > Rules, paste the rules from SETUP.txt and press Publish.':'Online error: '+m)}
-const authErr=e=>{const c=e&&e.code||'';return({'auth/email-already-in-use':'That name is already taken. Choose another.','auth/invalid-email':'Use letters, digits and _ only.','auth/weak-password':'The password needs at least 6 characters.','auth/wrong-password':'Wrong name or password.','auth/user-not-found':'Wrong name or password.','auth/invalid-credential':'Wrong name or password.','auth/invalid-login-credentials':'Wrong name or password.','auth/network-request-failed':'No connection. Check your internet.','auth/too-many-requests':'Too many tries. Wait a minute and try again.','auth/operation-not-allowed':'Email/Password sign-in is switched off. In Firebase: Authentication > Sign-in method > Email/Password > Enable.','auth/configuration-not-found':'Authentication is not enabled yet. In Firebase: Build > Authentication > Get started.','auth/operation-not-supported-in-this-environment':'Open the game from a web address (see SETUP.txt, hosting), not from a local file.'}[c])||('Sign-in failed ('+(c||(e&&e.message)||'error')+').')};
+ netErr(m==='nocfg'?'Online play is not set up yet.':m==='load'?loadMsg():/permission/i.test(m)?'The online service is unavailable. Please try again later.':'Online error: '+m)}
+const authErr=e=>{const c=e&&e.code||'';return({'auth/email-already-in-use':'That name is already taken. Choose another.','auth/invalid-email':'Use letters, digits and _ only.','auth/weak-password':'The password needs at least 6 characters.','auth/wrong-password':'Wrong name or password.','auth/user-not-found':'Wrong name or password.','auth/invalid-credential':'Wrong name or password.','auth/invalid-login-credentials':'Wrong name or password.','auth/network-request-failed':'No connection. Check your internet.','auth/too-many-requests':'Too many tries. Wait a minute and try again.','auth/operation-not-allowed':'Account sign-in is currently unavailable.','auth/configuration-not-found':'Account sign-in is currently unavailable.','auth/operation-not-supported-in-this-environment':'Open the game from a web address (see SETUP.txt, hosting), not from a local file.'}[c])||('Sign-in failed ('+(c||(e&&e.message)||'error')+').')};
 function hookAuth(){FB.auth.onAuthStateChanged(u=>{const fin=()=>{const f=AUTHCB;AUTHCB=null;f&&f();if(scr==='load')titleScreen();else if(scr==='auth')menu()};
  if(!u){if(acc&&acc.uid)acc=S.get('hx');return fin()}
  if(acc&&acc.uid===u.uid)return fin();
@@ -1019,24 +1019,51 @@ function recordStats(){if(G?.tutorial||!acc||!acc.uid||!FB||!G||G.rec)return;con
  if(G.P.filter(p=>p.h||p.pid).length<2){G.recSt='skip';if(G.phase==='end')render();return}/* only games with at least 2 real players count (a player who dropped out and became a bot still counts as real) */
 
  const top=Math.max(...G.P.map(p=>p.score)),win=m.score===top,sc=m.score,uid=acc.uid,g=G,done=v=>{g.recSt=v;if(G===g&&g.phase==='end')render()};
- const go=n=>FB.db.ref('users/'+uid+'/st').transaction(s=>{s=s||{p:0,w:0,b:0};if(s.lastMatch===g.matchId)return s;s.lastMatch=g.matchId;s.p=(+s.p||0)+1;if(win)s.w=(+s.w||0)+1;s.b=Math.max(+s.b||0,sc);return s})
+ const go=n=>FB.db.ref('users/'+uid+'/st').transaction(s=>{s=s||{p:0,w:0,b:0};if(s.recorded?.[g.matchId])return s;(s.recorded||={})[g.matchId]=true;s.p=(+s.p||0)+1;if(win)s.w=(+s.w||0)+1;s.b=Math.max(+s.b||0,sc);return s})
   .then(r=>{if(r&&r.committed){if(acc&&acc.uid===uid&&r.snapshot){acc.st=r.snapshot.val()||acc.st;publishStanding(uid,acc.st)}done('ok')}else if(n<2)setTimeout(()=>go(n+1),1500);else done('err')})
   .catch(e=>{try{console.warn('stats',e)}catch(x){}if(n<2)setTimeout(()=>go(n+1),1500);else done('err')});
  go(0)}
 /* keep the menu numbers in sync with the database */
-function hof(){busy('Reading the chronicles…');FB.db.ref('users').orderByChild('st/w').limitToLast(10).once('value').then(s=>{const a=[];s.forEach(c=>{a.push(c.val())});a.sort((x,y)=>((y.st&&y.st.w)||0)-((x.st&&x.st.w)||0)||((y.st&&y.st.b)||0)-((x.st&&x.st.b)||0));
- app.innerHTML=`<div class="card pn"><h1>Hall of Fame</h1>${a.length?a.map((u,i)=>`<div class="opponent-chip">${i+1}. ${av(AVG[u.a]?u.a:'a0',22)} ${esc(u.n||'?')} · ${(u.st&&u.st.w)||0} wins · ${(u.st&&u.st.p)||0} games · best ${(u.st&&u.st.b)||0}</div>`).join(''):'<p class="how">No games recorded yet. Be the first!</p>'}<br><button data-a="menu">Back</button></div>`}).catch(fbFail)}
+
 /* ---- rooms: host-authoritative game, Firebase Realtime Database as the message channel ---- */
-function netErr(m){stop();if(Q)qLeave(true);const n=NET;NET=null;G=null;netClose(n);scr='err';app.innerHTML=`<div class="card pn"><h2>Connection problem</h2><p class="how">${esc(m)}</p><button data-a="menu">Back</button></div>`}
-function netClose(n){if(!n)return;clearInterval(n.autoIv);(n.refs||[]).forEach(([r,h])=>{try{r.off('value',h)}catch(e){}});
- try{const b='rooms/'+n.code;if(n.host)n.db.ref(b).remove();else if(acc&&acc.uid){n.db.ref(b+'/pres/'+acc.uid).remove();n.db.ref(b+'/in/'+acc.uid).remove();n.db.ref(b+'/out/'+acc.uid).remove()}}catch(e){}}
+function netErr(m){pendingRoom=null;stop();if(Q)qLeave(true);const n=NET;NET=null;G=null;netClose(n);scr='err';app.innerHTML=`<div class="card pn"><h2>Connection problem</h2><p class="how">${esc(m)}</p><button data-a="menu">Back</button></div>`}
+function netClose(n){pendingRoom=null;if(!n)return;clearInterval(n.autoIv);(n.refs||[]).forEach(([r,h])=>{try{r.off('value',h)}catch(e){}});
+ try{
+  const path='rooms/'+n.code,uid=n.uid||acc?.uid,keys=n.host?[path]:uid?[path+'/pres/'+uid,path+'/in/'+uid,path+'/out/'+uid]:[];
+  keys.forEach((key,i)=>{const r=n.db.ref(key);if(i===0)r.onDisconnect?.().cancel?.().catch?.(()=>{});r.remove?.().catch?.(()=>{})});
+ }catch(e){}
+}
 function watch(n,path,fn){const r=n.db.ref('rooms/'+n.code+(path?'/'+path:'')),h=r.on('value',s=>{if(NET===n)fn(s)});n.refs.push([r,h])}
 function lobbyView(){scr='lobby';const L=NET.host?LB:NET.L||[],auto=NET.auto||NET.q;
  app.innerHTML=`<div class="card pn"><h1>Lobby</h1><p class="how">${auto?'Match found! Gathering the other lords…':NET.host?'Share this code with your friends:':'Room code:'}</p><div class="code">${NET.code}</div>${L.map(x=>`<div class="opponent-chip">${av(x.a,22,x.t)} ${esc(x.n)}${x.bot?' (bot)':''}</div>`).join('')}${NET.host?(NET.auto?'<p class="how">The game starts automatically…</p>':`<button data-a="addbot" ${L.length>=4?'disabled':''}>Add bot</button><button data-a="rmbot">Remove bot</button><br><button class="pri" data-a="begin" ${L.length<2?'disabled':''}>Start game</button><button data-a="copy">Copy code</button>`):'<p class="how">Waiting for the host to start…</p>'}<br><button data-a="leave">Leave</button></div>`}
 function lobbyBC(){if(NET&&NET.host)NET.db.ref('rooms/'+NET.code+'/lobby').set(JSON.stringify(LB));lobbyView()}
-function hostLobby(){busy('Raising the banner…');fbReady(()=>{const code=CODE(),db=FB.db,r=db.ref('rooms/'+code);
-  db.ref('rooms/'+code+'/meta').once('value').then(s=>{if(s.exists())return hostLobby();
-   return r.set({meta:{host:acc.uid,protocol:2,t:Date.now(),questsEnabled:!!MATCH_OPTIONS.quests},lobby:JSON.stringify([{n:acc.n,a:acc.a,t:acc.t||0,id:'host'}])}).then(()=>{r.onDisconnect().remove();hostEnter(code)})}).catch(fbFail)},fbFail)}
+let pendingRoom=null;
+function connecting(message){
+ const attempt={uid:acc?.uid};pendingRoom=attempt;scr='connecting';busy(message);
+ app.querySelector('.card').insertAdjacentHTML('beforeend','<button data-a="cancelconnect">Back</button>');
+ return attempt;
+}
+A.cancelconnect=()=>{pendingRoom=null;menu()};
+function hostLobby(){
+ const attempt=connecting('Raising the banner…'),active=()=>pendingRoom===attempt&&acc?.uid===attempt.uid;
+ const fail=e=>{if(active())fbFail(e)};
+ fbReady(async()=>{
+  try{
+   if(!active())return;
+   const db=FB.db;
+   for(let tries=0;tries<5&&active();tries++){
+    const code=CODE(),ref=db.ref('rooms/'+code);
+    const claim=await ref.child('meta').transaction(meta=>meta?undefined:{host:attempt.uid,protocol:2,t:Date.now(),questsEnabled:!!MATCH_OPTIONS.quests});
+    if(!claim.committed)continue;
+    if(!active()){await ref.remove();return}
+    await ref.onDisconnect().remove();
+    if(!active()){await ref.onDisconnect().cancel();await ref.remove();return}
+    pendingRoom=null;hostEnter(code);return;
+   }
+   if(active())netErr('Could not open a table. Please try again.');
+  }catch(e){fail(e)}
+ },fail);
+}
 function hostEnter(code,q){const db=FB.db;NET={host:1,code,questsEnabled:!!MATCH_OPTIONS.quests,conns:{},cm:{},refs:[],pres:{},seq:0,db,auto:q?{need:q,t0:Date.now()}:null};LB=[{n:acc.n,a:acc.a,t:acc.t||0,id:'host'}];
  const conn=id=>NET.cm[id]||(NET.cm[id]={peer:id,n:0,send:m=>db.ref('rooms/'+code+'/out/'+id).set({n:++NET.seq,d:JSON.stringify(m)})});
  watch(NET,'in',s=>{const v=s.val()||{};for(const id in v){const m=v[id];if(!m||!m.d)continue;const c=conn(id);if(!Number.isSafeInteger(m.n)||m.n<=c.n)continue;c.n=m.n;let o;try{o=JSON.parse(m.d)}catch(e){continue}onHost(c,o)}});
@@ -1044,9 +1071,21 @@ function hostEnter(code,q){const db=FB.db;NET={host:1,code,questsEnabled:!!MATCH
  if(q)NET.autoIv=setInterval(autoCheck,1000);lobbyBC()}
 function autoCheck(){if(!NET||!NET.auto||G)return;const h=LB.filter(x=>!x.bot).length;
  if(h>=NET.auto.need||Date.now()-NET.auto.t0>QT.wait){clearInterval(NET.autoIv);NET.auto=null;const nm=shuf([...NM]),av2=shuf([...AV]);while(LB.length<4){const used=LB.map(x=>x.a),a=av2.find(x=>!used.includes(x))||'a0';LB.push({n:nm[LB.length]+'',a,bot:1,botLevel:'medium',id:'bot'+LB.length+Date.now()})}A.begin()}}
-function peerGone(id){if(!NET||!NET.host)return;delete NET.conns[id];delete NET.cm[id];
+function peerGone(id){
+ if(!NET?.host)return;
+ delete NET.conns[id];delete NET.cm[id];
  if(!G){LB=LB.filter(x=>x.id!==id);lobbyBC();return}
- const p=G.P.find(x=>x.pid===id);if(p&&p.h){p.h=0;if(G.phase==='quest'){if(!p.questLocked)autoSelectQuest(p);finishQuestSelection();return}p.n=p.n.replace(' (bot)','')+' (bot)';if(G.phase==='bid'&&!p.sub&&G.P.every(x=>!x.h||x.sub))resolve();else if(G.phase==='place'&&!p.done){const r=best(p,p.hold,0);p.placed=null;if(r.m){put(p,p.hold,...r.m);p.placed=p.hold}p.done=1;hdone()}else render()}}
+ const p=G.P.find(x=>x.pid===id);if(!p?.h)return;
+ p.h=0;p.n=p.n.replace(' (bot)','')+' (bot)';p.botLevel='medium';
+ if(G.phase==='quest'){if(!p.questLocked)autoSelectQuest(p);finishQuestSelection();return}
+ if(G.phase==='bid'&&G.P.every(x=>!x.h||x.sub)){resolve();return}
+ if((G.phase==='res'||G.phase==='place')&&!p.done){
+   const tile=G.tiles[p.got],choice=best(p,tile,0);p.placed=null;
+   if(choice.m){p.lastPlaced={a:[...choice.m[0]],d:choice.m[1],round:G.round,at:Date.now(),before:mult(p.g)};put(p,tile,...choice.m);p.placed=tile}
+   p.done=1;if(G.phase==='place')hdone();
+ }
+ render();bc(left);
+}
 function onHost(c,m){if(!m||typeof m!=='object')return;if(m.t==='hello'){if(m.protocol!==2){c.send({t:'version'});return}if(G||LB.length>=4&&!LB.some(x=>x.id===c.peer)){try{c.send({t:'full'})}catch(e){}return}if(!LB.some(x=>x.id===c.peer)){LB.push({n:String(m.n).slice(0,14),a:AVG[m.a]?m.a:'p01',t:Math.max(0,Math.min(5,+m.tr||0)),id:c.peer,skins:knownSkins(m.skins),protocol:m.protocol||1});NET.conns[c.peer]=c}lobbyBC();if(NET.auto)autoCheck();return}
  const p=G&&G.P.find(x=>x.pid===c.peer);if(!p||!p.h)return;
  if(m.round!=null && (m.round!==G.round || m.matchId!==G.matchId))return;
@@ -1059,27 +1098,30 @@ function onHost(c,m){if(!m||typeof m!=='object')return;if(m.t==='hello'){if(m.pr
    p.done=1;hdone()}}
 function bc(sec){if(!NET||!NET.host||!G)return;Object.entries(NET.conns).forEach(([id,c])=>{const you=G.P.findIndex(p=>p.pid===id),p=G.P[you];if(!p)return;
  try{c.send({t:'snap',round:G.round,phase:G.phase,tiles:G.tiles,you,hold:p.hold||null,left:sec,questDay:G.questDay,questIds:G.questIds,questsEnabled:!!G.questsEnabled,questSelectionFinished:!!G.questSelectionFinished,matchId:G.matchId,P:G.P.map(x=>({...x,hold:null,rank:G.phase==='bid'?null:x.rank,bid:G.phase==='bid'&&x.pid!==id?null:x.bid,coins:x.pid===id?x.coins:null})),res:G.res.map(r=>({...r,p:G.P.indexOf(r.p)}))})}catch(e){}})}
-function joinLobby(code,viaQ){code=(code||'').trim().toUpperCase();if(!/^[A-Z]{5}$/.test(code)){const input=$('#jc');if(input){input.setCustomValidity('Enter the five-letter room code.');input.reportValidity();input.oninput=()=>input.setCustomValidity('')}return}busy('Seeking the lobby…');
- fbReady(()=>{const db=FB.db,uid=acc.uid;db.ref('rooms/'+code+'/meta').once('value').then(s=>{if(!s.exists())return netErr('No lobby with that code.');if(s.val().protocol!==2)return netErr('This table uses a different version of Hexdomino.');
-  const n=NET={host:0,code,L:[],refs:[],db,n:0,sn:0,q:!!viaQ};const b='rooms/'+code,pr=db.ref(b+'/pres/'+uid);
+function joinLobby(code,viaQ){code=(code||'').trim().toUpperCase();if(!/^[A-Z]{5}$/.test(code)){const input=$('#jc');if(input){input.setCustomValidity('Enter the five-letter room code.');input.reportValidity();input.oninput=()=>input.setCustomValidity('')}return}const attempt=connecting('Seeking the lobby…'),active=()=>pendingRoom===attempt&&acc?.uid===attempt.uid,fail=e=>{if(active())fbFail(e)};
+ fbReady(()=>{if(!active())return;const db=FB.db,uid=acc.uid;db.ref('rooms/'+code+'/meta').once('value').then(s=>{if(!active())return;if(!s.exists())return netErr('No lobby with that code.');if(s.val().protocol!==2)return netErr('This table uses a different version of Hexdomino.');
+  const n=NET={host:0,code,uid,L:[],refs:[],db,n:0,sn:0,q:!!viaQ};const b='rooms/'+code,pr=db.ref(b+'/pres/'+uid);
   watch(n,'out/'+uid,s=>{const m=s.val();if(!m||!m.d||!Number.isSafeInteger(m.n)||m.n<=n.n||NET!==n)return;n.n=m.n;let o;try{o=JSON.parse(m.d)}catch(e){return}onClient(o)});
   watch(n,'lobby',s=>{const v=s.val();if(!v||NET!==n)return;try{onClient({t:'lobby',L:JSON.parse(v)})}catch(e){}});
   watch(n,'meta',s=>{if(!s.exists()&&NET===n)netErr('The host closed the lobby.');else if(s.exists()&&NET===n){NET.questsEnabled=!!s.val().questsEnabled;if(!G)lobbyView()}});
   n.hc={send:m=>db.ref(b+'/in/'+uid).set({n:++n.sn,d:JSON.stringify(G?{...m,round:G.round,matchId:G.matchId}:m)})};
-  return pr.set(true).then(()=>{pr.onDisconnect().remove();n.hc.send({t:'hello',n:acc.n,a:acc.a,tr:acc.t||0,skins:mySkins(),protocol:2});lobbyView()})}).catch(fbFail)},fbFail)}
+  return pr.set(true).then(()=>{if(NET!==n)return;pendingRoom=null;pr.onDisconnect().remove();n.hc.send({t:'hello',n:acc.n,a:acc.a,tr:acc.t||0,skins:mySkins(),protocol:2});lobbyView()})}).catch(fail)},fail)}
 function onClient(m){if(!NET||!m||typeof m!=='object')return;if(m.t==='version'){netErr('Update Hexdomino to join this table.');return}if(m.t==='lobby'){NET.L=m.L;if(!G)lobbyView()}else if(m.t==='full')netErr('This lobby is full or already playing.');
- else if(m.t==='snap'){if(!Array.isArray(m.P)||!m.P[m.you]||!Array.isArray(m.tiles)||!Array.isArray(m.res))return;if(!G)applyCosmetics();const o=G||{},np=!G||m.round!==o.round||m.phase!==o.phase,P=m.P.map((p,i)=>({...p,me:i===m.you?1:0}));
-  G={...o,P,matchId:m.matchId||o.matchId,questsEnabled:!!m.questsEnabled,questSelectionFinished:!!m.questSelectionFinished,questWaiting:false,questDay:m.questDay??o.questDay,questIds:m.questIds||o.questIds,round:m.round,phase:m.phase,tiles:m.tiles,hold:m.hold,wait:0,res:m.res.map(r=>({...r,p:P[r.p]}))};
+ else if(m.t==='snap'){if(!Array.isArray(m.P)||!m.P[m.you]||!Array.isArray(m.tiles)||!Array.isArray(m.res))return;const sameMatch=G?.clientView&&G.matchId===m.matchId;
+  if(sameMatch&&m.round<G.round)return;
+  if(!sameMatch)applyCosmetics();
+  const o=sameMatch?G:{},np=!sameMatch||m.round!==o.round||m.phase!==o.phase,P=m.P.map((p,i)=>({...p,me:i===m.you?1:0}));
+  G=Object.assign(o,{clientView:true,P,matchId:m.matchId||o.matchId,questsEnabled:!!m.questsEnabled,questSelectionFinished:!!m.questSelectionFinished,questWaiting:false,questDay:m.questDay??o.questDay,questIds:m.questIds||o.questIds,round:m.round,phase:m.phase,tiles:m.tiles,hold:m.hold,wait:0,res:m.res.map(r=>({...r,p:P[r.p]}))});
   if(m.phase==='bid'&&P[m.you].sub||m.phase==='place'&&P[m.you].done)G.wait=1;
   if(np){G.ord=[0,1,2,3];G.bidv=0;G.d=0;G.sel=null;G.pv=null}
   scr='game';render();if(m.phase==='end')recordStats();if(m.left>0)timer(m.left,()=>{if(G&&G.phase==='bid'&&!G.wait)lock()});else{stop();tick(0)}}}
 /* ---- quick match queue: oldest waiting player forms the room and hosts it ---- */
-function qm(){fbReady(()=>{const db=FB.db,uid=acc.uid,qr=db.ref('queue/'+uid),mr=db.ref('match/'+uid);Q={uid,questsEnabled:!!MATCH_OPTIONS.quests,t0:Date.now(),v:{},list:[],used:{},off:0,refs:[]};const q=Q;
+function qm(){const attempt=connecting('Searching for rival lords…');fbReady(()=>{if(pendingRoom!==attempt||acc?.uid!==attempt.uid)return;pendingRoom=null;const db=FB.db,uid=acc.uid,qr=db.ref('queue/'+uid),mr=db.ref('match/'+uid);Q={uid,questsEnabled:!!MATCH_OPTIONS.quests,t0:Date.now(),v:{},list:[],used:{},off:0,refs:[]};const q=Q;
   db.ref('.info/serverTimeOffset').once('value').then(s=>{q.off=s.val()||0}).catch(()=>{});
   qr.set({n:acc.n,a:acc.a,protocol:2,questsEnabled:!!Q.questsEnabled,t:firebase.database.ServerValue.TIMESTAMP}).then(()=>{qr.onDisconnect().remove()}).catch(fbFail);
   q.refs.push([mr,mr.on('value',s=>{const v=s.val();if(v&&v.code&&Q===q){qLeave(true);mr.remove();joinLobby(v.code,true)}})]);
   const qq=db.ref('queue');q.refs.push([qq,qq.on('value',s=>{q.v=s.val()||{};qEval()})]);
-  q.iv=setInterval(qEval,1000);qView()},fbFail)}
+  q.iv=setInterval(qEval,1000);qView()},e=>{if(pendingRoom===attempt)fbFail(e)})}
 function qLeave(rm){if(!Q)return;const q=Q;Q=null;clearInterval(q.iv);q.refs.forEach(([r,h])=>{try{r.off('value',h)}catch(e){}});if(rm&&FB){const r=FB.db.ref('queue/'+q.uid);r.remove();try{r.onDisconnect().cancel()}catch(e){}}}
 function qView(){if(!Q)return;const n=Q.list.length,s=Math.floor((Date.now()-Q.t0)/1000),t=`${n} in the queue · ${s}s`;const e=$('#qs');if(scr==='queue'&&e){e.textContent=t;return}scr='queue';
  app.innerHTML=`<div class="card pn"><h1>Quick match</h1><div class="spin"></div><p class="how">Searching for rival lords…</p><p class="how" id="qs">${t}</p><p class="how">The game starts when 4 lords are found, or after a short wait with bots filling the empty seats.</p><button data-a="qbots">Play vs bots now</button><button data-a="qcancel">Cancel</button></div>`}
@@ -1307,7 +1349,7 @@ function shopItems(){if(SH.kind==='avatars')return Object.keys(THEME.avatars).ma
 function itemOwned(x){return x.kind==='avatars'?owned(x.id):x.price===0||!!cosmeticProfile().owned[x.id]}
 function itemEquipped(x){return x.kind==='avatars'?acc.a===x.id:x.kind==='kingdoms'?(cosmeticProfile().kingdom||'kingdom-0')===x.id:(cosmeticProfile().hexes[x.type]||slotDefault(x.type))===x.id && (!x.biome||x.type!=='p'||cosmeticProfile().hexes.q===x.id)}
 function shopScreen(tab){scr='shop';stop();G=null;if(!acc)return titleScreen();if(tab)SH={kind:'avatars',tab,rarity:'all',type:'all',page:0,sel:null};SH.kind||='avatars';SH.rarity||='all';SH.type||='all';const all=shopItems(),list=all.filter(matchesCollection),pages=Math.max(1,Math.ceil(list.length/12));SH.page=Math.max(0,Math.min(SH.page||0,pages-1));const view=list.slice(SH.page*12,SH.page*12+12);if(!view.some(x=>x.id===SH.sel))SH.sel=view[0]?.id;const sel=view.find(x=>x.id===SH.sel);
- app.innerHTML=`<div class="collection"><header class="collection-header"><button data-a="shophub">‹ Shop</button><div><span class="eyebrow">ROYAL COLLECTION</span><h1>${{avatars:'Avatars',hexes:'Hex designs',kingdoms:'Kingdoms'}[SH.kind]}</h1></div>${plq('doubloon',prGet().d,24)}</header><nav class="rarity-tabs" aria-label="Filter designs by rarity"><div class="quality-options">${['all',...Object.keys(rarityName)].map(r=>`<button data-rarity="${r}" class="${SH.rarity===r?'on':''}">${rarityName[r]||'All rarities'}</button>`).join('')}<button data-owned-filter="1" class="${SH.tab==='mine'?'on':''}">Owned</button></div><div class="compact-quality"><select id="rarity-filter" aria-label="Rarity">${['all',...Object.keys(rarityName)].map(r=>`<option value="${r}" ${r===SH.rarity?'selected':''}>${rarityName[r]||'All rarities'}</option>`).join('')}</select><button data-owned-filter="1" aria-pressed="${SH.tab==='mine'}" class="${SH.tab==='mine'?'on':''}">Owned</button></div>${collectionFilters()}</nav><div class="collection-body"><div class="collection-grid">${view.map(x=>`<button class="item-card slot ${SH.sel===x.id?'on':''}" data-s="${x.id}" style="--rarity:${rarityColor[x.rarity]}">${shopTypeSeal(x)}<div class="item-art ${x.kind} ${x.kind==='kingdoms'&&x.biome?'painted-keep':''}">${x.kind==='hexes'?`<img src="${x.art}" alt="">`:`<img src="${x.art}" alt="">`}</div><span class="rarity-label">${rarityName[x.rarity]}</span><b>${x.name}</b><small>${itemEquipped(x)?'Equipped':itemOwned(x)?'Owned':iconSVG('doubloon',16)+' '+x.price}</small></button>`).join('')||'<p class="empty-collection">No designs in this selection.</p>'}</div><aside class="item-detail pn">${sel?`<div class="detail-art ${sel.kind} ${sel.kind==='kingdoms'&&sel.biome?'painted-keep':''}"><img src="${sel.art}" alt=""></div><span class="rarity-label" style="color:${rarityColor[sel.rarity]}">${sel.biome?BIOMES[sel.biome].name+' · ':''}${rarityName[sel.rarity]}</span><h2>${sel.name}</h2><p>${sel.kind==='hexes'?'Applies to every '+(TERRAIN_NAMES[sel.type]||'field').toLowerCase()+' hex. Cosmetic only; scoring stays the same.':sel.kind==='kingdoms'?'A new look for your home hex. Cosmetic only.':'Your portrait at the table.'}</p><button class="pri wide" data-a="${itemOwned(sel)?'cosmeticequip':'cosmeticbuy'}" ${itemEquipped(sel)||!itemOwned(sel)&&prGet().d<sel.price?'disabled':''}>${itemEquipped(sel)?'Equipped':itemOwned(sel)?'Equip':'Buy · '+sel.price+' Gems'}</button>`:'<p>Choose another rarity or terrain.</p>'}</aside></div><footer class="pager"><button data-a="spv" ${SH.page?'':'disabled'}>‹</button><span>${SH.page+1} / ${pages}</span><button data-a="snx" ${SH.page<pages-1?'':'disabled'}>›</button></footer></div>`}
+ app.innerHTML=`<div class="collection"><header class="collection-header"><button data-a="shophub">‹ Shop</button><div><h1>${{avatars:'Avatars',hexes:'Hex designs',kingdoms:'Kingdoms'}[SH.kind]}</h1></div>${plq('doubloon',prGet().d,24)}</header><nav class="rarity-tabs" aria-label="Filter designs by rarity"><div class="quality-options">${['all',...Object.keys(rarityName)].map(r=>`<button data-rarity="${r}" class="${SH.rarity===r?'on':''}">${rarityName[r]||'All rarities'}</button>`).join('')}<button data-owned-filter="1" class="${SH.tab==='mine'?'on':''}">Owned</button></div><div class="compact-quality"><select id="rarity-filter" aria-label="Rarity">${['all',...Object.keys(rarityName)].map(r=>`<option value="${r}" ${r===SH.rarity?'selected':''}>${rarityName[r]||'All rarities'}</option>`).join('')}</select><button data-owned-filter="1" aria-pressed="${SH.tab==='mine'}" class="${SH.tab==='mine'?'on':''}">Owned</button></div>${collectionFilters()}</nav><div class="collection-body"><div class="collection-grid">${view.map(x=>`<button class="item-card slot ${SH.sel===x.id?'on':''}" data-s="${x.id}" style="--rarity:${rarityColor[x.rarity]}">${shopTypeSeal(x)}<div class="item-art ${x.kind} ${x.kind==='kingdoms'&&x.biome?'painted-keep':''}">${x.kind==='hexes'?`<img src="${x.art}" alt="">`:`<img src="${x.art}" alt="">`}</div><span class="rarity-label">${rarityName[x.rarity]}</span><b>${x.name}</b><small>${itemEquipped(x)?'Equipped':itemOwned(x)?'Owned':iconSVG('doubloon',16)+' '+x.price}</small></button>`).join('')||'<p class="empty-collection">No designs in this selection.</p>'}</div><aside class="item-detail pn">${sel?`<div class="detail-art ${sel.kind} ${sel.kind==='kingdoms'&&sel.biome?'painted-keep':''}"><img src="${sel.art}" alt=""></div><span class="rarity-label" style="color:${rarityColor[sel.rarity]}">${rarityName[sel.rarity]}</span><h2>${sel.name}</h2><p>${sel.kind==='avatars'?'':(TERRAIN_NAMES[sel.type]||'Empty field')+' · '+(BIOMES[sel.biome]?.name||'Original')}</p><button class="pri wide" data-a="${itemOwned(sel)?'cosmeticequip':'cosmeticbuy'}" ${itemEquipped(sel)||!itemOwned(sel)&&prGet().d<sel.price?'disabled':''}>${itemEquipped(sel)?'Equipped':itemOwned(sel)?'Equip':'Buy · '+sel.price+' Gems'}</button>`:'<p>Choose another rarity or terrain.</p>'}</aside></div><footer class="pager"><button data-a="spv" ${SH.page?'':'disabled'}>‹</button><span>${SH.page+1} / ${pages}</span><button data-a="snx" ${SH.page<pages-1?'':'disabled'}>›</button></footer></div>`}
 function selectedItem(){return shopItems().find(x=>x.id===SH.sel)}
 function equipItem(x){if(!x||!itemOwned(x))return;if(x.kind==='avatars')equipAvatar(x.id);else{const c=cosmeticProfile();if(x.kind==='hexes'){if(x.type==='p'){if(x.biome)c.hexes.q=x.id;else if(c.hexes.q===c.hexes.p)delete c.hexes.q}c.hexes[x.type]=x.id}else c.kingdom=x.id;prSave();applyCosmetics()}shopScreen()}
 Object.assign(A,{shop:shopHub,shophub:shopHub,cosmeticequip:()=>equipItem(selectedItem()),cosmeticbuy:()=>{const x=selectedItem(),p=prGet();if(!x||itemOwned(x)||p.d<x.price)return;p.d-=x.price;if(x.kind==='avatars')p.o[x.id]=1;else cosmeticProfile().owned[x.id]=1;prSave();sfx('bonus');equipItem(x)}});
@@ -1353,7 +1395,7 @@ function finishQuestSelection(){if(!G||G.phase!=='quest')return;if(G.P.some(p=>p
 function resetTime(t){const m=Math.max(0,Math.ceil((t-Date.now())/60000));return `${Math.floor(m/60)}h ${m%60}m`}
 function questReward(q){return `<div class="quest-rewards"><span>${iconSVG('coin',17)} +${q.coins}<small>Bid Coins</small></span><span>${iconSVG('doubloon',17)} +${q.gems}<small>Royal Gems</small></span></div>`}
 function questDiagram(q){return drawCommission(q)}
-function questSelectionScreen(){scr='questSelection';const m=me(),qs=ensureMatchQuests(G),available=availableQuests(m);app.innerHTML=`<div class="quest-selection game-surface"><header><div><span class="eyebrow">BEFORE THE FIRST ROUND</span><h1>Choose your commission</h1><p>Choose one quest for this match.</p></div><div class="selection-clock">${iconSVG('hourglass',24)}<span class="tmx">${fmt(left)}</span><small>Auto-select when time runs out</small></div></header><div class="quest-choice-list">${qs.map(q=>{return `<button data-pick-quest="${q.id}" class="quest-option ${G.questDraft===q.id||m.questChoice===q.id?'picked':''}" ${m.questLocked||G.questWaiting?'disabled':''}>${questDiagram(q)}<div><span class="eyebrow">${q.difficulty}</span><h2>${q.name}</h2><p>${q.description}</p>${questReward(q)}</div><span class="pick-mark">${G.questDraft===q.id||m.questChoice===q.id?'✓':'◇'}</span></button>`}).join('')}</div><footer><div class="selection-players">${G.P.map(p=>`<span>${av(p.a,25)}<b>${p.me?'You':esc(p.n.replace(' (bot)',''))}</b><small>${p.questLocked?'Ready':'Choosing…'}</small></span>`).join('')}</div><button data-a="confirmquest" class="pri" ${m.questLocked||G.questWaiting||!G.questDraft&&available.length?'disabled':''}>${m.questLocked||G.questWaiting?'Waiting for the council…':available.length?'Pursue this quest':'Continue'}</button></footer></div>`}
+function questSelectionScreen(){scr='questSelection';const m=me(),qs=ensureMatchQuests(G),available=availableQuests(m);app.innerHTML=`<div class="quest-selection game-surface"><header><div><span class="eyebrow">BEFORE THE FIRST ROUND</span><h1>Choose your commission</h1><p>Choose one quest for this match.</p></div><button class="quest-exit" data-a="exitmatch" aria-label="Match menu">${iconSVG('exitdoor',22)}</button><div class="selection-clock">${iconSVG('hourglass',24)}<span class="tmx">${fmt(left)}</span><small>Auto-select when time runs out</small></div></header><div class="quest-choice-list">${qs.map(q=>{return `<button data-pick-quest="${q.id}" class="quest-option ${G.questDraft===q.id||m.questChoice===q.id?'picked':''}" ${m.questLocked||G.questWaiting?'disabled':''}>${questDiagram(q)}<div><span class="eyebrow">${q.difficulty}</span><h2>${q.name}</h2><p>${q.description}</p>${questReward(q)}</div><span class="pick-mark">${G.questDraft===q.id||m.questChoice===q.id?'✓':'◇'}</span></button>`}).join('')}</div><footer><div class="selection-players">${G.P.map(p=>`<span>${av(p.a,25)}<b>${p.me?'You':esc(p.n.replace(' (bot)',''))}</b><small>${p.questLocked?'Ready':'Choosing…'}</small></span>`).join('')}</div><button data-a="confirmquest" class="pri" ${m.questLocked||G.questWaiting||!G.questDraft&&available.length?'disabled':''}>${m.questLocked||G.questWaiting?'Waiting for the council…':available.length?'Pursue this quest':'Continue'}</button></footer></div>`}
 Object.assign(A,{confirmquest:()=>{if(!G||G.phase!=='quest')return;const p=me(),id=G.questDraft||'none';if(NET&&!NET.host){G.questWaiting=true;NET.hc.send({t:'quest',id});render()}else selectPlayerQuest(p,id)}});
 function settleQuestTurn(){if(!G?.questsEnabled||NET&&!NET.host||G.questSettledRound===G.round)return;G.questSettledRound=G.round;const completed=[];for(const p of G.P){const q=questById(p.questChoice);if(!q||p.questDone)continue;p.questProgress=Math.min(q.target,questProgress(q,p));if(p.questProgress>=q.target){p.questDone=true;p.questCompletedAt=Date.now();p.coins+=q.coins;if(p.me)completed.push(q)}}if(completed.length)G.questNotice={id:G.round,names:completed.map(q=>q.name),coins:completed.reduce((v,q)=>v+q.coins,0)};grantMyQuestReward()}
 function grantMyQuestReward(){
@@ -1369,7 +1411,7 @@ const baseTurnEnd=fin;fin=function(){settleQuestTurn();return baseTurnEnd()};
 function questBadge(p){const q=questById(p.questChoice);return q?`<button class="player-quest ${p.questDone?'done':''}" data-a="matchquests" title="${esc(q.description)}"><span>${iconSVG('quest',15)}<b>${q.name}</b></span><small>${p.questDone?'✓ Complete':`${p.questProgress||0}/${q.target}`}</small></button>`:''}
 function matchQuestBody(){return G.P.map(p=>{const q=questById(p.questChoice);return `<article class="ledger-quest"><div class="quest-owner">${av(p.a,30)}<b>${p.me?'Your commission':esc(p.n.replace(' (bot)',''))}</b><span>${p.questDone?'✓ Completed':q?'In progress':'No available quest'}</span></div>${q?`<div class="ledger-title">${questDiagram(q)}<div><h3>${q.name}</h3><p>${q.description}</p><b class="quest-count">${p.questDone?'Complete':`${p.questProgress||0} / ${q.target}`}</b></div></div>${questReward(q)}`:'<p>No commission selected.</p>'}</article>`}).join('')}
 let questDialogFocus=null;
-function openMatchQuests(){if(!G?.questsEnabled||G.phase==='quest'||VIEWP!=null||$('#match-exit')||$('#quest-modal'))return;questDialogFocus=document.activeElement;$('#gv').inert=true;app.insertAdjacentHTML('beforeend',`<div id="quest-modal"><section class="quest-ledger game-surface" role="dialog" aria-modal="true" aria-labelledby="ledger-heading"><header><div><span class="eyebrow">PERSONAL COMMISSIONS</span><h2 id="ledger-heading">The council’s quests</h2></div><button data-a="closequests" aria-label="Close quests">${iconSVG('close',21)}</button></header><div class="quest-ledger-body">${matchQuestBody()}</div><p class="ledger-note">Progress and rewards update when the round ends.</p></section></div>`);$('#quest-modal button').focus({preventScroll:true})}
+function openMatchQuests(){if(!G?.questsEnabled||G.phase==='quest'||VIEWP!=null||$('#match-exit')||$('#quest-modal'))return;questDialogFocus=document.activeElement;$('#gv').inert=true;app.insertAdjacentHTML('beforeend',`<div id="quest-modal"><section class="quest-ledger game-surface" role="dialog" aria-modal="true" aria-labelledby="ledger-heading"><header><div><h2 id="ledger-heading">The council’s quests</h2></div><button data-a="closequests" aria-label="Close quests">${iconSVG('close',21)}</button></header><div class="quest-ledger-body">${matchQuestBody()}</div></section></div>`);$('#quest-modal button').focus({preventScroll:true})}
 function closeMatchQuests(){if(!$('#quest-modal'))return;$('#quest-modal').remove();if($('#gv'))$('#gv').inert=false;if(questDialogFocus?.isConnected)questDialogFocus.focus({preventScroll:true})}
 function questDialogKey(e){if(e.key==='Escape'){e.preventDefault();closeMatchQuests()}else if(e.key==='Tab'){e.preventDefault();$('#quest-modal button')?.focus()}}
 function updateQuestUI(){if(!G?.questsEnabled)return;const p=me(),q=questById(p.questChoice),hr=$('#gv .hr');if(hr&&!hr.querySelector('[data-a=matchquests]'))hr.insertAdjacentHTML('afterbegin',`<button data-a="matchquests" class="ib quest-hud" aria-label="Personal quests" title="${q?esc(q.name):'Quest ledger'}">${iconSVG('quest',20)}<small>${p.questDone?'✓':q?`${p.questProgress||0}/${q.target}`:'—'}</small></button>`);document.querySelectorAll('#gv [data-pv]').forEach(e=>{const player=G.P[+e.dataset.pv];if(player&&e.matches('.pr,.opp')){e.classList.add('has-quest');e.insertAdjacentHTML('beforeend',questBadge(player))}});const heading=$('#gv .realm-heading');if(heading&&q)heading.insertAdjacentHTML('afterend',`<div class="realm-commission">${questBadge(p)}</div>`);const body=$('#quest-modal .quest-ledger-body');if(body){const y=body.scrollTop;body.innerHTML=matchQuestBody();body.scrollTop=y;$('#gv').inert=true}const n=G.questNotice;if(n&&G.questNoticeShown!==n.id){G.questNoticeShown=n.id;$('#quest-toast')?.remove();app.insertAdjacentHTML('beforeend',`<div id="quest-toast" role="status"><b>${n.names.join(', ')} completed</b><span>+${n.coins} Bid Coins · +${G.questGemAwarded||0} Royal Gems earned</span></div>`);const toast=$('#quest-toast');setTimeout(()=>toast.remove(),4500)}}
@@ -1395,7 +1437,14 @@ $('#defs defs').insertAdjacentHTML('beforeend','<image id="painted-resource-atla
  ICONS[kind]=`<use href="#badge-${kind}" x="-2" y="-2" width="36" height="36"/>`;
 });
 const rarityRank=Object.fromEntries(Object.keys(rarityName).map((rarity,i)=>[rarity,i]));
-const originalShopItems=shopItems;shopItems=function(){return originalShopItems().sort((a,b)=>{const terrain=['f','g','w','m','d','p','q','s'];return (terrain.indexOf(a.type)-terrain.indexOf(b.type))||rarityRank[a.rarity]-rarityRank[b.rarity]||Number(!!a.biome)-Number(!!b.biome)||a.id.localeCompare(b.id)})};
+const originalShopItems=shopItems;
+shopItems=function(){
+ const slotOrder=['p','q','s','f','g','w','m','d','castle'];
+ const biomeOrder=Object.keys(BIOMES);
+ return originalShopItems().sort((a,b)=>rarityRank[a.rarity]-rarityRank[b.rarity]
+   || biomeOrder.indexOf(a.biome)-biomeOrder.indexOf(b.biome)
+   || slotOrder.indexOf(a.type)-slotOrder.indexOf(b.type) || a.id.localeCompare(b.id));
+};
 
 </script>
 <script src="ui/polish.js"></script>
