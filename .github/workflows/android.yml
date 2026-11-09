@@ -1,5 +1,11 @@
 name: Build Android APK
-on: [push, workflow_dispatch]
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -9,10 +15,30 @@ jobs:
         with: { node-version: 20 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      - run: npm install
+      - run: npm install --no-audit --no-fund
       - run: npx cap add android
-      - run: sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
+      - name: Configure the game activity
+        run: sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
       - run: npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - name: Assemble Android
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug
+      - name: Verify the installable package
+        shell: bash
+        run: |
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          "$tools/apksigner" verify --verbose "$apk"
+          python - "$apk" <<'PY'
+          import pathlib, sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              for f in pathlib.Path('www').rglob('*'):
+                  if f.is_file():
+                      assert z.read('assets/public/' + f.relative_to('www').as_posix()) == f.read_bytes(), f
+              print('Verified every bundled game file against the source.')
+          PY
       - uses: actions/upload-artifact@v4
-        with: { name: hexdomino-apk, path: android/app/build/outputs/apk/debug/*.apk }
+        with:
+          name: hexdomino-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

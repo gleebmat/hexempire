@@ -1,0 +1,166 @@
+/* Both editions use the same illustrated card carousel and navigation. */
+:root[data-ui] #car{padding-inline:clamp(8px,3vw,64px);scroll-padding-inline:clamp(8px,3vw,64px)}
+:root[data-ui] #car>.mcard{scroll-snap-align:start}
+:root[data-ui=medieval] body:has(#gv){background:linear-gradient(115deg,#14141232,transparent 55%,#19180e21),url('../assets/ui/medieval/valley.webp') center/cover no-repeat fixed!important}
+:root[data-ui=medieval] .carousel .mcard {
+  --cloth:#6c302b;
+  border:2px solid #bd9c64;
+  border-radius:44% 44% 10px 10px / 11% 11% 10px 10px;
+  background:radial-gradient(ellipse at 50% 32%,#d9bb7a44 0%,transparent 58%),linear-gradient(165deg,#493624,#271e17 60%,var(--cloth));
+  box-shadow:inset 0 0 0 4px #322318,inset 0 0 0 5px #b1935c99,0 15px 25px #100e0b88;
+  color:#ffedc0;
+}
+:root[data-ui=medieval] .carousel .mcard:before{border:1px solid #c9a36599;border-radius:inherit;inset:9px}
+:root[data-ui=medieval] .carousel .mcard:after{content:'';top:9px;left:50%;right:auto;transform:translateX(-50%);width:30px;height:32px;background:linear-gradient(90deg,#67302d,#a55343 50%,#69322d);clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%);pointer-events:none}
+:root[data-ui=medieval] .mcard .cart img{filter:drop-shadow(0 9px 6px #150f0ba8)}
+:root[data-ui=medieval] .mcard.lk .cart img{filter:saturate(.8) brightness(.88) drop-shadow(0 8px 6px #150f0b88)}
+:root[data-ui=medieval] .carousel .mcard>b{color:#ffe8b2;text-shadow:0 2px 4px #150c09}
+:root[data-ui=medieval] .carousel .mcard>small{color:#e5cda6}
+:root[data-ui=medieval] .cwrap .cnav,:root[data-ui=medieval] .kvnav button{border-radius:50%;aspect-ratio:1}
+:root[data-ui=medieval] :is(button.pri,.rival-ranks button,.mode-buttons button){border-radius:12px 3px / 8px 3px}
+:root[data-ui=medieval] .slot[data-s*="-legendary-"]{border:2px solid #bb8a37}
+
+/* Ground, figures and badges are independent of the HUD. */
+:root[data-ui] #gv :is(.realm-preview,.row>.stage,.realm-board),:root[data-ui] #kv :is(.kvp,.kvb){
+  background:none;border:0;box-shadow:none;border-radius:0
+}
+#gv .realm-preview{gap:8px;padding:0;overflow:visible;display:flex;flex-direction:column;align-items:stretch}
+#gv .row>.stage{padding:0}
+#gv .realm-board{padding:0;overflow:visible;cursor:zoom-in}
+.kingdom-map{filter:drop-shadow(0 3px 4px #09130bd1)}
+.hex-badge{filter:drop-shadow(0 .5px .65px #101918);user-select:none}
+:root[data-ui] #gv .realm-heading,:root[data-ui] #kv :is(.kvh .nm,.kvh small,.kvnav){
+  color:#fff0c6;text-shadow:0 2px 4px #101009,0 0 9px #17170c
+}
+#gv .realm-heading{justify-content:center;gap:12px;padding:2px 0;min-height:32px}
+#gv .realm-heading>span:first-child,#kv .kvh>div{background:linear-gradient(90deg,transparent,#201d16cb 18%,#201d16cb 82%,transparent);padding:3px 13px}
+#gv .realm-preview .needs-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;align-self:center;width:min(100%,460px)}
+:root[data-ui] #gv .needs-grid .need{background:#1e261ee8;border:1px solid #a48b5e88;border-radius:15px 4px;box-shadow:none;min-height:32px;gap:2px;padding:2px}
+:root[data-ui] #gv .need .plq{color:#fff0c9;text-shadow:0 1px 2px #000;background:none;box-shadow:none;border:0;font-variant-numeric:tabular-nums;padding:1px 2px}
+#gv .need .plq>.ico{display:none}
+#gv .need .mx{font-size:12px}
+#gv .realm-preview .opponent-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:5px;flex:none}
+#gv .realm-preview .opp{min-width:0}
+#gv .realm-preview .realm-commission{align-self:center}
+:root[data-ui] #gv #dock{align-self:center;flex:none;max-width:100%;background:linear-gradient(90deg,transparent,#1c211be0 18%,#1c211be0 82%,transparent);border:0;box-shadow:none;padding:3px 10px}
+:root[data-ui] #dock .dk svg{border:0;background:none}
+:root[data-ui] #dock :is(.workshop-rule,.dt,.placed-state b){color:#ffe9bc;margin-inline:0}
+#kv{background:radial-gradient(ellipse at 73% 50%,#10201610,#0d160f8a);backdrop-filter:none}
+#app:has(#kv) #gv :is(.realm-preview,.row>.stage){visibility:hidden}
+#kv .kvp{padding:8px 16px;height:min(760px,94dvh);width:min(600px,48vw)}
+#kv .kvb{flex:1;display:grid;place-items:center}#kv .kvb>svg{width:100%;height:100%;min-height:0}
+#kv .kvnav{font-size:17px}#kv .kvh .nm{font-size:21px}
+
+/* Four physical offers, each with a single pair and its price rule. */
+#gv>.auction-layout{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr)}
+#gv .auction-layout .auction-window{height:100%;flex:1}
+#gv .auction-layout .mw{height:100%;min-height:0}
+#gv .bidw>.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));flex:1;min-height:0;gap:10px;margin:12px 0;overflow:visible}
+#gv .bidw .pr1{display:grid;grid-template-columns:minmax(0,1fr) clamp(30px,3vw,40px);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"rank cost" "tile arrows";align-items:center;gap:3px 5px;padding:8px 10px;overflow:visible;min-height:0;min-width:0;margin:0}
+:root[data-ui=medieval] #gv .bidw .pr1{border:1px solid #927247;border-radius:18px 4px 16px 4px;background:radial-gradient(ellipse at 36% 46%,#f5e4b9,#d8bc86 78%,#c2a474);box-shadow:inset 0 0 0 3px #f2dfb455,0 3px 5px #4f391b45}
+:root[data-ui] #gv .bidw .rk{grid-area:rank;justify-self:start;display:grid;place-items:center;margin:0;width:30px;height:30px;border-radius:50%;border:1px solid #ddb66c;background:#4b3024;color:#fff0c8;font:700 19px/1 Georgia,serif;box-shadow:inset 0 0 0 2px #9b7549}
+#gv .bidw .cost{grid-column:1/-1;grid-row:1;justify-self:end;font-size:17px;line-height:1;gap:3px}
+#gv .bidw .tl{grid-area:tile;align-self:stretch;width:100%;height:100%;max-width:none;max-height:none;min-width:0;padding:0}
+#gv .bidw .tl>.tf{display:block;width:100%;height:100%;max-width:none;max-height:none;border:0;background:none}
+#gv .bidw .arr{grid-area:arrows;display:flex;align-items:center;justify-self:end;flex-direction:column;gap:4px}
+#gv .bidw .arr>button{width:36px;height:34px;min-height:0;background-position:center;margin:0}
+#gv .bidw .arr .ico{width:20px;height:20px}
+#gv .bidw .mwh{display:flex;position:relative;justify-content:flex-start;gap:8px}
+#gv .bidw .mwh h2{margin:0;text-align:left}
+.workshop-rule{margin-left:auto;flex:none;z-index:3;position:relative}
+.workshop-rule>summary{display:flex;cursor:pointer;list-style:none;gap:4px;align-items:center;font-size:15px;color:inherit}
+.workshop-rule>summary::-webkit-details-marker{display:none}
+.workshop-rule>p{position:absolute;z-index:5;right:0;top:100%;margin:5px 0 0;width:min(240px,55vw);font:16px/1.35 Georgia,serif;padding:12px;box-shadow:0 4px 14px #13150f77;background:#f5e3b5;color:#392b1f!important;border:1px solid #88673e;border-radius:3px}
+#gv .bid-controls{display:flex;gap:10px;align-items:center;flex:none}
+#gv .bid-controls>.bidr{flex:1;min-width:0;margin:0;min-height:38px}
+#gv .bid-controls>.wide{width:auto;min-width:104px;padding-inline:15px}
+#gv .bid-controls .bn{min-width:0;font-variant-numeric:tabular-nums}
+#gv .results .tr.rs{display:grid;grid-template-columns:minmax(75px,1fr) minmax(50px,.9fr) minmax(60px,1fr) minmax(42px,.48fr);gap:8px;align-items:center}
+#gv .results .tr.rs:not(.rsh){flex:1;min-height:0}
+#gv .results .who{min-width:0}
+#gv .results .tr.rs .tl{height:100%;min-height:0;width:100%;max-height:none;padding:0}
+#gv .results .tr.rs .tl>.tf{height:100%;width:100%;max-height:105px;max-width:none}
+#gv .results .tr.rs .mc{justify-self:center;white-space:nowrap}
+#gv .results .tr.rsh{font-size:15px;font-weight:700}
+#gv .results .tr.rsh span{justify-self:center}
+#gv .results .tr.rsh span:first-child{justify-self:start}
+#gv .results .wt .xm{top:4px;right:5%;pointer-events:none}
+#gv .results .gt .rkb{position:absolute;right:auto;left:0;top:4px;z-index:1}
+#gv .results>.rows{flex:1;min-height:0}
+
+.rarity-tabs{scrollbar-width:thin;scrollbar-color:#a98a57 #31271e}
+.rarity-tabs>*{flex-shrink:0}
+.rarity-tabs .quality-options{display:flex;align-items:center;gap:5px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#a98a57 transparent}
+.compact-quality{display:none}
+.quality-options button{flex:none}
+.rarity-tabs select{max-width:160px}
+.collection a.art-book{display:inline-flex;align-items:center;gap:4px;margin-left:14px;font-size:16px;color:inherit;text-underline-offset:3px}
+.collection .item-card>small{display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.quest-ledger>header:before{content:'';flex:0 0 44px;height:44px;background:url('../assets/ui/quest-map.png') center/contain no-repeat}
+.quest-ledger>header>div:first-of-type{flex:1}
+.item-art.hexes img,.detail-art.hexes img{clip-path:polygon(50% 0,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%)}
+.item-art.hexes img,.detail-art.hexes img,.painted-keep img{height:100%;width:auto;max-width:100%;object-fit:contain}
+:root[data-ui=medieval] #gv .phase-bid .auction-window{background:none;border:0;box-shadow:none;padding:0}
+:root[data-ui=medieval] #gv .bidw .mwh,:root[data-ui=medieval] #gv .bid-controls{padding:7px 12px;background:linear-gradient(90deg,#251d16f0,#433225ee 82%,#35251fe6);border-block:1px solid #b8955a}
+:root[data-ui=medieval] #gv .bidw .mwh h2,:root[data-ui=medieval] #gv .bidw .workshop-rule,:root[data-ui=medieval] #gv .bid-controls :is(label,.bn,small){color:#ffe8bc;text-shadow:0 1px 2px #140d07}
+:root[data-ui=medieval] #gv .bidw .pr1{background:radial-gradient(ellipse at 45% 45%,#bd9a5930,transparent 68%),linear-gradient(125deg,#f4e0b7f5,#e2c993f5 70%,#c8aa75f5);border:1px solid #b7985c;box-shadow:inset 0 0 0 3px #68442126,inset 0 0 0 4px #f5dfad6b,0 4px 9px #12100b70}
+:root[data-ui=medieval] #gv .bidw .pr1:after{content:'';position:absolute;width:14px;height:14px;right:5px;bottom:5px;border-right:2px solid #9d7e4c;border-bottom:2px solid #9d7e4c;border-radius:0 0 7px;pointer-events:none}
+:root[data-ui=medieval] #gv .realm-heading b{color:#fff0c6}
+@media(max-height:600px) and (orientation:landscape){
+  #gv>.auction-layout{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+  #gv .realm-preview,#gv .row>.stage{padding:0}
+  #gv .realm-preview{gap:3px}
+  #gv .realm-heading{min-height:24px}
+  #gv .realm-preview .opponent-strip{gap:3px}
+  #gv .realm-preview .opp{min-height:38px;padding:3px 4px}
+  #gv .realm-preview .opp.has-quest{min-height:42px}
+  #gv .realm-preview .opp .oi b{font-size:14px}
+  #gv .realm-preview .needs-grid .need{min-height:25px;flex-wrap:nowrap}
+  #gv .need>.ico{width:22px;height:22px}
+  #gv .need .mx{display:none}
+  #gv .bidw>.rows{gap:6px;margin:5px 0}
+  #gv .bidw .pr1{padding:3px 5px;gap:0 2px}
+  :root[data-ui=medieval] #gv .bidw .mwh,:root[data-ui=medieval] #gv .bid-controls{padding:3px 6px}
+  :root[data-ui] #gv .bidw .rk{width:22px;height:22px;font-size:15px}
+  #gv .bidw .cost{font-size:15px}
+  #gv .bidw .cost .ico{width:17px;height:17px}
+  #gv .bidw .arr>button{width:30px;height:27px}
+  #gv .bidw .arr{gap:2px}
+  #gv .bidw .arr .ico{width:15px;height:15px}
+  #gv .bidw .mwh{min-height:24px;flex:none}
+  #gv .bidw .mwh>svg{width:23px;height:23px}
+  #gv .bidw .mwh h2{font-size:16px}
+  #gv .bid-controls{gap:6px}
+  #gv .bid-controls>.wide{min-width:76px;min-height:37px;padding:4px 8px}
+  #gv .bid-controls .bidr label span,#gv .workshop-rule>summary span{display:none}
+  #gv .bid-controls .bn{font-size:19px}
+  #gv .bid-controls .bidr{gap:4px}
+  #gv .results .tr.rs{grid-template-columns:minmax(60px,1fr) minmax(52px,1fr) minmax(56px,1fr) 42px;gap:4px}
+  #gv .results .tr.rsh{font-size:13px}
+  #gv .results .tr.rs .tl>.tf{max-height:none}
+  #gv .results .gt .rkb,#gv .results .wt .xm{top:1px}
+  #kv .kvp{width:min(420px,54vw);height:96dvh;padding:4px 12px;gap:5px}
+  #kv .kvnav{font-size:15px}
+  .collection .rarity-tabs select{max-width:111px;font-size:14px;min-width:0}
+  .collection .rarity-tabs .quality-options{display:none}
+  .compact-quality{display:flex;align-items:center;gap:6px;margin-right:auto}
+  .collection .item-card.slot{display:grid;grid-template-rows:minmax(45px,1fr) auto auto 20px;gap:3px;align-items:center;justify-items:center;align-content:stretch}
+  .collection .item-card .item-art{width:100%;min-height:0;height:100%}
+  .collection .item-card .rarity-label{font-size:12px;letter-spacing:.06em}
+  .collection .item-card>b{font-size:15px;line-height:1.12;overflow-wrap:anywhere}
+}
+@media(max-width:700px) and (orientation:landscape){
+  #gv .realm-preview .opp:not(.has-quest){display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;gap:3px}
+  #gv .realm-preview .opp:not(.has-quest)>.av{width:20px;height:24px}
+  #gv .realm-preview .opp:not(.has-quest) .oi b{padding:0;margin:0;line-height:1.18}
+}
+@media (prefers-reduced-motion:no-preference){
+  :root[data-ui=medieval] :is(.category-card,.item-card,.rival-ranks button,.mode-buttons button,.pri){transition:filter .2s,box-shadow .2s,translate .2s}
+  :root[data-ui=medieval] :is(.category-card,.item-card,.rival-ranks button,.mode-buttons button,.pri):hover:enabled{translate:0 -2px}
+  :root[data-ui=medieval] :is(.category-card,.item-card,.rival-ranks button,.mode-buttons button,.pri):active:enabled{translate:0 1px}
+  .surface-enter-left .bidw .pr1{animation:dealOffer .45s cubic-bezier(.18,.8,.3,1) both}
+  .surface-enter-left .bidw .pr1:nth-child(2){animation-delay:55ms}
+  .surface-enter-left .bidw .pr1:nth-child(3){animation-delay:100ms}
+  .surface-enter-left .bidw .pr1:nth-child(4){animation-delay:145ms}
+  @keyframes dealOffer{from{opacity:0;transform:translateY(8px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+}
