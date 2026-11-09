@@ -1,0 +1,18 @@
+{
+  "rules": {
+    "standings": {
+      ".indexOn": ["w"],
+      ".read": "auth != null && query.orderByChild == 'w' && query.limitToLast != null && query.limitToLast <= 50",
+      "$uid": {
+        ".write": "auth != null && auth.uid == $uid",
+        ".validate": "newData.hasChildren(['n', 'a', 'w', 'p', 'b'])",
+        "n": { ".validate": "newData.isString() && newData.val() == root.child('users').child($uid).child('n').val()" },
+        "a": { ".validate": "newData.isString() && newData.val() == root.child('users').child($uid).child('a').val()" },
+        "w": { ".validate": "newData.isNumber() && newData.val() == root.child('users').child($uid).child('st/w').val()" },
+        "p": { ".validate": "newData.isNumber() && newData.val() == root.child('users').child($uid).child('st/p').val()" },
+        "b": { ".validate": "newData.isNumber() && newData.val() == root.child('users').child($uid).child('st/b').val()" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

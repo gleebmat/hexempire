@@ -1,0 +1,137 @@
+/* Legibility and containment apply to both art directions. */
+*{scrollbar-width:thin;scrollbar-color:#b28a48 #32261d}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:#32261d;border:1px solid #755535;border-radius:3px}
+*::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#806135,#d0ae6b,#8a6838);border:2px solid #32261d;border-radius:3px}
+button,input,select{touch-action:manipulation}
+select{font:inherit;max-width:100%;color:inherit;background:#2a302b;border:1px solid #c6a767;border-radius:5px;padding:8px;min-height:44px}
+.rpw{border:0;background:none;box-shadow:none;padding:0;margin:0;min-width:120px;text-shadow:none}
+.rpw .hbar{width:100%;min-height:30px;font-size:15px}
+.prof .pt2{font-size:16px}.prof .tb{min-height:28px}
+.mtop .plq.big{font-size:22px;min-height:40px}
+.daily-quests{width:min(1280px,100%);gap:14px}
+.daily-quests>header p,.quest-selection header p{font-size:17px;line-height:1.4}
+.daily-quest-list,.quest-choice-list{overflow:auto;overscroll-behavior:contain;padding:5px 14px 8px 4px;scroll-padding:8px}
+.daily-quest,.quest-option{flex:0 0 auto;grid-template-columns:220px minmax(0,1fr) 32px;gap:24px;min-height:182px;height:auto;padding:20px 24px;overflow:visible}
+.daily-quest .quest-diagram,.quest-option .quest-diagram{width:220px;height:135px;max-width:100%;align-self:center;overflow:visible}
+.daily-quest-copy,.quest-option>div{min-width:0;overflow-wrap:anywhere}
+.daily-quest h2,.quest-option h2{font-size:23px;line-height:1.25;margin:5px 0 8px}
+.daily-quest p,.quest-option p{font-size:19px;line-height:1.35;margin:0 0 12px}
+.daily-quest .eyebrow,.quest-option .eyebrow{font-size:12px;letter-spacing:.12em}
+.quest-rewards{gap:18px;row-gap:8px}.quest-rewards>span{font-size:19px;gap:6px}.quest-rewards .ico{width:28px;height:28px}.quest-rewards small{font-size:16px}
+.quest-availability,.cooldown{display:block;font-size:15px;margin-top:8px;line-height:1.3}
+.quest-rules p{font-size:16px}.quest-rules>span{font-size:14px}.daily-quests>footer{font-size:15px;line-height:1.3}
+.ledger-title{grid-template-columns:170px minmax(0,1fr)}.ledger-title .quest-diagram{height:auto;aspect-ratio:220/135}.ledger-quest h3{font-size:20px}.ledger-quest p{font-size:18px}.ledger-quest .quest-rewards>span{font-size:18px}.quest-count{font-size:20px}
+.lobby-difficulty{display:flex;flex-direction:column;gap:7px;width:100%;font-size:15px;text-align:center}.lobby-difficulty select{width:100%;font-size:16px}.lobby-difficulty>span{color:inherit}.lobby-seats>section{min-width:0}.lobby-seats b{font-size:17px}.lobby-seats small{font-size:15px}
+.glory-screen{width:min(1180px,96vw);height:min(900px,94dvh);min-height:0;padding:24px;display:flex;flex-direction:column;gap:18px;color:#f3e4c5}
+.page-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;flex:none}.page-heading>div{text-align:center}.page-heading h1{font-size:32px;margin:5px 0}.page-heading button{min-width:44px;min-height:44px;padding:6px}.page-heading .eyebrow{font-size:12px}.score-medallion{display:flex;align-items:center;gap:8px;font-size:26px}
+.glory-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.7fr);align-items:center;gap:10px 30px;flex:none;padding:16px 22px;border:1px solid #c4a76e77;background:#10262a;border-radius:10px}.glory-summary>div:first-child{display:flex;align-items:center;gap:18px;grid-row:1/3}.glory-summary h2{font-size:27px;line-height:1.25;margin:4px 0}.glory-summary small{font-size:16px}.glory-summary p{margin:0;font-size:16px;text-align:center}.glory-summary .hbar{height:30px}.glory-summary .hbar span{font-size:16px}
+.glory-road{flex:1;min-height:0;overflow:auto;position:relative;padding:12px 15px 15px 48px;display:flex;flex-direction:column;gap:20px;scroll-padding:15px}.arena{flex:none;position:relative;display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:24px;align-items:center;min-height:158px;padding:16px 24px;border:1px solid #c2a57366;border-radius:12px;background:linear-gradient(115deg,#2b4145,#11242a)}.arena:before{content:'';position:absolute;top:-22px;bottom:-22px;left:-26px;width:3px;background:#ad8d51}.arena-node{position:absolute;z-index:1;left:-45px;top:calc(50% - 20px);display:grid;place-items:center;width:40px;height:40px;background:#4b3930;border:2px solid #b18e51;border-radius:50%;color:#f6dfac;font-size:19px}.arena:first-child:before{top:50%}.arena:last-child:before{bottom:50%}.arena.current{border:2px solid #f0ce79;box-shadow:0 0 20px #cda34b22}.arena.current .arena-node{background:#b49451;color:#281d13}.arena.locked .arena-illustration{filter:saturate(.55)}.arena-illustration{height:125px;display:flex;align-items:center;justify-content:center}.arena-illustration img{max-width:100%;height:100%;object-fit:contain}.arena-copy small{font-size:12px;letter-spacing:.1em;color:#d7c18d}.arena h2{font-size:26px;margin:5px 0 12px;line-height:1.2}.arena-requirements{display:flex;gap:22px;font-size:19px}.arena-requirements>span{display:flex;align-items:center;gap:7px}.arena-status{font-size:15px;color:#f2da9c}.glory-screen>footer{display:flex;align-items:center;justify-content:space-between;gap:20px;flex:none;font-size:16px;line-height:1.4}.glory-screen>footer>span{max-width:780px}.glory-screen>footer .ico{vertical-align:middle}
+#gv .plq{font-size:19px;min-height:30px;gap:5px}#gv .plq>.ico{min-width:24px;width:24px;height:24px}#gv .rd{font-size:20px}#gv .rd small{font-size:16px}#gv .tmx{font-size:24px}#gv .tabs svg{width:25px;height:25px}#gv .tabs em{font-size:14px}
+#gv .bn{font-size:25px}#gv .bn small{font-size:17px}#gv .bidr label{font-size:18px}#gv .rkb{font-size:18px}#gv .cost{font-size:18px}#gv .cost .ico{width:26px;height:26px}#gv .pr1 .chip{font-size:17px}#gv .pr1 .chip svg.ico{width:30px;height:30px}#gv .arr button{width:40px;height:34px;font-size:20px}#gv .arr{gap:3px}
+#gv .need{min-height:38px}#gv .need>.ico{width:31px;height:31px}#gv .need .plq{font-size:17px;min-height:28px}#gv .mx{font-size:15px}#gv .realm-summary-label{display:none}#gv .opp .oi b{font-size:17px}#gv .opp .plq{font-size:16px}#gv .who b{font-size:18px}#gv .mc{font-size:18px}#gv .mc svg.ico{width:24px!important;height:24px!important}#gv .gain{font-size:27px}
+#gv .quest-hud{min-height:40px;gap:5px}#gv .quest-hud small{font-size:16px}#gv .quest-hud .ico{width:25px;height:25px}.player-quest b{font-size:14px}.player-quest small{font-size:15px}#gv .opp .player-quest b{font-size:13px}#gv .pr .nm{font-size:17px}#gv .pr .plq{font-size:17px}#gv .dk+button,#gv .dock>button{font-size:18px;min-height:44px}
+@media(max-height:600px) and (orientation:landscape){
+  .daily-quests{gap:8px}.daily-quests>header{gap:12px}.daily-quests h1{font-size:22px}.daily-quests>header p,.quest-rules p,.daily-quests>footer{display:none}.daily-quests>header button{min-height:40px;font-size:14px}.quest-reset{font-size:14px}.quest-rules{padding-top:6px}.quest-rules>span{font-size:13px}
+  .daily-quest,.quest-option{grid-template-columns:165px minmax(0,1fr) 24px;gap:16px;min-height:157px;padding:14px 16px}.daily-quest .quest-diagram,.quest-option .quest-diagram{width:165px;height:102px}.daily-quest h2,.quest-option h2{font-size:19px}.daily-quest p,.quest-option p{font-size:17px;line-height:1.3;margin-bottom:8px}.daily-quest .eyebrow,.quest-option .eyebrow{font-size:10px}.quest-rewards>span{font-size:18px}.quest-rewards small{display:none}.quest-rewards .ico{width:26px;height:26px}.quest-availability,.cooldown{font-size:13px;margin-top:6px}
+  .quest-selection{padding:12px 16px;gap:8px}.quest-selection header h1{font-size:23px}.quest-selection header p,.selection-clock small{display:none}.selection-clock .tmx{font-size:22px}.selection-players b{font-size:12px}.selection-players small{font-size:11px}.selection-players+.pri{font-size:14px;min-height:40px;max-width:230px}.quest-selection footer{gap:10px}.selection-players>span{grid-template-columns:24px auto}.selection-players svg{width:24px;height:24px}.ledger-title{grid-template-columns:145px minmax(0,1fr)}.ledger-quest h3{font-size:18px}.ledger-quest p{font-size:16px}
+  .glory-screen{padding:12px 18px;gap:8px}.page-heading h1{font-size:24px}.page-heading .eyebrow{display:none}.glory-summary{padding:9px 15px;gap:4px 18px}.glory-summary>div:first-child>svg{width:48px;height:48px}.glory-summary h2{font-size:21px}.glory-summary small,.glory-summary p{font-size:14px}.glory-summary .hbar{height:25px}.glory-screen>footer>span{font-size:13px;max-width:470px}.glory-screen>footer button{font-size:13px;min-height:40px}.arena{min-height:130px;grid-template-columns:105px minmax(0,1fr) auto;padding:12px 18px;gap:16px}.arena-illustration{height:100px}.arena h2{font-size:22px}.arena-copy small{font-size:10px}.arena-requirements{font-size:17px}
+  .lobby-difficulty>span{display:none}.lobby-difficulty select{font-size:14px;min-height:40px;padding:5px}.lobby-seats b{font-size:15px}.lobby-seats small{font-size:13px}.lobby-room .lobby-seats>section{padding:8px;gap:5px}.lobby-room header p{display:none}.lobby-room footer button{min-height:40px;font-size:14px}.lobby-code>span{font-size:12px}
+  #gv .hd{min-height:46px;padding:4px 8px;gap:8px}#gv .tabs em{display:none}#gv .rd{font-size:16px}#gv .rd small{font-size:13px}#gv .tabs span{padding:4px 9px}#gv .tabs .ico{width:24px;height:24px}#gv .tmx{font-size:21px}#gv .hr{gap:4px}#gv .hr>.plq{font-size:18px;min-height:30px;padding:2px 5px}#gv .hr>.plq .ico{width:25px;height:25px}#gv .hd .ib{min-width:36px;min-height:36px;padding:4px}#gv .quest-hud small{font-size:13px}#gv .quest-hud .ico{width:22px;height:22px}#gv .hr>[data-a=full],#gv .hr>[data-a=mus]{display:none}
+  #gv .auction-layout{gap:10px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}#gv .auction-window{padding:10px}#gv .mw h2{font-size:17px;margin:0 0 5px}#gv .mw .sub{display:none}#gv .pr1 .chip{font-size:15px;padding:1px 3px}#gv .pr1 .chip svg.ico{width:26px;height:26px}#gv .pr1 .cl{gap:3px}#gv .arr button{width:35px;height:27px;min-height:27px;font-size:18px}#gv .cost{font-size:16px}#gv .cost .ico{width:24px;height:24px}#gv .rkb{font-size:16px}#gv .pr1 .tl{max-width:90px}#gv .pr1{gap:4px}#gv .bidr{gap:7px;min-height:35px;margin-bottom:5px}#gv .bidr label{font-size:16px}#gv .bn{font-size:21px;min-width:58px}#gv .bn small{font-size:14px}#gv .mw .wide{min-height:39px;font-size:16px}
+  #gv .realm-preview{padding:10px;gap:6px}#gv .realm-heading{font-size:16px;min-height:28px}#gv .realm-heading>.plq{font-size:17px;min-height:27px}#gv .needs-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}#gv .need{flex-wrap:wrap;gap:0;min-height:48px;padding:2px}#gv .need>.ico{width:27px;height:27px}#gv .need .plq{font-size:14px;min-height:18px;padding:0;background:none;border:0;box-shadow:none}#gv .need .plq>.ico{display:none}#gv .need .mx{display:none}#gv .opponent-strip{gap:5px}#gv .opp{min-height:44px;padding:5px;gap:4px}#gv .opp>svg.av{width:29px;height:29px}#gv .opp .oi b{font-size:13px;margin:0}#gv .opp .plq{font-size:14px;min-height:18px;padding:0 3px}#gv .opp .plq>.ico{width:17px;height:17px;min-width:17px}#gv .opp .eyeb{display:none}#gv .opp.has-quest{min-height:65px}#gv .opp .player-quest b{display:none}#gv .opp .player-quest small{font-size:13px}#gv .opp.has-quest>.player-quest{min-height:20px}#gv .opp .player-quest svg.ico{width:20px;height:20px}
+  #gv .row>.stage{padding:7px}#gv>.row{grid-template-columns:minmax(0,1fr) 145px;gap:8px}#gv .row>aside{gap:5px}#gv .pr{padding:5px;gap:3px}#gv .pr .nm{font-size:13px}#gv .pr .plq{font-size:15px;min-height:21px;padding:0 3px}#gv .pr .plq>.ico{width:20px;height:20px;min-width:20px}#gv .pr .oh>svg{width:27px;height:27px}#gv .pr .oh>svg.ico:not(.av){display:none}#gv .pr .player-quest b{display:none}#gv .pr .player-quest small{font-size:13px}#gv .pr .player-quest .ico{width:19px;height:19px}#gv .pr>.player-quest{min-height:20px}#gv .dock{gap:6px;min-height:46px}#gv .dock>button{font-size:15px;min-height:40px;padding:6px 12px}
+  #gv .tr.rs .who b,#gv .who b{font-size:14px}#gv .tr.rsh{font-size:11px}#gv .mc{font-size:16px}#gv .mc svg.ico{width:21px!important;height:21px!important}#gv .gain{font-size:22px}#gv .wn .chips{display:none}#gv .tr:not(.rs){grid-template-columns:minmax(0,1fr) 62px auto}#gv .realm-commission{display:none}
+}
+@media(max-width:700px) and (orientation:landscape){#gv .auction-layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}#gv .tabs{gap:2px}#gv .tabs span{padding:4px 5px}#gv .hr>.plq{font-size:16px}#gv .hd{gap:5px}#gv .rd{font-size:14px}#gv .quest-hud{padding:3px}#gv .quest-hud .ico{width:19px;height:19px}#gv .pr1 .cl{flex-direction:column;align-items:flex-start;gap:1px}#gv .pr1 .chip{font-size:14px;min-height:22px}#gv .pr1 .chip .ico{width:23px;height:23px}#gv .auction-window{padding:8px}#gv .opp .oi b{font-size:12px}.lobby-seats{gap:6px}.lobby-difficulty select{font-size:13px}}
+#gv .pr1{grid-template-columns:28px minmax(95px,1fr) 106px 75px 44px}
+#gv .pr1 .cl{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+#gv .arr{flex-direction:column;align-items:center;gap:3px}
+#gv .arr button{flex:none}
+@media(max-height:600px) and (orientation:landscape){
+ #gv .pr1{grid-template-columns:22px 82px minmax(94px,1fr) 52px 72px;gap:4px;padding:3px 2px}
+ #gv .pr1 .cl{flex-direction:row;align-items:center;justify-content:center;gap:3px}
+ #gv .pr1 .chip{padding:0 2px;gap:1px;font-size:15px}
+ #gv .pr1 .chip.e{display:none}
+ #gv .pr1 .tl{max-width:none;width:100%;padding:0}
+ #gv .arr{flex-direction:row;gap:3px}
+ #gv .arr button{width:34px;height:30px;min-height:30px}
+ #gv .cost{font-size:15px;gap:0}
+ #gv .cost .ico{width:20px;height:20px}
+}
+@media(max-width:700px) and (orientation:landscape){
+ #gv .pr1{grid-template-columns:20px minmax(75px,1fr) 45px 65px;gap:4px}
+ #gv .pr1 .cl{display:none}
+ #gv .arr button{width:30px;height:30px}
+ #gv .pr1 .tl svg{max-width:120px}
+}
+@media(max-height:600px) and (orientation:landscape){#gv .pr.me{flex:1}#gv .pr .mini{display:none}#gv .pr{min-height:62px}#gv .pr .st{flex-wrap:nowrap;gap:3px}#gv .pr .st .plq{font-size:14px}#gv .pr .st .plq>.ico{width:19px;height:19px;min-width:19px}}
+.card{max-height:94dvh;overflow:auto;overscroll-behavior:contain}
+.rarity-tabs button{font-size:16px;min-height:44px}.rarity-tabs select{font-size:17px;min-height:44px}.item-detail.pn{justify-content:flex-start}.item-card .rarity-label{font-size:13px}.item-card>b{font-size:17px}.item-card>small{font-size:15px}.category-card{font-weight:400;text-shadow:none}.category-card h2{font-size:25px}.category-card p{font-size:18px;line-height:1.4}.category-card .eyebrow{font-size:11px}
+@media(min-height:601px) and (max-height:820px) and (orientation:landscape){
+ #gv .pr1{grid-template-columns:25px minmax(76px,1fr) 128px 65px 78px;padding:5px;gap:5px}
+ #gv .pr1 .cl{flex-direction:row;gap:3px}
+ #gv .pr1 .chip{font-size:16px;padding:2px 3px;gap:1px}
+ #gv .pr1 .chip .ico{width:26px;height:26px}
+ #gv .arr{flex-direction:row;gap:4px}
+ #gv .arr button{width:36px;height:34px}
+}
+@media(min-height:601px) and (max-width:1100px){#gv .pr1{grid-template-columns:24px minmax(65px,1fr) 116px 60px 70px;gap:4px;padding:4px}#gv .arr button{width:32px}#gv .pr1 .chip{font-size:15px}#gv .pr1 .chip .ico{width:24px;height:24px}}
+@media(max-height:600px) and (orientation:landscape){
+ .rarity-tabs{gap:5px;padding:6px}.rarity-tabs button{font-size:14px;min-height:40px;padding:5px 10px}.rarity-tabs select{font-size:14px;min-height:40px;padding:5px;max-width:125px}.rarity-tabs button .rarity-label{font-size:14px;letter-spacing:0}.item-card.slot{padding:8px;gap:6px}.collection-grid{grid-auto-rows:205px}.item-card .rarity-label{font-size:12px}.item-card>b{font-size:15px;line-height:1.3}.item-card>small{font-size:14px}.item-art{height:105px;min-height:85px;flex:none}.item-detail.pn{padding:10px;gap:8px}.detail-art{height:95px;min-height:95px}.item-detail h2{font-size:19px}.item-detail p{font-size:15px}.item-detail button{font-size:15px;min-height:40px}.collection .pager{min-height:38px}.collection .pager button{min-height:36px;min-width:40px}.collection-header h1,.boutique-header h1{font-size:22px}.collection-header button,.boutique-header button{font-size:15px;min-height:40px}.category-card{padding:12px;gap:12px}.category-card h2{font-size:21px}.category-card p{font-size:15px;line-height:1.3}.category-card .eyebrow{display:none}.category-card .category-art{min-height:0}.category-card .category-art>img{max-height:100px}
+ .card{padding:16px}.setr{font-size:18px;min-height:42px}.setr button{font-size:16px;min-height:40px}.card .wide{font-size:17px;min-height:42px}
+}
+#gv .wn{min-width:0;flex:1}
+#gv .tr:not(.rs) .tl{min-height:0;height:100%;max-height:68px}
+#gv .tr:not(.rs) .tl svg{max-height:100%;width:100%;border-radius:3px}
+#gv .wn .chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;width:100%}
+#gv .wn .chip{font-size:14px;min-width:0;gap:2px;padding:2px 3px}
+#gv .wn .chip .ico{width:20px;height:20px}
+@media(max-width:1100px){#gv .wn .chips{display:none}}
+@media(max-height:600px) and (orientation:landscape){#gv .wn .chips{display:none}}
+@media(max-height:600px) and (orientation:landscape){
+ .collection-header,.boutique-header{padding:0;min-height:42px}.collection-header h1,.boutique-header h1{margin:0}.collection,.boutique{gap:6px}.collection .rarity-tabs{padding:3px;gap:4px;min-height:45px}.collection .rarity-tabs button{min-height:36px}.collection .rarity-tabs select{min-height:36px}.collection .collection-grid{grid-auto-rows:180px}.collection .item-art{height:80px;min-height:80px}.collection .item-card.slot{gap:4px;padding:8px}.collection .item-card>b{font-size:15px;line-height:1.2}.collection .item-card>small{font-size:13px}.collection .pager{min-height:32px}.collection .pager button{min-height:32px}.collection .collection-body{min-height:0}
+ #gv .tr.rs{grid-template-columns:minmax(80px,1fr) 57px 70px 43px 43px;gap:4px;padding:3px 0}
+ #gv .tr.rs .who{flex-direction:row;align-items:center;gap:5px;min-width:0;height:auto}
+ #gv .tr.rs .who b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+ #gv .tr.rs .who svg{width:25px;height:25px;flex:none}
+ #gv .tr.rs .tl{height:33px;min-height:0;padding:0;gap:2px}
+ #gv .tr.rs .tl svg{height:100%;max-height:33px;width:100%;max-width:65px}
+ #gv .tr.rs .gt .rkb{font-size:13px;padding:2px 3px}
+ #gv .tr.rs .mc{font-size:17px;padding:3px 1px;min-width:0;min-height:26px;justify-content:center}
+ #gv .tr.rs .mc svg.ico{display:none}
+ #gv .tr.rs .xm{width:14px;height:14px;top:-2px}
+ #gv .tr.rs .xm .ico{width:13px;height:13px}
+}
+@media(max-width:700px) and (orientation:landscape){#gv .tr.rs{grid-template-columns:minmax(65px,1fr) 44px 53px 36px 36px;gap:3px}#gv .tr.rs .who svg{display:none}#gv .tr.rs .who b{font-size:14px}#gv .tr.rs .mc{font-size:16px}}
+@media(max-height:600px) and (orientation:landscape){
+ .rival-court.game-surface{padding:12px 16px}.rival-court header h1{font-size:23px}.rival-court .bot-seats .rival-seat{padding:8px}.rival-court .rival-seat h2{font-size:15px;margin:4px 0 10px}.rival-court.game-surface .rival-ranks button{min-height:40px;grid-template-columns:22px minmax(0,1fr) 34px;gap:5px;padding:5px 6px}.rival-ranks button b{font-size:14px}.rival-ranks button em{font-size:12px}.rank-symbol svg.ico{width:23px;height:23px}.rival-court .mode-choice{padding:8px 12px;min-height:48px}.mode-choice b{font-size:15px}.mode-choice p{display:none}.mode-buttons button{min-height:40px;font-size:14px;padding:6px 12px}.rival-court footer{margin-top:10px}.party-reward{font-size:16px}.party-reward small{display:none}.rival-court .setup-actions button{font-size:15px;min-height:40px;padding:6px 12px}.rival-court .setup-actions{gap:7px}
+ .quest-owner b{font-size:15px}.quest-owner>span{font-size:13px}.quest-ledger .ledger-note{font-size:14px}.quest-ledger .eyebrow{display:none}
+}
+@media(max-height:600px) and (orientation:landscape){#gv .tr.rs{padding:0}#gv .tr.rs .tl{height:27px}#gv .tr.rs .tl svg{max-height:27px}#gv .tr.rs .mc{min-height:24px;padding:2px 1px}#gv .phase-res .mwh .tmx{display:none}#gv .phase-res .mwh{min-height:25px}#gv .phase-res .tr.rsh{margin-top:5px}#gv .phase-res .mw>.rows{margin:6px 0;gap:4px}}
+@media(max-height:600px) and (orientation:landscape){
+ #gv .tr:not(.rs){padding:0;grid-template-columns:minmax(0,1fr) 54px auto;gap:6px}
+ #gv .tr:not(.rs) .who>svg{width:28px;height:28px}
+ #gv .tr:not(.rs) .tl{height:28px;max-height:28px;padding:0}
+ #gv .tr:not(.rs) .tl svg{max-height:28px}
+ #gv .gain{display:flex;flex-direction:row;align-items:center;gap:6px;font-size:21px;line-height:1.2}
+ #gv .gain small{font-size:16px}
+ #gv .gain small .plq{min-height:24px;font-size:16px;padding:1px 4px}
+ #gv .gain small .plq svg.ico{width:20px;height:20px;min-width:20px}
+ #gv :is(.phase-sum,.phase-end) .mw>.rows{margin:6px 0;gap:5px}
+ #gv .end-actions>button{font-size:15px;min-height:39px;padding:5px 9px}
+}
+@media(max-height:600px) and (orientation:landscape){#gv .phase-end .opponent-strip{display:none}#gv .phase-end .auction-window{height:100%}#gv .phase-end .rew .rwm{font-size:14px}#gv .phase-end .rew .rwm small{font-size:13px}#gv .phase-end .rew .plq.big{font-size:20px;min-height:32px}#gv .phase-end .rew .tb{font-size:15px}}
+.quest-diagram>text:last-child{display:none}
+@media(max-height:600px) and (orientation:landscape){#gv .bidw>.rows{margin:6px 0;gap:4px}}
+@media(max-height:600px) and (orientation:landscape){
+ #gv .opp.has-quest{display:grid;grid-template-columns:29px minmax(0,1fr) 34px;align-items:center;gap:4px;min-height:54px;padding:5px}
+ #gv .opp.has-quest>.player-quest{grid-column:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:40px;padding:1px;margin:0;width:34px}
+ #gv .opp.has-quest>.player-quest>span{display:flex;justify-content:center}
+ #gv .opp.has-quest>.player-quest .ico{width:18px;height:18px}
+ #gv .opp.has-quest>.player-quest small{font-size:13px}
+ #gv .opp.has-quest .oi{min-width:0}.opp.has-quest .oi b{padding:0}
+ #gv .pr1{padding:0 2px}
+}
+@media(max-width:700px) and (orientation:landscape){#gv .opp.has-quest{grid-template-columns:minmax(0,1fr) 34px}#gv .opp.has-quest>svg.av{display:none}#gv .opp.has-quest>.player-quest{grid-column:2}}
+@media(max-height:600px) and (orientation:landscape){.collection .item-detail.pn{gap:6px}.collection .item-detail p{display:none}.collection .detail-art{height:70px;min-height:70px}.collection .item-detail h2{font-size:19px}.collection .item-detail .wide{flex:none;min-height:40px;font-size:15px}.collection .item-detail .rarity-label{font-size:12px}}

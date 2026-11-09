@@ -1,0 +1,94 @@
+/* The Great Hall: a reversible parchment, oak, brass and crimson art direction. */
+:root[data-ui=medieval]{--bg:#201b13;--panel:#e5d0a0;--ink:#342719;--mut:#776040;--gold:#b28c49;--goldd:#5a3a23;--glow:#d3b173;--paper:linear-gradient(110deg,#eedeb2dc,#d9bd83b0),url('../assets/ui/medieval/parchment.svg');--oak:linear-gradient(90deg,#22160b40,#75522b30),url('../assets/ui/medieval/timber.svg');--red:linear-gradient(110deg,#943e36,#572824);color-scheme:dark}
+:root[data-ui=medieval] body{background:radial-gradient(ellipse at 50% 30%,#503e1830,#160f0bd9),var(--scene) center/cover fixed!important;color:#f3e2bb}
+:root[data-ui=medieval] button{color:#f0dbad;background:var(--oak) center/100% 100%;border:2px solid #aa824a;border-radius:3px;box-shadow:inset 0 0 0 1px #e3c99155,inset 0 -4px 5px #1e100aa0,0 3px 7px #100b09a0;text-shadow:0 1px 2px #160c08;letter-spacing:.025em;font-weight:700}
+:root[data-ui=medieval] button.pri{background:var(--red);color:#fff1c7;border-color:#d0b074;box-shadow:inset 0 0 0 2px #4b201e,inset 0 3px 9px #ffbd8440,0 4px 10px #1a0e0a88;text-shadow:0 1px 2px #2c100b}
+:root[data-ui=medieval] button:hover{filter:brightness(1.12);border-color:#ecd39a}:root[data-ui=medieval] button:disabled{filter:grayscale(.7);opacity:.48}:root[data-ui=medieval] button:focus-visible{outline:3px solid #eac26c;outline-offset:3px}
+:root[data-ui=medieval] :is(input,select){background:#f1dfb9;color:#392a19;border:2px solid #8b663b;border-radius:3px;box-shadow:inset 0 2px 6px #5e391d33;color-scheme:light}
+:root[data-ui=medieval] :is(.pn,.game-surface,.card.pn,.room-setup,.rival-court.bot-setup,.quest-selection,.quest-ledger,.kvp,.shop-hub,.collection-shell){background:var(--paper) center/100% 100%;color:#35291d;border:3px solid #73502e;border-radius:4px;box-shadow:inset 0 0 0 1px #f4dfab,inset 0 0 25px #67421e40,0 0 0 2px #261c13,0 12px 35px #0c090b99}
+:root[data-ui=medieval] :is(h1,h2,h3){color:#60332a;text-shadow:0 1px 0 #fff5d088}
+:root[data-ui=medieval] :is(p,.how,.room-setup header p,.room-illustration p,.quest-selection header p,.rival-description,.party-reward small,.daily-quests>footer,.ledger-note){color:#665132}
+:root[data-ui=medieval] .eyebrow{color:#7b4a2e}
+:root[data-ui=medieval] .plq{background:#3e2a1c;color:#f5dfa7;border:1px solid #b38d50;border-radius:3px;box-shadow:inset 0 1px 3px #100a06}
+:root[data-ui=medieval] .tb{border-radius:4px;background:#493323;border-color:#c4a368;color:#f6e7b8;box-shadow:none}
+:root[data-ui=medieval] .hbar{background:#39271c;border:2px solid #96703e;border-radius:2px;box-shadow:inset 0 1px 4px #100a08,0 0 0 1px #e6ca8c55;overflow:hidden}
+:root[data-ui=medieval] .hbar>i{background:linear-gradient(#ba6550,#823f32 50%,#632c26);border-right:1px solid #f5cc86;border-radius:0;box-shadow:inset 0 1px 1px #ffd69980}
+:root[data-ui=medieval] .hbar span{color:#fff2c5;text-shadow:0 1px 3px #180c05;font-size:16px}
+:root[data-ui=medieval] .mtop.pn{background:var(--oak) center/100% 100%;border:2px solid #b28b50;box-shadow:inset 0 0 0 2px #3a2418,0 5px 20px #0009;padding:12px 16px;color:#f0d7a6;flex-wrap:nowrap}
+:root[data-ui=medieval] .mtop .prof{background:none;box-shadow:none;border-color:#b38f53;padding:5px 9px;min-width:140px}
+:root[data-ui=medieval] .mtop .rpw{background:none;box-shadow:none;border:0;padding:0;flex:1;max-width:360px;min-width:100px}
+:root[data-ui=medieval] .mtop .pn2 b{font-size:20px;color:#f3dfb6}
+.theme-quick span{font-size:14px}.theme-choice{display:flex;gap:9px;align-items:center;justify-content:space-between;margin:4px 0 20px;flex-wrap:wrap}.theme-choice>span{font-size:19px}.theme-choice button{font-size:16px;min-height:44px;margin:0}.theme-choice button[aria-pressed=true]{outline:2px solid #e5be70;outline-offset:2px}
+:root[data-ui=medieval] .lkb{bottom:auto;top:15px;right:12px;background:#5f3c27;border-color:#b79258;border-radius:3px;padding:4px}
+:root[data-ui=medieval] .hall-emblem:before{border-color:#91632e;border-radius:3px;transform:rotate(45deg);inset:20% 21%;box-shadow:0 0 0 4px #dfc18755}.hall-emblem i{display:none}
+:root[data-ui=medieval] :is(.rival-seat,.category-card,.lobby-seats>section){background:linear-gradient(110deg,#f1e2bb99,#cdae7777);border:2px solid #977447;border-radius:3px;box-shadow:inset 0 0 0 1px #f6e2ad,inset 0 0 16px #65422122}
+:root[data-ui=medieval] .rival-court .rival-seat h2{color:#543528}:root[data-ui=medieval] .rival-court .rival-seat>.eyebrow{color:#6e442a}
+:root[data-ui=medieval] .rival-portrait{background:#9c7d50;border:3px double #624124;box-shadow:0 0 0 3px #f6dfac55;border-radius:4px}
+:root[data-ui=medieval] .rival-ranks button{background:var(--oak) center/100% 100%;color:#eddcb4;border:1px solid #9e7b49;border-radius:3px;box-shadow:inset 0 0 0 1px #dfc08855}
+:root[data-ui=medieval] .rival-ranks button.chosen{background:var(--red);color:#fff1c6;border-color:#e2bf7a;box-shadow:inset 0 0 0 2px #4f2421,0 0 0 1px #8a622f}
+:root[data-ui=medieval] .party-reward{color:#67432b}:root[data-ui=medieval] .party-reward b{color:#8b332a}
+:root[data-ui=medieval] .mode-choice{background:#c3a36c55;border:2px solid #977648;border-radius:3px;box-shadow:inset 0 0 0 1px #efddb0}
+:root[data-ui=medieval] .mode-choice b{color:#59382b}:root[data-ui=medieval] .mode-choice p{color:#715532}:root[data-ui=medieval] .mode-buttons .selected{background:var(--red);color:#f6e2ae;border-color:#c99f63}
+:root[data-ui=medieval] :is(.mode-summary,.room-setup footer p,.lobby-seats small){color:#715432}:root[data-ui=medieval] .lobby-code>b{color:#81382e}:root[data-ui=medieval] .lobby-code>span{color:#755532}
+:root[data-ui=medieval] .daily-quests{background:var(--paper) center/100% 100%;border:3px solid #71502f;padding:22px;box-shadow:0 10px 30px #0008;border-radius:4px;color:#3d2c1d}
+:root[data-ui=medieval] .daily-quests h1{color:#6d382c}:root[data-ui=medieval] .daily-quests>header p,:root[data-ui=medieval] .quest-rules p,:root[data-ui=medieval] .quest-reset{color:#6d5534}
+:root[data-ui=medieval] .quest-rules{border-color:#82623966}:root[data-ui=medieval] .quest-rules>span{color:#7b3f2d}
+:root[data-ui=medieval] :is(.daily-quest,.quest-option,.ledger-quest){background:linear-gradient(110deg,#f4e6bdc9,#d7b982a3);border:2px solid #ad8b55;border-radius:3px;box-shadow:inset 0 0 0 1px #fff1c8,0 3px 8px #67422122;color:#372719}
+:root[data-ui=medieval] :is(.daily-quest h2,.quest-option h2,.ledger-quest h3){color:#713c2f}:root[data-ui=medieval] :is(.daily-quest p,.quest-option p,.ledger-quest p,.quest-availability,.cooldown){color:#655030}
+:root[data-ui=medieval] .quest-option.picked{background:linear-gradient(110deg,#f7e5ae,#cfad70);border:2px solid #8c3930;box-shadow:inset 0 0 0 2px #e9d49f}
+:root[data-ui=medieval] .quest-stamp,:root[data-ui=medieval] .pick-mark{color:#963e33;text-shadow:0 1px #f3dfa8}:root[data-ui=medieval] .quest-rewards>span{color:#654029}:root[data-ui=medieval] .quest-rewards small{color:#765d38}
+:root[data-ui=medieval] .quest-diagram{border:1px solid #927646;background:radial-gradient(ellipse,#354b35,#253e36);border-radius:3px;filter:none}
+:root[data-ui=medieval] .selection-players b{color:#5a3929}:root[data-ui=medieval] .selection-players small{color:#71603b}:root[data-ui=medieval] .quest-owner>span{color:#7b4d30}:root[data-ui=medieval] .quest-owner b{color:#5d3d2b}
+:root[data-ui=medieval] .glory-summary{background:linear-gradient(110deg,#e8d6a4,#d3b57c);border-color:#9d7845;border-radius:3px}:root[data-ui=medieval] .glory-summary small,:root[data-ui=medieval] .glory-summary p{color:#674c2e}
+:root[data-ui=medieval] .arena{background:linear-gradient(110deg,#ebd9adaf,#ceb07bd9);border:2px solid #9d7a4c;border-radius:3px;box-shadow:inset 0 0 0 1px #f4e2b6}:root[data-ui=medieval] .arena.current{border-color:#87382d;box-shadow:inset 0 0 0 2px #f4d996,0 4px 10px #75472b33}:root[data-ui=medieval] .arena-copy small{color:#76502c}:root[data-ui=medieval] .arena-requirements{color:#543d25}:root[data-ui=medieval] .arena-status{color:#86382b}
+:root[data-ui=medieval] .item-card{border:2px solid #a58453;background:linear-gradient(#eddcb5,#d1b17c);border-radius:3px;box-shadow:inset 0 0 0 1px #f6e7c4}:root[data-ui=medieval] .item-card.selected{border-color:#8c3b2f}:root[data-ui=medieval] .item-card b{color:#62432d}:root[data-ui=medieval] .item-card .price{color:#61482b}:root[data-ui=medieval] .item-detail{background:#b5915b3b;border-color:#a4804a;border-radius:3px}:root[data-ui=medieval] .item-detail h2{color:#663a2c}:root[data-ui=medieval] .item-detail p{color:#715331}:root[data-ui=medieval] .collection-head p,:root[data-ui=medieval] .shop-header p{color:#6c5233}:root[data-ui=medieval] .rarity-tabs button.selected{background:var(--red);color:#f6e1ac}:root[data-ui=medieval] .rarity-tabs button{border-radius:3px}:root[data-ui=medieval] .category-card h2{color:#683b2d}:root[data-ui=medieval] .category-card p{color:#765a35}
+:root[data-ui=medieval] #gv{color:#392a1b}
+:root[data-ui=medieval] #gv .hd.pn{background:var(--oak) center/100% 100%;color:#f5dfb0;border:2px solid #a58046;border-radius:3px}
+:root[data-ui=medieval] #gv .tabs span{background:#523923;border-color:#9a7841;color:#d7bc88;border-radius:2px}:root[data-ui=medieval] #gv .tabs span.on{background:var(--red);color:#f8e1ae;border-color:#dbb875}:root[data-ui=medieval] #gv .tabs span.dn{color:#f1d7a2}
+:root[data-ui=medieval] #gv :is(.auction-window,.realm-preview,.row>.stage){background:var(--paper) center/100% 100%;border:3px solid #7f5932;border-radius:4px;color:#39291a;box-shadow:inset 0 0 0 1px #f4dfaa,inset 0 0 20px #80552d33,0 10px 24px #0006}
+:root[data-ui=medieval] #gv :is(.mw h2,.realm-heading,.mw .bid-help,.bidr label,.bn,.bn small,.cost){color:#62402b}
+:root[data-ui=medieval] #gv :is(.pr1,.tr){border-color:#93714588;background:transparent;box-shadow:none;border-radius:0}
+:root[data-ui=medieval] #gv .pr1 .rk{color:#8a382e;text-shadow:none;font-size:23px}:root[data-ui=medieval] #gv .pr1 .chip{background:#d8c18f;border-color:#a98a53;border-radius:3px;color:#47321f;box-shadow:none}
+:root[data-ui=medieval] #gv .arr button{background:var(--oak) center/100% 100%;border:1px solid #aa8148;border-radius:2px;color:#edcc8e}
+:root[data-ui=medieval] #gv #rg{background:linear-gradient(to right,#8f3a30 var(--bid-pct),#8b7048 var(--bid-pct));border:2px solid #684628;border-radius:2px;height:13px;box-shadow:inset 0 1px 4px #26160c}
+:root[data-ui=medieval] #gv #rg::-webkit-slider-thumb{background:linear-gradient(135deg,#f1d292,#a6773e);border:2px solid #603d23;border-radius:3px;box-shadow:0 1px 5px #341b12}
+:root[data-ui=medieval] #gv #rg::-moz-range-thumb{background:#cfaa64;border:2px solid #603d23;border-radius:3px}
+:root[data-ui=medieval] #gv .realm-board{border:2px solid #8f6a3b;border-radius:3px;background:radial-gradient(ellipse,#375e37aa,#233d2edc);box-shadow:inset 0 0 15px #18251c80}
+:root[data-ui=medieval] #gv .need{background:#d2b68088;border-color:#a5804b;border-radius:3px}:root[data-ui=medieval] #gv .need .plq{color:#49311c;background:none;border:0;box-shadow:none}:root[data-ui=medieval] #gv .mx{background:#963f32;color:#fff0c4;border-color:#b68c4e;border-radius:3px}
+:root[data-ui=medieval] #gv .opp,:root[data-ui=medieval] #gv .pr{background:var(--oak) center/100% 100%;border:2px solid #a3804a;border-radius:3px;color:#eed9ae;box-shadow:inset 0 0 0 1px #e0bd7955,0 4px 10px #0007}:root[data-ui=medieval] #gv .pr:hover,:root[data-ui=medieval] #gv .opp:hover{filter:brightness(1.12)}
+:root[data-ui=medieval] .player-quest{background:#4d3321;border:1px solid #b48f51;border-radius:3px;color:#ecd4a3}:root[data-ui=medieval] .player-quest small{color:#e7c88d}:root[data-ui=medieval] .player-quest.done{background:#425339;border-color:#b6a969}
+:root[data-ui=medieval] #gv .gain{color:#863b2c}:root[data-ui=medieval] #gv .gain small .plq{color:#f3dca7}:root[data-ui=medieval] #gv .tr.rsh{color:#6d4b2c}:root[data-ui=medieval] #gv .mc{background:#d4ba87;color:#51341f;border-color:#a5824b;border-radius:3px}:root[data-ui=medieval] #gv .rkb{background:#85392f;color:#fce5ad;border-color:#b48a47;border-radius:3px}:root[data-ui=medieval] #gv .realm-tile{background:#c3a06855;border-color:#99753e;border-radius:3px}:root[data-ui=medieval] #gv .rew{color:#5d3e25}
+:root[data-ui=medieval] .kvp{background:var(--paper) center/100% 100%;color:#49321f}:root[data-ui=medieval] .kvh .nm{color:#6d3b2a}:root[data-ui=medieval] .kvh small,:root[data-ui=medieval] .kvnav{color:#735331}:root[data-ui=medieval] .kvb{background:#2d4935;border:2px solid #98703e;border-radius:3px}:root[data-ui=medieval] .kvr .chip{background:#d9bf88;border-color:#9a713b;border-radius:3px;color:#4c3420}
+:root[data-ui=medieval] :is(.exit-dialog,.match-menu,.match-exit-card){background:var(--paper) center/100% 100%;color:#46301e;border:3px solid #805a32;border-radius:3px}:root[data-ui=medieval] .exit-dialog p{color:#6e5332}
+:root[data-ui=medieval] #title .tbox{background:var(--paper) center/100% 100%;border:3px solid #8d693c;border-radius:4px;box-shadow:0 12px 35px #0008}:root[data-ui=medieval] #title .logo{color:#763c2a;text-shadow:0 1px #fff0bb;font-family:Cinzel,Georgia,serif}:root[data-ui=medieval] #title .tag{color:#74512e}
+@media(max-height:600px) and (orientation:landscape){
+ :root[data-ui=medieval] #mv{gap:9px;padding:0}:root[data-ui=medieval] .mtop.pn{padding:4px 8px;min-height:48px;gap:8px}:root[data-ui=medieval] .mtop .prof{padding:2px 5px;min-width:100px}:root[data-ui=medieval] .mtop .prof>.av{width:35px;height:35px}:root[data-ui=medieval] .mtop .pn2 b{font-size:16px}:root[data-ui=medieval] .mtop .plq.big{font-size:19px;min-height:34px}:root[data-ui=medieval] .mtop .ib{min-height:36px;min-width:36px;padding:5px}:root[data-ui=medieval] .mtop .rpw{max-width:230px}:root[data-ui=medieval] .mtop .rpw .hbar{min-height:29px}:root[data-ui=medieval] .theme-quick span{display:none}
+ :root[data-ui=medieval] .daily-quests{padding:12px 15px}:root[data-ui=medieval] #gv .pr1 .rk{font-size:18px}:root[data-ui=medieval] #gv .hd{border-width:1px}:root[data-ui=medieval] #gv :is(.auction-window,.realm-preview,.row>.stage){border-width:2px}:root[data-ui=medieval] .glory-road{padding-top:8px;padding-bottom:8px}
+}
+@media(max-width:700px) and (orientation:landscape){:root[data-ui=medieval] .mtop.pn{gap:5px}:root[data-ui=medieval] .mtop .prof{min-width:95px}:root[data-ui=medieval] .mtop .rpw{min-width:80px}:root[data-ui=medieval] .mtop .rpw .hbar span{font-size:13px}}
+@media(prefers-reduced-motion:reduce){:root[data-ui=medieval] *{scroll-behavior:auto!important}}
+:root[data-ui=medieval] #mv .mtop{background:var(--oak) center/100% 100% #493020;border:2px solid #ad864b;border-radius:3px;box-shadow:inset 0 0 0 1px #e6c88955,0 5px 20px #0008}
+:root[data-ui=medieval] button{background-color:#493020}
+:root[data-ui=medieval] #gv .hd.pn,:root[data-ui=medieval] #gv .opp,:root[data-ui=medieval] #gv .pr{background-color:#493020}
+:root[data-ui=medieval] #gv .tmx{background:#3e281b;color:#f5d895;border:1px solid #b68e4b;border-radius:3px;text-shadow:0 1px #000}
+:root[data-ui=medieval] #gv .opp .oi b{color:#f0d9ac}
+:root[data-ui=medieval] :is(.boutique,.collection){background:var(--paper) center/100% 100%;border:3px solid #795330;border-radius:4px;padding:20px;color:#3f2e1d;box-shadow:inset 0 0 0 1px #f3dca9,0 10px 25px #0009}
+:root[data-ui=medieval] :is(.boutique-header,.collection-header){color:#563b26}
+:root[data-ui=medieval] :is(.category-card,.item-card.slot){background:linear-gradient(115deg,#eddbad,#ceaf78);text-shadow:none;color:#5c3d26}
+:root[data-ui=medieval] :is(.category-card h2,.category-card p,.category-card .eyebrow,.item-card.slot b,.item-card.slot small){text-shadow:none;color:#65442d}
+:root[data-ui=medieval] .category-card h2{color:#753d2e}
+:root[data-ui=medieval] .category-arrow{color:#82442e}
+:root[data-ui=medieval] .item-card.slot{border-color:#967345;box-shadow:inset 0 0 0 1px #f8e6b9}
+:root[data-ui=medieval] .item-card.slot.on{border-color:#913c30;box-shadow:inset 0 0 0 2px #f4d18d}
+:root[data-ui=medieval] .item-card .rarity-label,:root[data-ui=medieval] .item-detail .rarity-label{color:#775638!important;text-shadow:none}
+:root[data-ui=medieval] .rarity-tabs{background:var(--oak) center/100% 100% #4b311e;border:2px solid #97713e;border-radius:3px}
+:root[data-ui=medieval] .rarity-tabs button.on{background:var(--red);border-color:#dfbc7b;color:#f8e4b1}
+:root[data-ui=medieval] .rarity-tabs button.on .rarity-label{color:#f8e4b1}
+:root[data-ui=medieval] .rarity-tabs button .rarity-label{color:#f0dcb3}
+:root[data-ui=medieval] .item-detail.pn{background:linear-gradient(110deg,#ead5a5,#cfaf78);color:#5b3c25;border:2px solid #927043}
+:root[data-ui=medieval] .collection .pager{color:#5d3c24}
+@media(max-height:600px) and (orientation:landscape){:root[data-ui=medieval] :is(.boutique,.collection){padding:10px 12px}.rarity-tabs{padding:5px}}
+:root[data-ui=medieval] #gv .who b{color:#71412d!important}
+:root[data-ui=medieval] :is(.quest-selection,.selection-clock) .tmx{background:#493020;border:2px solid #ae8548;border-radius:3px;color:#f6dfaa}
+:root[data-ui=medieval] #gv .tr .tl svg{background:#b4985b44;border:1px solid #927043;box-shadow:none}
+:root[data-ui=medieval] #gv .rew{background:#c3a56c99;color:#5c3c25;border:1px solid #a17b43;border-radius:3px;box-shadow:inset 0 0 0 1px #f3dfaf}
