@@ -39,10 +39,28 @@ function hof(){
   rows(mine.p?[localResult]:[],'Your chronicles');
   if(!profile.uid||!FB)return;
   const seed=profile.st?.p?publishStanding(profile.uid,profile.st):Promise.resolve();
-  seed.then(()=>FB.db.ref('standings').orderByChild('rank').limitToLast(20).once('value')).then(snapshot=>{
-    const list=[];snapshot.forEach(child=>{const v=child.val();if(v&&typeof v.n==='string'&&[v.w,v.p,v.b].every(n=>Number.isSafeInteger(n)&&n>=0)&&v.p>0)list.push(v)});
-    rows(list.sort((a,b)=>b.w-a.w||b.b-a.b||String(a.n).localeCompare(b.n)).slice(0,20),'Crowned rulers');
-  }).catch(()=>{rows(mine.p?[localResult]:[],'Your chronicles',true)});
+  async function loadStandings(){
+    await seed;
+    const entries=new Map();let reached=false;
+    function read(snapshot,legacy){
+      reached=true;
+      snapshot.forEach(child=>{
+        const field=name=>child.child(name).val(),prefix=legacy?'st/':'';
+        const entry={n:field('n'),a:field('a'),w:field(prefix+'w'),p:field(prefix+'p'),b:field(prefix+'b')};
+        if(typeof entry.n==='string'&&[entry.w,entry.p,entry.b].every(n=>Number.isSafeInteger(n)&&n>=0)&&entry.p>0&&!entries.has(child.key))entries.set(child.key,entry);
+      });
+    }
+    try{read(await FB.db.ref('standings').orderByChild('rank').limitToLast(20).once('value'),false)}catch(e){}
+    // Existing deployments already serve this bounded top-ten query. Include
+    // historical rulers while the dedicated standings table is filling up.
+    if(entries.size<20&&scr==='hof'&&acc===profile){
+      try{read(await FB.db.ref('users').orderByChild('st/w').limitToLast(10).once('value'),true)}catch(e){}
+    }
+    if(!reached)return rows(mine.p?[localResult]:[],'Your chronicles',true);
+    const ranked=[...entries.values()].sort((a,b)=>b.w-a.w||b.b-a.b||a.n.localeCompare(b.n));
+    rows(ranked.slice(0,20),'Crowned rulers');
+  }
+  loadStandings();
 }
 A.hof=hof;
 
