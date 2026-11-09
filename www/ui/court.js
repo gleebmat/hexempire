@@ -7,7 +7,7 @@ function shopTypeSeal(item) {
   return '<span class="type-seal" title="'+label+'" aria-label="'+label+'">'+iconSVG(icon,24)+'</span>';
 }
 
-function roadToGlory() {
+function gloryScreen() {
   stop();G=null;VIEWP=null;scr='glory';
   const pr=prGet(),next=TIERS[pr.t+1];
   const stops=ARENAS.map((name,i)=>{
@@ -25,9 +25,9 @@ function roadToGlory() {
   rail.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}};
   rail.onscroll=update;requestAnimationFrame(()=>{rail.scrollTo({left:at(pr.t),behavior:'instant'});update()});
 }
-gloryScreen=roadToGlory;A.glory=roadToGlory;
+A.glory=gloryScreen;
 
-function hallOfFame(){
+function hof(){
   stop();G=null;VIEWP=null;scr='hof';
   const profile=acc, mine=prGet().localStats||{p:0,w:0,b:0};
   const localResult={n:profile.n,a:profile.a,w:mine.w,p:mine.p,b:mine.b};
@@ -39,15 +39,16 @@ function hallOfFame(){
   rows(mine.p?[localResult]:[],'Your chronicles');
   if(!profile.uid||!FB)return;
   const seed=profile.st?.p?publishStanding(profile.uid,profile.st):Promise.resolve();
-  seed.then(()=>FB.db.ref('standings').orderByChild('w').limitToLast(50).once('value')).then(snapshot=>{
+  seed.then(()=>FB.db.ref('standings').orderByChild('rank').limitToLast(20).once('value')).then(snapshot=>{
     const list=[];snapshot.forEach(child=>{const v=child.val();if(v&&typeof v.n==='string'&&[v.w,v.p,v.b].every(n=>Number.isSafeInteger(n)&&n>=0)&&v.p>0)list.push(v)});
     rows(list.sort((a,b)=>b.w-a.w||b.b-a.b||String(a.n).localeCompare(b.n)).slice(0,20),'Crowned rulers');
   }).catch(()=>{rows(mine.p?[localResult]:[],'Your chronicles',true)});
 }
-hof=hallOfFame;A.hof=hallOfFame;
+A.hof=hof;
 
 // Only public display fields enter the standings. Private profiles remain private.
 function publishStanding(uid,stats) {
   if(!FB||!stats||acc?.uid!==uid)return Promise.resolve();
-  return FB.db.ref('standings/'+uid).set({n:acc.n,a:acc.a,w:stats.w||0,p:stats.p||0,b:stats.b||0}).catch(()=>{});
+  const wins=stats.w||0,best=stats.b||0;
+  return FB.db.ref('standings/'+uid).set({n:acc.n,a:acc.a,w:wins,p:stats.p||0,b:best,rank:wins*1000000+best}).catch(()=>{});
 }

@@ -75,6 +75,7 @@ function navigateBack(){
   if($('#quest-modal'))return closeMatchQuests();
   if(VIEWP!=null&&G)return closeKingdom();
   if(G){if(G.phase==='end')return A.menu();return showMatchMenu()}
+  if(pendingRoom&&!NET)return A.cancelconnect();
   if(Q)return A.qcancel();
   if(NET)return A.leave();
   switch(scr){

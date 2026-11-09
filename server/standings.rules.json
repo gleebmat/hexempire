@@ -1,11 +1,12 @@
 {
   "rules": {
     "standings": {
-      ".indexOn": ["w"],
-      ".read": "auth != null && query.orderByChild == 'w' && query.limitToLast != null && query.limitToLast <= 50",
+      ".indexOn": ["rank"],
+      ".read": "auth != null && query.orderByChild == 'rank' && query.limitToLast != null && query.limitToLast <= 20",
       "$uid": {
         ".write": "auth != null && auth.uid == $uid",
-        ".validate": "newData.hasChildren(['n', 'a', 'w', 'p', 'b'])",
+        ".validate": "newData.hasChildren(['n', 'a', 'w', 'p', 'b', 'rank'])",
+        "rank": { ".validate": "newData.isNumber() && newData.val() == newData.parent().child('w').val() * 1000000 + newData.parent().child('b').val()" },
         "n": { ".validate": "newData.isString() && newData.val() == root.child('users').child($uid).child('n').val()" },
         "a": { ".validate": "newData.isString() && newData.val() == root.child('users').child($uid).child('a').val()" },
         "w": { ".validate": "newData.isNumber() && newData.val() == root.child('users').child($uid).child('st/w').val()" },
