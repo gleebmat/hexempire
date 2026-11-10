@@ -9,6 +9,7 @@ Keys|钥匙|चाबियाँ|Llaves|المفاتيح|Clés|চাবি|Cha
 Chests|宝箱|संदूक|Cofres|الصناديق|Coffres|সিন্দুক|Baús|Сундуки|Peti
 Treasure|宝藏|खज़ाना|Tesoro|الكنز|Trésor|ধন|Tesouro|Сокровище|Harta
 Chest contents|宝箱内容|संदूक का खज़ाना|Contenido del cofre|محتويات الصندوق|Contenu du coffre|সিন্দুকের ভেতর|Conteúdo do baú|Содержимое сундука|Isi peti
+Opening cost|开启所需|खोलने की लागत|Coste de apertura|تكلفة الفتح|Coût d’ouverture|খোলার মূল্য|Custo de abertura|Стоимость открытия|Biaya buka
 Open chest|开启宝箱|संदूक खोलें|Abrir cofre|افتح الصندوق|Ouvrir le coffre|সিন্দুক খুলুন|Abrir baú|Открыть сундук|Buka peti
 Sell one|出售一件|एक बेचें|Vender uno|بِع قطعة|Vendre un objet|একটি বিক্রি করুন|Vender um|Продать один|Jual satu
 Item sold|已出售|वस्तु बिक गई|Artículo vendido|تم البيع|Objet vendu|বিক্রি হয়েছে|Item vendido|Предмет продан|Barang terjual

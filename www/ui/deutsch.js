@@ -258,6 +258,7 @@ Treasure|Schatz
 Treasure chest|Schatztruhe
 Chest contents|Truheninhalt
 Open chest|Truhe öffnen
+Opening cost|Zum Öffnen
 Sell one|Ein Stück verkaufen
 Item sold|Verkauft
 Daily spin|Tägliches Glücksrad
