@@ -1,6 +1,6 @@
-/* Optional art direction. Switches visuals in-place; profile and match state are untouched. */
-const CLASSIC_ICONS = {...ICONS};
-CLASSIC_ICONS.settings = `<path d="m16 3 3 5 5-1 1 5 5 4-5 4-1 5-5-1-3 5-3-5-5 1-1-5-5-4 5-4 1-5 5 1z" fill="#c5aa70" stroke="#4c3823"/><circle cx="16" cy="16" r="5" fill="#483b2d" stroke="#ead69d"/>`;
+/* Illuminated controls for the medieval interface. */
+const BASE_INTERFACE_ICONS = {...ICONS};
+BASE_INTERFACE_ICONS.settings = `<path d="m16 3 3 5 5-1 1 5 5 4-5 4-1 5-5-1-3 5-3-5-5 1-1-5-5-4 5-4 1-5 5 1z" fill="#c5aa70" stroke="#4c3823"/><circle cx="16" cy="16" r="5" fill="#483b2d" stroke="#ead69d"/>`;
 const gild = shape => `<g fill="#e5c58a" stroke="#493024" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${shape}</g>`;
 const MEDIEVAL_ICONS = {
   settings: gild(`<path d="m16 2 3 5 6-1-1 6 6 4-6 4 1 6-6-1-3 5-3-5-6 1 1-6-6-4 6-4-1-6 6 1z"/><circle cx="16" cy="16" r="6" fill="#6d302b"/><circle cx="16" cy="16" r="2" fill="#f3dfa8"/>`),
@@ -24,33 +24,15 @@ const MEDIEVAL_ICONS = {
   arrowup: gild(`<path d="m16 4 13 19H3z"/>`),
   arrowdown: gild(`<path d="M3 9h26L16 28z"/>`)
 };
-let UI_MODE = new URLSearchParams(location.search).get('ui') || S.get('hxui') || 'medieval';
-if (!['classic','medieval'].includes(UI_MODE)) UI_MODE='medieval';
-function setInterface(mode,save=true) {
-  UI_MODE=mode==='classic'?'classic':'medieval';
+const UI_MODE='medieval';
+function setInterface(){
   document.documentElement.dataset.ui=UI_MODE;
-  Object.assign(ICONS,CLASSIC_ICONS,UI_MODE==='medieval'?MEDIEVAL_ICONS:{});
-  if(save)S.set('hxui',UI_MODE);
-  if(UI_MODE==='classic')app.querySelectorAll('[data-control-glyph]').forEach(b=>{b.textContent=b.dataset.controlGlyph;delete b.dataset.controlGlyph});
-  app.querySelectorAll('svg.ico[data-icon]').forEach(svg=>{const name=svg.dataset.icon;if(ICONS[name])svg.innerHTML=ICONS[name]});
-  app.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeChoice===UI_MODE));
-  if(!G && scr==='cards') {
-    const old=$('#car'), scroll=old?.scrollLeft || 0;
-    cardsScreen(1);
-    if(scroll && old) $('#car').scrollTo({left:scroll,behavior:'instant'});
-  } else decorateMedievalControls();
+  Object.assign(ICONS,BASE_INTERFACE_ICONS,MEDIEVAL_ICONS);
+  S.set('hxui',UI_MODE);
 }
-function themeChoice(){return `<div class="theme-choice" role="group" aria-label="Interface style"><span>Interface</span><button data-theme-choice="classic" aria-pressed="${UI_MODE==='classic'}">Classic</button><button data-theme-choice="medieval" aria-pressed="${UI_MODE==='medieval'}">Medieval</button></div>`}
-const settingsBeforeTheme=settingsScreen;
-settingsScreen=function(){settingsBeforeTheme();app.querySelector('.setr')?.insertAdjacentHTML('beforebegin',themeChoice())};
 const creditsBeforeTheme=A.credits;
 A.credits=()=>{creditsBeforeTheme();const back=app.querySelector('.credits button');if(back)back.dataset.a='creditback';back?.insertAdjacentHTML('beforebegin','<p>Medieval parchment and panel components: <a href="https://opengameart.org/content/gui-elements" target="_blank" rel="noopener">GUI elements by yd</a>, CC0. Adapted for Hexdomino. Interface symbols, minted coin and ruby: project SVG. Royal commission map: generated for Hexdomino.</p>')};
 A.creditback=()=>settingsScreen();
-const cardsBeforeTheme=cardsScreen;
-cardsScreen=function(ns){cardsBeforeTheme(ns);if(scr==='cards'){const top=app.querySelector('.mtop');top?.insertAdjacentHTML('beforeend',`<button class="ib theme-quick" data-a="switchui" title="Compare interface styles" aria-label="Switch to ${UI_MODE==='medieval'?'Classic':'Medieval'} interface">${iconSVG('scroll',23)}<span>${UI_MODE==='medieval'?'Classic':'Medieval'}</span></button>`);}};
-const themeClick=app.onclick;
-app.onclick=e=>{const t=e.target.closest('[data-theme-choice]');if(t){setInterface(t.dataset.themeChoice);return}return themeClick(e)};
-A.switchui=()=>setInterface(UI_MODE==='medieval'?'classic':'medieval');
 function decorateMedievalControls(){if(UI_MODE!=='medieval')return;app.querySelectorAll('button').forEach(b=>{if(b.querySelector('svg,img'))return;const k={'‹':'arrowleft','›':'arrowright','▲':'arrowup','▼':'arrowdown'}[b.textContent.trim()];if(k){b.dataset.controlGlyph=b.textContent.trim();b.innerHTML=iconSVG(k,23)}})}
 const iconObserver=new MutationObserver(()=>{iconObserver.disconnect();decorateMedievalControls();iconObserver.observe(app,{childList:true,subtree:true})});
 iconObserver.observe(app,{childList:true,subtree:true});

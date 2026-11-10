@@ -1,0 +1,14 @@
+{
+  "rules": {
+    "users": {
+      ".read": false,
+      ".indexOn": ["st/w"],
+      "$uid": { ".read": "auth != null && auth.uid == $uid" }
+    },
+    "festivalPrivate": {
+      ".read": false,
+      ".write": false,
+      "daily": { "$day": { ".indexOn": ["score"] } }
+    }
+  }
+}

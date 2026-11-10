@@ -26,6 +26,6 @@ app.onchange = e => {
 
 // Less prose during a match; every compact icon keeps an accessible name/tooltip.
 const accessibleQuestReward = questReward;
-questReward = q => accessibleQuestReward(q).replace('class="quest-rewards"','class="quest-rewards" aria-label="'+q.coins+' Bid Coins and '+q.gems+' Royal Gems"');
+questReward = q => accessibleQuestReward(q).replace('class="quest-rewards"','class="quest-rewards" aria-label="'+q.crowns+' Crowns and '+q.gems+' Royal Gems"');
 const readableQuestBadge = questBadge;
 questBadge = p => readableQuestBadge(p).replace('class="player-quest','aria-label="'+esc(questById(p.questChoice)?.description||'Personal quest')+'" class="player-quest');

@@ -3,7 +3,7 @@ function makeCommissions() {
   const resources={f:['wood','forest','Woodland alliance','The ancient forest'],g:['wheat','wheat','Fields of plenty','The great harvest'],w:['fish','fish','A thriving harbour','The silver shoal'],m:['iron','iron','The iron pact','The iron guild'],d:['gold','gold','A golden bond','The royal vein']};
   function add(id,name,type,target,difficulty,resource) {
     const levels={Easy:[5,65],Medium:[8,110],Hard:[12,175]};
-    const [coins,gems]=levels[difficulty];
+    const [crowns,gems]=levels[difficulty];
     const noun=resources[resource]?.[0];
     const descriptions={
       group:'Connect '+target+' hexes in one '+(noun||'matching resource')+' group. Workshops count.',
@@ -15,7 +15,7 @@ function makeCommissions() {
       workshops:'Place '+target+' workshops in your kingdom.',
       trades:'Build groups of at least two for '+target+' different resources. Workshops count.'
     };
-    result.push({id,name,type,resource,target,difficulty,coins,gems,description:descriptions[type]});
+    result.push({id,name,type,resource,target,difficulty,crowns,gems,description:descriptions[type]});
   }
   for(const [type,[name,prefix,pact,peak]] of Object.entries(resources)) {
     const scarce=type==='m'||type==='d';
