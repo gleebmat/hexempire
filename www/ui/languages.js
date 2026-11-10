@@ -1,4 +1,4 @@
-const gameLanguages={en:'English',zh:'中文',hi:'हिन्दी',es:'Español',ar:'العربية',fr:'Français',bn:'বাংলা',pt:'Português',ru:'Русский',id:'Bahasa Indonesia'};
+const gameLanguages={en:'English',zh:'中文',hi:'हिन्दी',es:'Español',ar:'العربية',fr:'Français',bn:'বাংলা',pt:'Português',ru:'Русский',id:'Bahasa Indonesia',de:'Deutsch'};
 let gameLanguage=Object.hasOwn(gameLanguages,S.get('hxlang'))?S.get('hxlang'):'en';
 // The order is shared by the compact offline phrase tables and the language picker.
 const phraseTable=new Map();
@@ -6,7 +6,7 @@ function addPhrases(lines){
   for(const line of lines.trim().split('\n')){
     const words=line.trim().split('|');
     if(words.length!==10)throw Error('Incomplete language row: '+words[0]);
-    phraseTable.set(words[0].toLowerCase(),Object.fromEntries(Object.keys(gameLanguages).map((lang,i)=>[lang,words[i]])));
+    phraseTable.set(words[0].toLowerCase(),Object.fromEntries(Object.keys(gameLanguages).slice(0,10).map((lang,i)=>[lang,words[i]])));
   }
 }
 addPhrases(`
@@ -238,7 +238,7 @@ function gameText(value){
 const translatedNodes=new WeakMap(),translatedAttrs=new WeakMap();
 function translateScreen(root=app){
   if(!root)return;
-  const skip='script,style,#defs,.road-track .waystone,.pn2 b,.oi b,.who .nm,.who>b,.who .wn>b,.kvh .nm,.oh b,.quest-owner>b,.hall-row>div>b,.rival-seat h2,.lobby-seats section>b,.selection-players b,.realm-heading b,#language';
+  const skip='.ruler-name,script,style,#defs,.road-track .waystone,.pn2 b,.oi b,.who .nm,.who>b,.who .wn>b,.kvh .nm,.oh b,.quest-owner>b,.hall-row>div>b,.lobby-seats section>b,.selection-players b,.realm-heading b,#language';
   function changeNode(n){if(!n.parentElement||n.parentElement.closest(skip))return;
     const old=translatedNodes.get(n),source=old&&n.nodeValue===old.shown?old.source:n.nodeValue,shown=gameText(source);
     if(n.nodeValue!==shown)n.nodeValue=shown;

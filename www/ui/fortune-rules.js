@@ -1,0 +1,104 @@
+/* The same calendar, drop tables and account operations run on web and mobile. */
+const Fortune = (() => {
+  const dayMs=86400000, rarities=['usual','unusual','rare','epic','legendary'];
+  const day=t=>Math.floor(t/dayMs);
+  function seed(text){
+    let h=2166136261;
+    for(const c of String(text))h=Math.imul(h^c.charCodeAt(0),16777619);
+    return h>>>0;
+  }
+  function random(key){
+    let n=seed(key);
+    return ()=>{n=(n+0x6d2b79f5)>>>0;let x=Math.imul(n^(n>>>15),1|n);x^=x+Math.imul(x^(x>>>7),61|x);return ((x^(x>>>14))>>>0)/4294967296};
+  }
+  const gems=n=>({kind:'gems',n});
+  const item=(kind,r,n=1)=>({kind,r,n});
+  const spin=[gems(24),item('keys',0),gems(36),item('chests',1),gems(60),item('keys',2),item('chests',0),item('keys',1)];
+  const gifts=[[gems(10)],[gems(15)],[gems(20),item('chests',0)],[gems(25),item('keys',0)],[gems(30),item('chests',1)],[gems(40),item('keys',1)],[gems(55),item('chests',2),item('keys',2)]];
+  const contents=[[30,55],[60,95],[110,170],[200,300],[380,580]];
+  const resale={keys:[6,12,24,45,85],chests:[10,20,38,70,135]};
+  function treasury(p){
+    const t=p.treasury||={}; t.keys||={};t.chests||={};t.badges||={};
+    return t;
+  }
+  function credit(p,prizes){
+    const t=treasury(p);
+    for(const v of prizes){if(v.kind==='gems')p.d=(p.d||0)+v.n;else t[v.kind][v.r]=(t[v.kind][v.r]||0)+v.n}
+  }
+  function dropTier(rng,enhanced){
+    const value=rng()*100, bands=enhanced?[29,59,81,95]:[47,75,91,98];
+    const i=bands.findIndex(n=>value<n);return i<0?4:i;
+  }
+  function loot(id,enhanced=false){
+    const rng=random('spoils/'+id), drops=[];
+    if(rng()<.4)drops.push(gems((enhanced?2:1)*(12+Math.floor(rng()*29))));
+    if(rng()<(enhanced?.72:.48))drops.push(item('keys',dropTier(rng,enhanced)));
+    if(rng()<(enhanced?.64:.38))drops.push(item('chests',dropTier(rng,enhanced)));
+    return drops;
+  }
+  function giftIndex(t,today){return t.giftDay===today?t.giftIndex:t.giftDay===today-1?((t.giftIndex||0)+1)%7:0}
+  function apply(p,c){
+    const t=treasury(p),d=c.day;
+    if(c.kind==='spin'||c.kind==='gift'){
+      if(!Number.isSafeInteger(d)||!Number.isFinite(c.roll)||c.roll<0||c.roll>=1)return null;
+      if(c.kind==='spin'){
+        if(t.spinDay>=d)return null;
+        t.spinDay=d;t.spinIndex=Math.floor(c.roll*spin.length);const prizes=[spin[t.spinIndex]];credit(p,prizes);return {prizes,index:t.spinIndex};
+      }
+      if(t.giftDay>=d)return null;
+      const index=giftIndex(t,d);t.giftDay=d;t.giftIndex=index;credit(p,gifts[index]);return {prizes:gifts[index],index};
+    }
+    if(c.kind==='open'||c.kind==='sell'){
+      if(!Number.isInteger(c.r)||!rarities[c.r]||!['keys','chests'].includes(c.stock)||c.expected!==(t.serial||0))return null;
+      const r=c.r;if(!(t[c.stock][r]>0))return null;
+      let value;
+      if(c.kind==='open'){
+        if(c.stock!=='chests'||!(t.keys[r]>0)||!Number.isFinite(c.roll)||c.roll<0||c.roll>=1)return null;
+        t.keys[r]--;const [lo,hi]=contents[r];value=lo+Math.floor(c.roll*(hi-lo+1));
+      }else value=resale[c.stock][r];
+      t[c.stock][r]--;t.serial=(t.serial||0)+1;const prizes=[gems(value)];credit(p,prizes);return {prizes,r};
+    }
+    if(c.kind==='purchase'){
+      const owned=c.avatar?(p.o||={}):((p.cosmetics||={}).owned||={});
+      if(owned[c.id]||p.d<c.price)return null;
+      p.d-=c.price;owned[c.id]=1;return {id:c.id};
+    }
+    if(c.kind==='cupPrize'){
+      if(t.badges[c.id])return null;
+      t.badges[c.id]={r:c.r,rank:c.rank};credit(p,c.prizes);return {prizes:c.prizes,r:c.r};
+    }
+    if(c.kind==='finish'){
+      const receipts=p.results||={};
+      if(receipts[c.id])return {existing:true,reward:receipts[c.id]};
+      if(c.daily){
+        const daily=t.deals||={};
+        if(daily[c.daily.day])return {practice:true,reward:{d:0,rp:0,sc:c.sc,pl:c.pl,practice:true,drops:[]}};
+        daily[c.daily.day]={score:c.sc,place:c.pl,id:c.id};
+      }
+      const drops=loot(c.id+'/'+c.owner),previous=p.t||0,reward={d:c.d+c.questGems,rp:c.rp,pl:c.pl,t0:previous,sc:c.sc,real:c.real,questGems:c.questGems,questCrowns:c.questCrowns,drops};
+      p.d=(p.d||0)+reward.d;p.rp=Math.max(c.thresholds[previous]||0,p.rp||0)+c.rp;
+      while(c.thresholds[(p.t||0)+1]!=null&&p.rp>=c.thresholds[(p.t||0)+1])p.t=(p.t||0)+1;
+      reward.t1=p.t||0;reward.up=reward.t1>previous;credit(p,drops);receipts[c.id]=reward;
+      const h=p.localStats||={p:0,w:0,b:0};h.p++;if(c.pl===1)h.w++;h.b=Math.max(h.b,c.sc);
+      return {reward};
+    }
+    return null;
+  }
+  const resources=['f','g','w','m','d'];
+  const scenarios=[
+    ['Timber Charter','Harvest Charter','Harbour Charter','Iron Charter','Gold Charter'],
+    ['Pinewatch Frontier','Granary Frontier','Tidal Frontier','Ironwood Frontier','Gilded Frontier'],
+    ['The Foresters’ Fair','The Millers’ Fair','The Fishers’ Fair','The Smiths’ Fair','The Goldsmiths’ Fair'],
+    ['The Green Reserve','The Wheat Reserve','The Silver Shoal','The Ore Reserve','The Royal Reserve'],
+    ['Woodland Levy','Harvest Levy','Harbour Levy','Iron Levy','Golden Levy'],
+    ['Crown of the Pines','Crown of the Fields','Crown of the Tides','Crown of the Forge','Crown of the Mint']
+  ];
+  const purses=[40,30,55,65,25,48], targets=[3,4,3,4,2,5], bounties=[60,90,75,100,55,140];
+  const rivals=[['medium','medium','medium'],['amateur','medium','master'],['medium','amateur','medium'],['master','medium','master'],['amateur','amateur','master'],['master','master','master']];
+  function deal(t){
+    const d=day(t),i=((d*7)%30+30)%30,row=Math.floor(i/5),col=i%5;
+    return {day:d,id:i,name:scenarios[row][col],resource:resources[col],purse:purses[row],target:targets[row],bounty:bounties[row],rivals:rivals[row],seed:'royal-deal-v1/'+d};
+  }
+  return {dayMs,day,rarities,random,gems,item,spin,gifts,contents,resale,treasury,credit,loot,giftIndex,apply,deal};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=Fortune;

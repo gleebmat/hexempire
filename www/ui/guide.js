@@ -6,7 +6,7 @@ const guideCopy={
  place:['placement','Build your kingdom','Tap a glowing space beside your kingdom. Rotate to try another direction, then tap Place. Matching resources score together. A workshop joins every resource group touching it.'],
  sum:['harvest','Count the harvest','A group of three wood scores 3 × 3 × 20 gold. Earnings show how much your kingdom grew this round. The highest kingdom score wins after nine rounds.'],
  end:['coronation','Your first harvest','You have played a full round. Visit the daily quests, the shop and your arena next.'],
- quests:['compass','Daily quests','Five quests rotate together at midnight UTC. Enable quests before a match and choose one. You can earn its rewards once in every match until the board refreshes.'],
+ quests:['compass','Daily quests','Five quests rotate together at midnight UTC. Enable quests before a match and choose one. A completed quest adds Crowns and Royal Gems at the end of the match.'],
  shop:['workshop','The royal shop','Spend Royal Gems on designs. The seal on a tile shows its resource. Choose a biome or rarity to narrow the collection, then equip a design you own.'],
  glory:['coronation','Road to Glory','Every completed match earns Renown. Swipe right along the road to see the next arenas and their thresholds.'],
  home:['knight','Choose your table','Play three bots, find an online match or join friends by room code. Tap your portrait to return to the arena road.']
@@ -69,6 +69,7 @@ const regularRewards=rewardHTML;rewardHTML=function(){return G?.tutorial?'':regu
 A.tutorial=startLesson;
 
 function navigateBack(){
+  if(document.getElementById("treasure-dialog"))return closeTreasure();
   if(guideDialog){const skip=guideDialog.skip;if(skip){closeGuide();skip()}else closeGuide(true);return}
   if(document.querySelector('details[open]')){document.querySelector('details[open]').open=false;return}
   if($('#match-exit'))return hideMatchMenu();
