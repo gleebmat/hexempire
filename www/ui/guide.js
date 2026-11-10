@@ -40,7 +40,7 @@ function tip(id,next){
   if(!acc)return;
   const state=guideState();state.tips ||= {};
   if(!menuTour&&state.tips[id])return;
-  showGuide(id,()=>{state.tips[id]=true;prSave();if(menuTour)next?.()});
+  showGuide(id,()=>{guideState().tips[id]=true;prSave();if(menuTour)next?.()});
 }
 const savedCardsScreen=cardsScreen;
 cardsScreen=function(ns){

@@ -7,6 +7,28 @@ function syncTreasureClock(){
 }
 function freshRoll(){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}
 const guestLock=fn=>navigator.locks?.request?navigator.locks.request('hexdomino-guest-profile',fn):Promise.resolve().then(fn);
+function guestIdentity(owner){
+  if(owner.guestId)return owner.guestId;
+  const id=S.get('hxGuestKey')||Date.now().toString(36)+'-'+crypto.getRandomValues(new Uint32Array(1))[0].toString(36);
+  S.set('hxGuestKey',id);owner.guestId=id;return id;
+}
+function preferenceKeys(id){return Object.keys(localStorage).filter(k=>k.startsWith('hx-pref-'+id+'-'))}
+function applyPreferences(profile,keys){
+  for(const journal of keys){
+    const patch=S.get(journal)||{};
+    for(const [path,v] of Object.entries(patch)){
+      if(!/^guide\/(offered|tips\/[a-z]+)$|^cosmetics\/(hexes|kingdom)$/.test(path))continue;
+      const parts=path.split('/');let branch=profile;for(const k of parts.slice(0,-1))branch=branch[k]||={};branch[parts.at(-1)]=v;
+    }
+  }
+}
+function clearJournals(keys){for(const k of keys)localStorage.removeItem(k)}
+function flushPreferences(owner,id){
+  return guestLock(()=>{if(S.get('hxGuestKey')!==id)return;
+    const keys=preferenceKeys(id);if(!keys.length)return;
+    const fresh=S.get('hxg')||copy(owner.pr||PR0());applyPreferences(fresh,keys);S.set('hxg',fresh);clearJournals(keys);
+  });
+}
 function mergeLocalProfile(owner,p){if(acc===owner){owner.pr=p;owner.t=p.t||0}}
 function copy(value){return JSON.parse(JSON.stringify(value))}
 async function accountCommand(owner,cmd){
@@ -19,9 +41,12 @@ async function accountCommand(owner,cmd){
     if(tx.snapshot?.val())mergeLocalProfile(owner,tx.snapshot.val());
     return tx.committed?outcome:null;
   }
+  const id=guestIdentity(owner);
   return guestLock(()=>{
-    const p=S.get('hxg')||copy(owner.pr||PR0()),result=Fortune.apply(p,cmd);
-    if(result)S.set('hxg',p);mergeLocalProfile(owner,p);return result;
+    if(S.get('hxGuestKey')!==id)return null;
+    const p=S.get('hxg')||copy(owner.pr||PR0()),keys=preferenceKeys(id);applyPreferences(p,keys);
+    const result=Fortune.apply(p,cmd);
+    if(result||keys.length)S.set('hxg',p);clearJournals(keys);mergeLocalProfile(owner,p);return result;
   });
 }
 // Preference saves cannot replace a concurrent award, purchase or tournament receipt.
@@ -30,7 +55,9 @@ function saveProfilePreferences(){
   if(p.guide){if(p.guide.offered)changes['guide/offered']=true;for(const k of Object.keys(p.guide.tips||{}))if(p.guide.tips[k])changes['guide/tips/'+k]=true}
   if(p.cosmetics){changes['cosmetics/hexes']=copy(p.cosmetics.hexes||{});changes['cosmetics/kingdom']=p.cosmetics.kingdom||'kingdom-0'}
   if(owner.uid){if(FB&&Object.keys(changes).length)FB.db.ref('users/'+owner.uid+'/pr').update(changes).catch(()=>{});return}
-  return guestLock(()=>{const fresh=S.get('hxg')||copy(p);for(const [path,v] of Object.entries(changes)){const keys=path.split('/');let target=fresh;for(const k of keys.slice(0,-1))target=target[k]||={};target[keys.at(-1)]=v}S.set('hxg',fresh);if(acc===owner){Object.assign(p,{d:fresh.d,rp:fresh.rp,t:fresh.t});owner.t=fresh.t}});
+  const id=guestIdentity(owner);
+  const key='hx-pref-'+id+'-'+Date.now().toString(36)+'-'+crypto.getRandomValues(new Uint32Array(1))[0].toString(36);
+  S.set(key,changes);return flushPreferences(owner,id);
 };
 addEventListener('storage',e=>{if(e.key==='hxg'&&acc&&!acc.uid&&e.newValue){mergeLocalProfile(acc,JSON.parse(e.newValue));if(scr==='cards'&&!guideDialog)cardsScreen(1);if(scr==='inventory'&&!$('#treasure-dialog'))inventoryScreen()}});
 
@@ -132,7 +159,7 @@ function finalCourt(){
   const base=r&&!r.practice?'<div class="victory-loot"><span>'+prizeMark(Fortune.gems(r.d))+'<small>Royal Gems</small></span><span>'+iconSVG('renown',23)+' +'+r.rp+' <small>Renown</small></span></div>'+(finds?'<div class="lucky-finds"><small>Treasure found</small>'+finds+'</div>':''):'';
   return '<section class="session-finale"><div class="final-banner"><img src="'+treasureArt('badge',m.score===order[0].score?4:2)+'" alt=""><div><small>Final reckoning</small><h1>'+(G.tutorial?'Your first harvest':m.score===order[0].score?(order[1]?.score===m.score?'Shared coronation':'Your kingdom prevails'):'The royal standings')+'</h1><span class="finish-champion ruler-name">'+iconSVG('crown',19)+' '+leaders+'</span></div></div><div class="finish-list">'+ranks+'</div>'+base+(r?.questGems?'<small class="included-quest"><span>Quest Gems included</span> · +'+r.questGems+'</small>':'')+(r?.up?'<b class="arena-promotion">'+tierBadge(r.t1,30)+' <span>New arena</span> · '+ARENAS[r.t1]+'</b>':'')+(r?.practice?'<small>Practice result</small>':'')+(G.cup?'<small class="cup-status">'+gameText(G.cupStatus||'Cup result awaiting confirmation')+'</small>':'')+(G.rewardError?'<button data-a="retrySpoils">Retry rewards</button>':'')+'<footer><button class="pri" data-a="'+(G.cup?'cupReturn':G.deal?'dealReturn':'again')+'">'+(G.cup?'Royal Cup':G.deal?'Daily Deal':'Play again')+'</button><button data-a="menu">Main menu</button></footer></section>';
 }
-const safeReceiptKey=owner=>'hx-payout-'+(owner.uid||'guest');
+const safeReceiptKey=owner=>'hx-payout-'+(owner.uid||'guest-'+guestIdentity(owner));
 function queueReceipt(owner,cmd){S.set(safeReceiptKey(owner)+'-'+cmd.id,cmd)}
 function clearReceipt(owner,id){try{localStorage.removeItem(safeReceiptKey(owner)+'-'+id)}catch{}}
 async function finishReceipt(owner,cmd,g){
@@ -151,7 +178,11 @@ function settleMatchRewards(){
 A.retrySpoils=()=>awardGame();
 const cardsWithFortune=cardsScreen;
 cardsScreen=function(ns){
+  if(acc&&!acc.uid){const id=guestIdentity(acc),keys=preferenceKeys(id);if(keys.length){applyPreferences(prGet(),keys);flushPreferences(acc,id)}}
   cardsWithFortune(ns);if(!acc||scr!=='cards')return;syncTreasureClock();
   if(!ns){const owner=acc,prefix=safeReceiptKey(owner)+'-';for(const k of Object.keys(localStorage))if(k.startsWith(prefix)){const cmd=S.get(k);if(cmd?.kind==='finish')finishReceipt(owner,cmd,null).catch(()=>{})}}
 };
 setInterval(()=>{if(!acc||$('#treasure-dialog')||guideDialog)return;const today=Fortune.day(treasureTime());if(document.body.dataset.festivalDay!=today){document.body.dataset.festivalDay=today;if(scr==='gifts')giftScreen();if(scr==='spin')spinScreen();if(scr==='deal')dealScreen();if(scr==='cards')cardsScreen(1)}},15000);
+
+const signOutOfCourt=A.lo;
+A.lo=()=>{if(acc&&!acc.uid){const id=guestIdentity(acc);clearJournals(preferenceKeys(id));clearJournals(Object.keys(localStorage).filter(k=>k.startsWith(safeReceiptKey(acc)+'-')));localStorage.removeItem('hxGuestKey')}return signOutOfCourt()};
