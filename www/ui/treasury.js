@@ -110,6 +110,48 @@ function revealChest(r,reward){
   ceremonySound(r);return scene;
 }
 function ceremonySound(r){if(!SOUND_ON||!SFXON||!VOL)return;au();[261.63,329.63,392,523.25,659.25].slice(0,3+Math.min(r,2)).forEach((f,i)=>tn(f*(1+r*.035),.38,'sine',.045,i*.105))}
+function rewardNote(scene,frequency,duration,voice,volume){
+  if(!scene.isConnected||document.hidden||!SOUND_ON||!SFXON||!VOL)return;
+  au();tn(frequency,duration,voice,volume,0);
+}
+function showReward(source,reward){
+  const gift=source==='gift',sale=source==='sale';
+  const title=gift?'Gift collected':sale?'Item sold':'Wheel reward';
+  const items=reward.prizes.map((p,i)=>{
+    const gem=p.kind==='gems',name=gem?gameText('Royal Gems'):gameText(rarityTitle(p.r))+' · '+gameText(p.kind==='keys'?'Keys':'Chests');
+    const art=gem?iconSVG('doubloon',84):'<img alt="" src="'+treasureArt(p.kind==='keys'?'key':'chest',p.r)+'">';
+    return '<div class="reward-item" style="--order:'+i+'"><div class="reward-jewel" aria-hidden="true">'+art+'</div><b>+'+p.n+'</b><span>'+esc(name)+'</span></div>';
+  }).join('');
+  const sparks=Array.from({length:sale?5:12},(_,i)=>'<i style="--angle:'+i*30+'deg;--drift:'+(i%3*13+38)+'px"></i>').join('');
+  const visual='<div class="reward-vignette"><div class="reward-dial" aria-hidden="true"></div><div class="reward-sparks" aria-hidden="true">'+sparks+'</div><div class="gift-receipt reward-items">'+items+'</div></div>';
+  const day=gift?'<small class="reward-day"><span>'+gameText('Day')+'</span> '+(reward.index+1)+' / 7</small>':'';
+  const highest=Math.max(0,...reward.prizes.map(p=>p.r||0));
+  const scene=dialog(title,day+visual+'<button class="pri" data-a="dismissTreasure">Continue</button>','reward-ceremony from-'+source+' '+Fortune.rarities[highest]);
+  const notes=gift?[293.66,369.99,440,587.33]:sale?[659.25,880]:[392,493.88,587.33,783.99];
+  notes.forEach((pitch,i)=>{const ring=()=>rewardNote(scene,pitch,i===notes.length-1?.46:.19,gift?'triangle':'sine',gift?.031:.045);if(!i)ring();else setTimeout(ring,i*(sale?95:132))});
+  return scene;
+}
+async function spinToPrize(result){
+  const wheel=app.querySelector('.fortune-wheel');if(!wheel)return;
+  app.querySelector('[data-a=takeSpin]').disabled=true;
+  const end=360*5-result.index*45,moving=!reducedMotion(),pointer=app.querySelector('.fortune-machine .pointer');
+  if(moving){
+    const turn=wheel.animate([{transform:'rotate(0deg)'},{transform:'rotate('+end+'deg)'}],{duration:2650,easing:'cubic-bezier(.19,.57,.17,1)',fill:'forwards'});
+    let sector=0,frame=0,tap;
+    function follow(){
+      if(!wheel.isConnected||scr!=='spin'){turn.cancel();return}
+      const progress=turn.effect.getComputedTiming().progress||0;
+      const next=Math.floor((progress*end+22.5)/45);
+      if(next!==sector){sector=next;rewardNote(wheel,750,.032,'triangle',.021);tap?.cancel();tap=pointer.animate([{transform:'rotate(-13deg)'},{transform:'rotate(0deg)'}],{duration:100,easing:'ease-out'})}
+      if(turn.playState==='running'||turn.pending)frame=requestAnimationFrame(follow);
+    }
+    frame=requestAnimationFrame(follow);await turn.finished.catch(()=>{});cancelAnimationFrame(frame);
+    if(!wheel.isConnected||scr!=='spin')return;
+    wheel.children[result.index].classList.add('winning-sector');await new Promise(done=>setTimeout(done,320));
+  }
+  if(!wheel.isConnected||scr!=='spin')return;
+  spinScreen();showReward('spin',result);
+}
 function giftScreen(){
   scr='gifts';const t=Fortune.treasury(prGet()),today=Fortune.day(treasureTime()),idx=Fortune.giftIndex(t,today),taken=t.giftDay===today;
   app.innerHTML='<section class="festival-page calendar-page">'+screenHead('Daily gifts')+'<div class="festival-hero"><img src="'+treasureArt('calendar')+'" alt=""><div><h2>Seven dawns</h2><p>Visit on consecutive UTC days. After day seven, a new book opens.</p></div></div><div class="gift-grid">'+Fortune.gifts.map((rewards,i)=>'<article class="'+(i===idx?'current':'')+'"><b><span>Day</span> '+(i+1)+'</b><div>'+rewards.map(prizeMark).join('')+'</div>'+(i<idx||i===idx&&taken?iconSVG('check',22):'')+'</article>').join('')+'</div><button class="pri festival-action" data-a="takeGift" '+(taken?'disabled':'')+'>'+(taken?'Collected today':'Collect gift')+'</button></section>';
@@ -126,18 +168,16 @@ async function playerReward(cmd,after){
     closeTreasure();if(!result){refreshTreasury();return}await after(result);
   }catch{if(acc===owner&&scr===screen)treasureMessage('Treasury unavailable','Please try again.')}finally{fortuneBusy=false}
 }
-Object.assign(A,{gifts:giftScreen,spin:spinScreen,takeGift:()=>playerReward({kind:'gift',day:Fortune.day(treasureTime()),roll:0},v=>{giftScreen();ceremonySound(1);dialog('Gift collected','<div class="gift-receipt">'+v.prizes.map(prizeMark).join('')+'</div><button class="pri" data-a="dismissTreasure">Continue</button>')}),takeSpin:()=>playerReward({kind:'spin',day:Fortune.day(treasureTime()),roll:freshRoll()},async v=>{
-  const wheel=app.querySelector('.fortune-wheel'),btn=app.querySelector('[data-a=takeSpin]');if(!wheel)return;
-  btn.disabled=true;const end=360*5-v.index*45;
-  const anim=wheel.animate([{transform:'rotate(0deg)'},{transform:'rotate('+end+'deg)'}],{duration:reducedMotion()?0:2350,easing:'cubic-bezier(.12,.68,.14,1)',fill:'forwards'});await anim.finished.catch(()=>{});
-  if(scr!=='spin'||!wheel.isConnected)return;spinScreen();ceremonySound(2);dialog('Wheel reward','<div class="gift-receipt">'+v.prizes.map(prizeMark).join('')+'</div><button class="pri" data-a="dismissTreasure">Continue</button>');
-})});
+Object.assign(A,{gifts:giftScreen,spin:spinScreen,
+  takeGift:()=>playerReward({kind:'gift',day:Fortune.day(treasureTime()),roll:0},v=>{giftScreen();showReward('gift',v)}),
+  takeSpin:()=>playerReward({kind:'spin',day:Fortune.day(treasureTime()),roll:freshRoll()},spinToPrize)
+});
 app.addEventListener('click',e=>{
   const b=e.target.closest('[data-chest],[data-key],[data-open-chest],[data-sell]');if(!b||b.disabled)return;
   if(b.hasAttribute('data-chest'))return chestInfo(+b.dataset.chest);
   if(b.hasAttribute('data-key'))return chestInfo(+b.dataset.key,true);
   const sell=b.hasAttribute('data-sell'),r=+(sell?b.dataset.r:b.dataset.openChest);
-  playerReward({kind:sell?'sell':'open',stock:sell?b.dataset.sell:'chests',r,roll:freshRoll(),expected:Fortune.treasury(prGet()).serial||0},v=>{refreshTreasury();if(sell)dialog('Item sold','<div class="gift-receipt">'+v.prizes.map(prizeMark).join('')+'</div>');else revealChest(r,v)});
+  playerReward({kind:sell?'sell':'open',stock:sell?b.dataset.sell:'chests',r,roll:freshRoll(),expected:Fortune.treasury(prGet()).serial||0},v=>{refreshTreasury();if(sell)showReward('sale',v);else revealChest(r,v)});
 });
 document.addEventListener('keydown',e=>{const box=$('#treasure-dialog');if(!box||e.key!=='Tab')return;const buttons=[...box.querySelectorAll('button:not(:disabled)')],i=buttons.indexOf(document.activeElement);e.preventDefault();buttons[(i+(e.shiftKey?-1:1)+buttons.length)%buttons.length].focus()},true);
 function settleCrownScores(){
