@@ -1,4 +1,35 @@
 /* Gilded market, crown court and festival furnishings. */
+
+/* Moving gilded dial for the wheel, rising sun for the daily almanac. */
+#treasure-dialog .reward-ceremony {
+  --light:#f7d484; width:min(500px,100%); isolation:isolate;
+  background:linear-gradient(180deg,#132920de,#213327e8 54%,#101f1cef),url('../assets/ui/treasury/spin.webp') center/cover;
+  border:3px double #d5b777; padding:clamp(14px,3vh,26px) clamp(8px,3vw,22px);
+}
+#treasure-dialog .reward-ceremony.from-gift {background-image:linear-gradient(180deg,#362c1ce6,#3a3221dd 48%,#182821f5),url('../assets/ui/treasury/calendar.webp')}
+#treasure-dialog .reward-ceremony.from-sale {background-image:linear-gradient(180deg,#29271de0,#203128ed),var(--market)}
+.reward-day {display:block;line-height:1.4;letter-spacing:.12em;font-variant:small-caps;color:#ffdf96}
+.reward-vignette {position:relative;isolation:isolate;display:grid;place-items:center;min-height:clamp(148px,28vh,220px);overflow:hidden;margin:4px 0 10px}
+.reward-dial,.reward-sparks {position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:-1}
+.reward-dial {margin:auto;inset:0;width:clamp(130px,24vh,190px);aspect-ratio:1;height:auto;max-height:100%;border-radius:50%;border:3px double #cbab66b0;box-shadow:0 0 0 5px #202d2455,0 0 0 6px #c7a35466,inset 0 0 35px #b88c3970;background:radial-gradient(circle,#283d30 53%,transparent 54%,transparent 64%,#23342b 65%),repeating-conic-gradient(#c7a56295 0deg 1deg,transparent 1deg 15deg);animation:dial-settle 1.05s cubic-bezier(.15,.7,.15,1) both}
+.from-gift .reward-dial {background:radial-gradient(circle,#edb65985 2%,#e3a85222 42%,transparent 67%),repeating-conic-gradient(from 5deg,#e6b65d66 0deg 3deg,transparent 4deg 15deg);border:0;box-shadow:none;animation:dawn-rise 1s ease-out both}
+.from-sale .reward-dial {border-style:dotted;opacity:.65;animation-duration:.45s}
+.reward-sparks i {grid-area:1/1;width:6px;height:10px;clip-path:polygon(50% 0,62% 36%,100% 50%,62% 61%,50% 100%,38% 61%,0 50%,38% 36%);background:var(--light);animation:prize-star 1.18s .19s both}
+.from-gift .reward-sparks i {border-radius:100% 0;clip-path:none;background:#ffd792}
+.reward-items.gift-receipt {position:relative;display:flex;flex-wrap:nowrap;width:100%;align-items:center;justify-content:center;gap:clamp(5px,2vw,18px);padding:8px 0}
+.reward-item {display:grid;justify-items:center;gap:2px;min-width:0;max-width:45%;flex:0 1 142px;color:#ffedc4;animation:relic-arrive .7s calc(var(--order)*.13s) both}
+.reward-jewel {display:grid;place-items:center;width:100%;height:clamp(48px,10vh,86px);filter:drop-shadow(0 4px 4px #0a150f) drop-shadow(0 0 7px #f4c96c66)}
+.reward-jewel img,.reward-jewel svg.ico {display:block;width:min(100%,94px);height:100%;object-fit:contain}
+.reward-item>b {font:700 clamp(24px,4.5vh,40px)/1 Georgia,serif;color:#fff3c6;text-shadow:0 2px 3px #160e07}
+.reward-item>span {font:600 clamp(13px,1.2vw,17px)/1.15 Georgia,serif;text-shadow:0 1px 4px #10160e;background:#1e291fdb;padding:3px 6px;border-radius:4px}
+.pointer {transform-origin:50% 4px}
+.winning-sector .prize-mark {outline:2px solid #fff0ae;box-shadow:0 0 16px #ffd975;background:#644820}
+@keyframes dial-settle {from{transform:rotate(-85deg) scale(.76);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
+@keyframes dawn-rise {from{transform:translateY(60px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes relic-arrive {0%{opacity:0;transform:translateY(18px) scale(.77)}68%{opacity:1;transform:translateY(-3px) scale(1.045)}100%{opacity:1;transform:none}}
+@keyframes prize-star {0%{opacity:0;transform:rotate(var(--angle)) translateY(-34px) scale(.4)}30%{opacity:1}100%{opacity:0;transform:rotate(var(--angle)) translateY(calc(-58px - var(--drift))) scale(.65)}}
+@media(max-height:420px){#treasure-dialog .reward-ceremony{padding-block:8px}.reward-vignette{min-height:120px}.reward-dial{width:113px}.reward-jewel{height:50px}}
+@media(prefers-reduced-motion:reduce){.reward-ceremony,.reward-ceremony *{animation:none!important;transition:none!important}.reward-sparks{display:none}}
 :root{--festival-ink:#132825;--festival-gold:#edc779;--festival-text:#fff0cd;--market:url('../assets/ui/treasury/market.webp');--throne:url('../assets/ui/treasury/throne.webp')}
 :root[data-ui] #mv{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(4px,1vh,12px);height:100%;min-height:0;box-sizing:border-box}
 :root[data-ui] #mv .cwrap{min-height:0;height:100%;margin:0}
