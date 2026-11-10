@@ -59,6 +59,7 @@ const Fortune = (() => {
       t[c.stock][r]--;t.serial=(t.serial||0)+1;const prizes=[gems(value)];credit(p,prizes);return {prizes,r};
     }
     if(c.kind==='purchase'){
+      if(typeof c.id!=='string'||!Number.isSafeInteger(c.price)||c.price<0)return null;
       const owned=c.avatar?(p.o||={}):((p.cosmetics||={}).owned||={});
       if(owned[c.id]||p.d<c.price)return null;
       p.d-=c.price;owned[c.id]=1;return {id:c.id};
