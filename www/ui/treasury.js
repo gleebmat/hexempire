@@ -67,21 +67,21 @@ function prizeMark(p){
   return '<span class="prize-mark" title="'+rarityTitle(p.r)+' · '+(p.kind==='keys'?'Keys':'Chests')+'"><img src="'+treasureArt(p.kind==='keys'?'key':'chest',p.r)+'" alt="'+rarityTitle(p.r)+' '+(p.kind==='keys'?'key':'chest')+'"><b>×'+p.n+'</b></span>';
 }
 function walletBar(pr){
-  const t=Fortune.treasury(pr);return '<button class="royal-wallet" data-a="inventory" aria-label="Open inventory"><span>'+iconSVG('doubloon',25)+'<b>'+pr.d+'</b></span>'+Fortune.rarities.map((_,i)=>'<span title="'+rarityTitle(i)+' · Keys"><img src="'+treasureArt('key',i)+'" alt="'+rarityTitle(i)+'"><b>'+(t.keys[i]||0)+'</b></span>').join('')+'</button>';
+  const t=Fortune.treasury(pr);return '<button class="royal-wallet" data-a="inventory" aria-label="Open inventory"><span>'+iconSVG('doubloon',25)+'<b>'+pr.d+'</b></span>'+Fortune.rarities.map((_,i)=>'<span class="'+(t.keys[i]?'':'unowned')+'" title="'+rarityTitle(i)+' · Keys"><img src="'+treasureArt('key',i)+'" alt="'+rarityTitle(i)+'"><b>'+(t.keys[i]||0)+'</b></span>').join('')+'</button>';
 }
 function treasureShelf(pr){
   const t=Fortune.treasury(pr),today=Fortune.day(treasureTime());
   const action=(id,art,label,ready)=>'<button class="festival-link" data-a="'+id+'"><img src="'+treasureArt(art)+'" alt=""><span>'+label+'</span>'+(ready?'<i aria-label="Available"></i>':'')+'</button>';
-  return '<footer class="treasure-shelf"><div class="shelf-title"><span>Royal treasury</span><button data-a="inventory" aria-label="Open inventory">'+iconSVG('arrowright',20)+'</button></div><div class="shelf-chests">'+Fortune.rarities.map((rarity,r)=>'<button class="shelf-chest '+rarity+'" data-chest="'+r+'" title="'+rarityTitle(r)+' · '+(t.chests[r]||0)+'"><img src="'+treasureArt('chest',r)+'" alt=""><span>'+rarityTitle(r)+'</span><b>×'+(t.chests[r]||0)+'</b></button>').join('')+'</div><div class="shelf-events">'+action('spin','spin','Daily spin',t.spinDay!==today)+action('gifts','calendar','Daily gifts',t.giftDay!==today)+'</div></footer>';
+  return '<footer class="treasure-shelf"><div class="shelf-title"><span>Royal treasury</span><button data-a="inventory" aria-label="Open inventory">'+iconSVG('arrowright',20)+'</button></div><div class="shelf-chests">'+Fortune.rarities.map((rarity,r)=>'<button class="shelf-chest '+(t.chests[r]?'':'unowned ')+rarity+'" data-chest="'+r+'" title="'+rarityTitle(r)+' · '+(t.chests[r]||0)+'"><img src="'+treasureArt('chest',r)+'" alt=""><span>'+rarityTitle(r)+'</span><b>×'+(t.chests[r]||0)+'</b></button>').join('')+'</div><div class="shelf-events">'+action('spin','spin','Daily spin',t.spinDay!==today)+action('gifts','calendar','Daily gifts',t.giftDay!==today)+'</div></footer>';
 }
 function screenHead(title,back='menu'){return '<header class="court-heading"><button class="court-back" data-a="'+back+'" aria-label="Back">'+iconSVG('back',24)+'</button><h1>'+title+'</h1></header>'}
 function badgeList(badges){
   const values=Object.entries(badges||{}).filter(([k,v])=>Number.isFinite(new Date(Number(k)).getTime())&&Fortune.rarities[v?.r]&&Number.isInteger(v.rank)).sort(([a],[b])=>b.localeCompare(a));
-  return values.length?values.map(([key,v])=>'<figure class="insignia"><img src="'+treasureArt('badge',v.r)+'" alt=""><figcaption><span>Royal Cup</span> · #'+v.rank+'<small>'+new Date(Number(key)).toISOString().slice(0,10)+'</small></figcaption></figure>').join(''):'<p class="quiet">No tournament insignia yet.</p>';
+  return values.length?values.map(([key,v])=>'<figure class="insignia"><img src="'+medalArt(v.rank)+'" alt=""><figcaption><span>Royal Cup</span> · #'+v.rank+'<small>'+new Date(Number(key)).toISOString().slice(0,10)+'</small></figcaption></figure>').join(''):'<p class="quiet">No tournament insignia yet.</p>';
 }
 function inventoryScreen(){
   if(!acc)return;stop();scr='inventory';const p=prGet(),t=Fortune.treasury(p);
-  app.innerHTML='<section class="festival-page treasury-page">'+screenHead('Inventory')+'<div class="vault-heading">'+iconSVG('doubloon',38)+'<b>'+p.d+'</b><span>Royal Gems</span></div><div class="vault-grid">'+Fortune.rarities.map((_,r)=>'<article class="relic-card '+Fortune.rarities[r]+'"><header>'+rarityTitle(r)+'</header><button class="vault-art" data-chest="'+r+'"><img src="'+treasureArt('chest',r)+'" alt="'+rarityTitle(r)+'"><b>×'+(t.chests[r]||0)+'</b></button><button class="vault-key" data-key="'+r+'"><img src="'+treasureArt('key',r)+'" alt=""><span>Keys</span><b>×'+(t.keys[r]||0)+'</b></button></article>').join('')+'</div><section class="insignia-shelf"><h2>Tournament insignia</h2>'+badgeList(t.badges)+'</section></section>';
+  app.innerHTML='<section class="festival-page treasury-page">'+screenHead('Inventory')+'<div class="vault-heading">'+iconSVG('doubloon',38)+'<b>'+p.d+'</b><span>Royal Gems</span></div><div class="vault-grid">'+Fortune.rarities.map((_,r)=>'<article class="relic-card '+Fortune.rarities[r]+'"><header>'+rarityTitle(r)+'</header><button class="vault-art '+(t.chests[r]?'':'unowned')+'" data-chest="'+r+'"><img src="'+treasureArt('chest',r)+'" alt="'+rarityTitle(r)+'"><b>×'+(t.chests[r]||0)+'</b></button><button class="vault-key '+(t.keys[r]?'':'unowned')+'" data-key="'+r+'"><img src="'+treasureArt('key',r)+'" alt=""><span>Keys</span><b>×'+(t.keys[r]||0)+'</b></button></article>').join('')+'</div><section class="insignia-shelf"><h2>Tournament insignia</h2>'+badgeList(t.badges)+'</section></section>';
 }
 A.inventory=inventoryScreen;
 function closeTreasure(){
@@ -102,7 +102,7 @@ function chestInfo(r,key=false){
   const t=Fortune.treasury(prGet()),kind=key?'keys':'chests',available=t[kind][r]||0,canOpen=(t.chests[r]||0)>0&&(t.keys[r]||0)>0;
   const lo=Fortune.contents[r];dialog(rarityTitle(r)+' · '+(key?'Keys':'Chests'),'<div class="relic-stage"><img src="'+treasureArt(key?'key':'chest',r)+'" alt=""></div><div class="chest-values"><span>'+prizeMark(Fortune.item('chests',r,t.chests[r]||0))+'</span><span>'+prizeMark(Fortune.item('keys',r,t.keys[r]||0))+'</span></div><p><span>Chest contents</span> · '+lo[0]+'–'+lo[1]+' <span>Royal Gems</span></p><p class="key-cost"><span>Opening cost</span> · '+prizeMark(Fortune.item('keys',r,1))+'</p><footer><button class="pri" data-open-chest="'+r+'" '+(canOpen?'':'disabled')+'>Open chest</button><button data-sell="'+kind+'" data-r="'+r+'" '+(available?'':'disabled')+'><span>Sell one</span> · '+iconSVG('doubloon',18)+Fortune.resale[kind][r]+'</button></footer>',Fortune.rarities[r]);
 }
-function refreshTreasury(){if(scr==='inventory')inventoryScreen();else if(scr==='cards')cardsScreen(1);else if(scr==='gifts')giftScreen();else if(scr==='spin')spinScreen()}
+function refreshTreasury(){if(scr==='inventory')inventoryScreen();else if(scr==='cards')cardsScreen(1);else if(scr==='gifts')giftScreen();else if(scr==='spin')spinScreen();else if(scr==='supplies')supplyShop()}
 function revealChest(r,reward){
   const name=Fortune.rarities[r];const kinds=['dust','leaf','wave','rune','ray'];
   const sparks=Array.from({length:16},(_,i)=>'<i style="--i:'+i+'"></i>').join('');
@@ -116,7 +116,7 @@ function rewardNote(scene,frequency,duration,voice,volume){
 }
 function showReward(source,reward){
   const gift=source==='gift',sale=source==='sale';
-  const title=gift?'Gift collected':sale?'Item sold':'Wheel reward';
+  const title=gift?'Gift collected':sale?'Item sold':source==='purchase'?'Added to inventory':'Wheel reward';
   const items=reward.prizes.map((p,i)=>{
     const gem=p.kind==='gems',name=gem?gameText('Royal Gems'):gameText(rarityTitle(p.r))+' · '+gameText(p.kind==='keys'?'Keys':'Chests');
     const art=gem?iconSVG('doubloon',84):'<img alt="" src="'+treasureArt(p.kind==='keys'?'key':'chest',p.r)+'">';
@@ -181,9 +181,9 @@ app.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{const box=$('#treasure-dialog');if(!box||e.key!=='Tab')return;const buttons=[...box.querySelectorAll('button:not(:disabled)')],i=buttons.indexOf(document.activeElement);e.preventDefault();buttons[(i+(e.shiftKey?-1:1)+buttons.length)%buttons.length].focus()},true);
 function settleCrownScores(){
-  for(const p of G.P){p.terrainScore=score(p.g);p.questCrowns=p.questDone?(questById(p.questChoice)?.crowns||0):0;
+  for(const p of G.P){p.terrainScore=score(p.g);p.questCrowns=!G.deal&&p.questDone?(questById(p.questChoice)?.crowns||0):0;
     const d=G.deal,groups=d?groupSizes(p.g):{},eligible=d&&Object.entries(groups).some(([k,n])=>p.g[k]?.t===d.resource&&n>=d.target);
-    p.dealCrowns=eligible?d.bounty:0;p.score=p.terrainScore+p.questCrowns+p.dealCrowns;
+    p.dealCrowns=d&&(p.questDone||eligible)?d.bounty:0;p.score=p.terrainScore+p.questCrowns+p.dealCrowns;
   }
 }
 function roundHerald(){
@@ -193,7 +193,7 @@ function roundHerald(){
 }
 function finalCourt(){
   const m=me(),order=[...G.P].sort((a,b)=>b.score-a.score),r=G.rew;
-  const ranks=order.map(p=>{const rank=1+order.filter(x=>x.score>p.score).length;return '<div tabindex="0" role="button" data-pv="'+G.P.indexOf(p)+'" class="finish-place '+(p.me?'self':'')+'"><b>#'+rank+'</b>'+av(p.a,34,p.t)+'<strong class="ruler-name">'+esc(p.n.replace(' (bot)',''))+(p.me?' <em>'+gameText('You')+'</em>':!p.h?iconSVG('robot',17):'')+'</strong><small>'+(p.questCrowns?'+'+p.questCrowns+' '+gameText('Quest crowns'):'')+(p.dealCrowns?' +'+p.dealCrowns+' '+gameText('Charter bonus'):'')+'</small><span>'+iconSVG('crown',22)+' '+p.score+'</span></div>'}).join('');
+  const ranks=order.map(p=>{const rank=1+order.filter(x=>x.score>p.score).length;return '<div tabindex="0" role="button" data-pv="'+G.P.indexOf(p)+'" class="finish-place '+(p.me?'self':'')+'"><b>#'+rank+'</b>'+playerPortrait(p,34)+'<strong class="ruler-name">'+esc(p.n.replace(' (bot)',''))+(p.me?' <em>'+gameText('You')+'</em>':!p.h?iconSVG('robot',17):'')+'</strong><small>'+(p.questCrowns?'+'+p.questCrowns+' '+gameText('Quest crowns'):'')+(p.dealCrowns?' +'+p.dealCrowns+' '+gameText('Charter bonus'):'')+'</small><span>'+iconSVG('crown',22)+' '+p.score+'</span></div>'}).join('');
   const leaders=order.filter(x=>x.score===order[0].score).map(x=>esc(x.n.replace(' (bot)',''))).join(' · ');
   const finds=(r?.drops||[]).map(prizeMark).join('');
   const base=r&&!r.practice?'<div class="victory-loot"><span>'+prizeMark(Fortune.gems(r.d))+'<small>Royal Gems</small></span><span>'+iconSVG('renown',23)+' +'+r.rp+' <small>Renown</small></span></div>'+(finds?'<div class="lucky-finds"><small>Treasure found</small>'+finds+'</div>':''):'';
@@ -220,6 +220,7 @@ const cardsWithFortune=cardsScreen;
 cardsScreen=function(ns){
   if(acc&&!acc.uid){const id=guestIdentity(acc),keys=preferenceKeys(id);if(keys.length){applyPreferences(prGet(),keys);flushPreferences(acc,id)}}
   cardsWithFortune(ns);if(!acc||scr!=='cards')return;syncTreasureClock();
+  if(!ns&&acc.uid)recoverCupAwards(acc).catch(()=>{});
   if(!ns){const owner=acc,prefix=safeReceiptKey(owner)+'-';for(const k of Object.keys(localStorage))if(k.startsWith(prefix)){const cmd=S.get(k);if(cmd?.kind==='finish')finishReceipt(owner,cmd,null).catch(()=>{})}}
 };
 setInterval(()=>{if(!acc||$('#treasure-dialog')||guideDialog)return;const today=Fortune.day(treasureTime());if(document.body.dataset.festivalDay!=today){document.body.dataset.festivalDay=today;if(scr==='gifts')giftScreen();if(scr==='spin')spinScreen();if(scr==='deal')dealScreen();if(scr==='cards')cardsScreen(1)}},15000);

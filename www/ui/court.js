@@ -15,7 +15,7 @@ function gloryScreen() {
     const label=i===pr.t?'Your arena':i<pr.t?'Reached':i===pr.t+1?'Next arena':'Future arena';
     return '<article class="road-stop arena '+state+'" data-arena="'+i+'" '+(i===pr.t?'aria-current="step"':'')+'><div class="road-plate"><img src="'+courtArt('arena-'+i)+'" alt=""><span class="road-state">'+iconSVG(i<=pr.t?'crown':'lock',19)+label+'</span><div class="road-name"><small>'+THEME.tiers[i].n+'</small><h2>'+name+'</h2></div></div><span class="waystone">'+(i<pr.t?iconSVG('check',21):i+1)+'</span><b class="way-cost">'+iconSVG('renown',22)+TIERS[i].rp+'</b></article>';
   }).join('');
-  app.innerHTML='<section class="realm-road"><header class="court-heading"><button class="court-back" data-a="menu" aria-label="Main menu">'+iconSVG('back',24)+'</button><h1>Road to Glory</h1><span class="road-score">'+iconSVG('renown',27)+'<b>'+pr.rp+'</b></span></header><div class="road-summary">'+av(acc.a,54,pr.t)+'<div><small>Current arena</small><h2>'+ARENAS[pr.t]+'</h2></div>'+hbar(pr)+'</div><div class="road-track glory-road" dir="ltr" tabindex="0" aria-label="Arena progression">'+stops+'</div><footer><button data-road="-1" aria-label="Previous arena">'+iconSVG('arrowleft',24)+'</button><span>'+(next?iconSVG('renown',20)+' '+Math.max(0,next.rp-pr.rp)+' · '+ARENAS[pr.t+1]:ARENAS[pr.t])+'</span><button data-road="1" aria-label="Next arena">'+iconSVG('arrowright',24)+'</button></footer></section>';
+  app.innerHTML='<section class="realm-road"><header class="court-heading"><button class="court-back" data-a="menu" aria-label="Main menu">'+iconSVG('back',24)+'</button><h1>Road to Glory</h1><span class="road-score">'+iconSVG('renown',27)+'<b>'+pr.rp+'</b></span></header><div class="road-summary">'+'<button data-a="myRuler" class="portrait-link" aria-label="Player profile">'+av(acc.a,54,pr.t)+'</button><div><small>Current arena</small><h2>'+ARENAS[pr.t]+'</h2></div>'+hbar(pr)+'</div><div class="road-track glory-road" dir="ltr" tabindex="0" aria-label="Arena progression">'+stops+'</div><footer><button data-road="-1" aria-label="Previous arena">'+iconSVG('arrowleft',24)+'</button><span>'+(next?iconSVG('renown',20)+' '+Math.max(0,next.rp-pr.rp)+' · '+ARENAS[pr.t+1]:ARENAS[pr.t])+'</span><button data-road="1" aria-label="Next arena">'+iconSVG('arrowright',24)+'</button></footer></section>';
   const rail=app.querySelector('.road-track');
   const at=i=>{const item=rail.children[i];return item.offsetLeft+(item.offsetWidth-rail.clientWidth)/2};
   const move=i=>rail.scrollTo({left:at(i),behavior:reducedMotion()?'instant':'smooth'});
@@ -30,11 +30,11 @@ A.glory=gloryScreen;
 function hof(){
   stop();G=null;VIEWP=null;scr='hof';
   const profile=acc, mine=prGet().localStats||{p:0,w:0,b:0};
-  const localResult={uid:profile.uid||"self",n:profile.n,a:profile.a,w:mine.w,p:mine.p,b:mine.b};
+  const localResult={uid:profile.uid||"self",n:profile.n,a:profile.a,w:mine.w,p:mine.p,b:mine.b,t:prGet().t};
   const emblem=(n)=>n===0?'<img class="winner-crown" src="assets/ui/hall-crown.webp" alt="">':'<span class="hall-medal">'+(n+1)+'</span>';
   function rows(list,subtitle,onlineUnavailable=false){
     if(scr!=='hof'||acc!==profile)return;
-    app.innerHTML='<section class="fame"><header class="court-heading"><button class="court-back" data-a="menu" aria-label="Main menu">'+iconSVG('back',24)+'</button><h1>Hall of Fame</h1></header><div class="hall-banner"><img src="assets/ui/hall-crown.webp" alt=""><h2>'+subtitle+'</h2></div><div class="hall-list"><div class="hall-columns"><span>Rank</span><span>Ruler</span><span>Wins</span><span>Games</span><span>Best</span></div>'+list.map((entry,i)=>'<article role="button" tabindex="0" data-show-ruler="'+esc(entry.uid)+'" class="hall-row '+(i===0?'first':'')+'">'+emblem(i)+'<div>'+av(AVG[entry.a]?entry.a:'p01',42)+'<b class="ruler-name">'+esc(entry.n)+'</b></div><strong>'+entry.w+'</strong><span>'+entry.p+'</span><span>'+entry.b+'</span></article>').join('')+(list.length?'':'<p class="empty-hall">Finish a match to enter the chronicles.</p>')+'</div>'+(onlineUnavailable?'<small class="hall-status" role="status">Online standings unavailable.</small>':'')+'</section>';
+    app.innerHTML='<section class="fame"><header class="court-heading"><button class="court-back" data-a="menu" aria-label="Main menu">'+iconSVG('back',24)+'</button><h1>Hall of Fame</h1></header><div class="hall-banner"><img src="assets/ui/hall-crown.webp" alt=""><h2>'+subtitle+'</h2></div><div class="hall-list"><div class="hall-columns"><span>Rank</span><span>Ruler</span><span>Wins</span><span>Games</span><span>Best</span></div>'+list.map((entry,i)=>'<article role="button" tabindex="0" data-show-ruler="'+esc(entry.uid)+'" class="hall-row '+(i===0?'first':'')+'">'+emblem(i)+'<div>'+av(AVG[entry.a]?entry.a:'p01',42,entry.t)+'<b class="ruler-name">'+esc(entry.n)+'</b></div><strong>'+entry.w+'</strong><span>'+entry.p+'</span><span>'+entry.b+'</span></article>').join('')+(list.length?'':'<p class="empty-hall">Finish a match to enter the chronicles.</p>')+'</div>'+(onlineUnavailable?'<small class="hall-status" role="status">Online standings unavailable.</small>':'')+'</section>';
   }
   rows(mine.p?[localResult]:[],'Your chronicles');
   if(!profile.uid||!FB)return;
@@ -57,8 +57,11 @@ function hof(){
       }catch{}
     }
     if(!reached)return rows(mine.p?[localResult]:[],'Your chronicles',true);
-    const ranked=[...entries.values()].sort((a,b)=>b.w-a.w||b.b-a.b||a.n.localeCompare(b.n));
-    rows(ranked.slice(0,20),'Crowned rulers');
+    const ranked=[...entries.values()].sort((a,b)=>b.w-a.w||b.b-a.b||a.n.localeCompare(b.n)).slice(0,20);
+    await Promise.all(ranked.map(async row=>{
+      try{row.t=(await FB.db.ref('users/'+row.uid+'/pr/t').once('value')).val()||0}catch{}
+    }));
+    rows(ranked,'Crowned rulers');
   }
   loadStandings();
 }

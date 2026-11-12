@@ -1,0 +1,63 @@
+/* The draw is reconstructed from immutable, server-timestamped entries and scorecards.
+   All participants therefore see the same tables, including after a reconnect. */
+const WeeklyCup = (() => {
+  const minute=60000, week=7*86400000, firstSaturday=208800000;
+  const checkIn=90000, matchLimit=25*minute;
+  function startAt(time){
+    return firstSaturday+Math.floor((time+15*minute-firstSaturday)/week)*week;
+  }
+  function draw(ids,start,match,history){
+    const rng=Fortune.random('cup/draw/'+start+'/'+match),pool=[...ids].sort(),tables=[];
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+    while(pool.length){
+      const seats=[pool.pop()];
+      while(seats.length<4&&pool.length){
+        const cost=id=>seats.reduce((n,other)=>n+(history.get([id,other].sort().join('/'))||0),0);
+        let best=0;
+        for(let i=1;i<pool.length;i++)if(cost(pool[i])<cost(pool[best]))best=i;
+        seats.push(pool.splice(best,1)[0]);
+      }
+      for(const a of seats)for(const b of seats)if(a<b){const k=a+'/'+b;history.set(k,(history.get(k)||0)+1)}
+      tables.push(seats);
+    }
+    return tables;
+  }
+  function resultFor(seats,active,votes,opens,closes){
+    const counts=new Map(),majority=Math.floor(active.length/2)+1;
+    for(const uid of [...active].sort((a,b)=>(votes[a]?.at||0)-(votes[b]?.at||0))){
+      const vote=votes[uid];if(!vote||vote.at<opens||vote.at>closes||typeof vote.card!=='string')continue;
+      const scores=vote.card.split(',').map(Number);
+      if(scores.length!==seats.length||scores[seats.indexOf(uid)]<0||!scores.every((v,i)=>Number.isSafeInteger(v)&&v>=-1&&v<=50000&&(active.includes(seats[i])||v===-1)))continue;
+      const count=1+(counts.get(vote.card)||0);counts.set(vote.card,count);
+      if(count>=majority)return {at:vote.at,scores};
+    }
+    return null;
+  }
+  function project(start,raw,time){
+    const players=raw?.players||{},ids=Object.keys(players),history=new Map();
+    const rows=ids.map(uid=>({uid,name:players[uid].name,crowns:0,games:0})),byId=new Map(rows.map(row=>[row.uid,row]));
+    let opens=start+10*minute,stage=time<start-15*minute?'waiting':time<opens?'registration':'playing';
+    const rounds=[];
+    if(stage==='playing')for(let match=1;match<=5;match++){
+      const closes=opens+matchLimit,ready=raw?.ready?.['m'+match]||{},votes=raw?.votes?.['m'+match]||{};
+      const tables=draw(ids,start,match,history).map((seats,i)=>{
+        const arrived=seats.filter(id=>ready[id]>=opens&&ready[id]<=Math.min(time,opens+checkIn));
+        const active=arrived.length===seats.length||time>=opens+checkIn?arrived:[];
+        const seatedAt=arrived.length===seats.length?Math.max(...arrived.map(id=>ready[id])):opens+checkIn;
+        const result=resultFor(seats,active,votes,seatedAt,Math.min(closes,time));
+        if(result)seats.forEach((id,j)=>{if(result.scores[j]>=0){const row=byId.get(id);row.crowns+=result.scores[j];row.games++}});
+        return {tid:'t'+i,seats,active,result,ready,ended:result?.at||(!active.length&&time>=opens+checkIn?opens+checkIn:closes)};
+      });
+      rounds.push({match,opens,closes,tables});
+      const ended=tables.length?Math.max(...tables.map(t=>t.ended)):opens;
+      if(time<ended)break;
+      if(match===5){stage='finished';break}
+      opens=ended;
+    }
+    rows.sort((a,b)=>b.crowns-a.crowns||b.games-a.games||(a.uid<b.uid?-1:1));
+    rows.forEach((p,i)=>{p.rank=i&&rows[i-1].crowns===p.crowns?rows[i-1].rank:i+1});
+    return {start,stage,rounds,heat:rounds.length,rows,entrants:ids.length,prizeSlots:Math.min(ids.length,Math.max(ids.length<4?1:3,Math.ceil(ids.length/10))),next:stage==='finished'?start+week:stage==='registration'?start+10*minute:rounds.at(-1)?.closes||start-15*minute};
+  }
+  return {minute,week,startAt,project};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=WeeklyCup;

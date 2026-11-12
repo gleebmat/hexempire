@@ -1,6 +1,6 @@
 # Royal festival service
 
-The game already knows the callable name `royalFestival` and the project's US-central Functions address. Local matches, treasure, deals, gifts and the wheel work without this service. Signed-in shared daily standings, public collections and the Royal Cup use it.
+The game already knows the callable name `royalFestival` and the project's US-central Functions address. Local matches, treasure, deals, gifts and the wheel work without this service. The current Royal Cup and public profiles use Realtime Database directly. The callable still serves the optional daily leaderboard and clients from earlier releases.
 
 ## Activate on the game's Firebase project
 
@@ -18,10 +18,10 @@ Merge the supplied **festival.rules.json** and **standings.rules.json** entries 
 
 ## Tournament operation
 
-Registration runs from 10:00 to 10:10 UTC each Saturday. Players get five 18-minute heats. The final heat closes at 11:40 UTC with one minute for result receipts. The scheduled settlement runs every five minutes during the event and its cleanup period. Later entrants can view standings. A single entrant receives no contest. Groups of two or three play a smaller human table when the field does not divide into fours. The pairing draw prefers opponents a ruler has met fewer times. Select Take your seat to check in for the next table. When all assigned rulers check in, the room opens. After 90 seconds a table may open with at least two checked-in rulers. Missing rulers earn no points for that heat.
+The current game reads weeklyCups and the public display fields listed in weekly-cup.rules.json. Merge those entries into the existing database rules. Registration opens Saturday at 09:45 UTC and closes at 10:10 UTC. The game displays both times in the device's time zone.
 
-Each player submits the same ordered final scorecard. A strict majority of assigned seats must agree before a table counts. An absent ruler earns no table points. A table that cannot reach agreement or loses its host before finishing earns no official result. A repeated receipt cannot issue another prize. First place at a table earns 10 tournament points, last place earns 1, and intermediate places are scaled to the table size. Equal scores share a placing. The standings break ties on games completed and then total crowns. Exact ties share the rank and award.
+Each of the five matches draws new four-seat tables. Master bots occupy unfilled seats. The next draw opens as soon as every table returns a confirmed scorecard. A 90-second check-in and a 25-minute match deadline let the event continue after a no-show or abandoned game. A strict majority of the seated humans must agree on the scorecard. A player alone with three bots confirms their own score. Only human crowns enter the standings. Equal crown totals share the same place.
 
-Confirmed competitors receive a second match-Gem payment and a matched key and chest. Tournament prizes scale from three places at 20 entrants to ten at 100. A finishing prize includes a dated, permanent insignia. Private balances, keys and unopened chests never enter a public showcase.
+Confirmed games receive an additional match payment. At 20 entrants the top three qualify for medals. At 100 the top ten qualify. Players receive their dated medals and prizes when their profile syncs with the finished event. The first ten places have distinct medal art. Additional qualifying places use the laurel shield with the exact rank displayed. Account transactions prevent duplicate payouts.
 
 The multiplayer engine runs on the host. Majority confirmation handles conflicting single-client reports. It does not independently replay every move or establish resistance to collusion. The Daily Deal board uses the first score saved to each signed-in game profile. Neither uses real-money stakes.

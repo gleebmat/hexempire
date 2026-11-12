@@ -1,0 +1,83 @@
+{
+  "rules": {
+    "weeklyCups": {
+      "$cup": {
+        ".read": "auth != null",
+        "players": {
+          "$uid": {
+            ".write": "auth != null && auth.uid == $uid && !data.exists() && newData.exists()",
+            ".validate": "newData.hasChildren(['start','at','name'])",
+            "start": {
+              ".validate": "newData.isNumber() && $cup == newData.val()+'' && (newData.val()-208800000)%604800000 == 0 && now >= newData.val()-900000 && now < newData.val()+600000"
+            },
+            "at": {
+              ".validate": "newData.val() == now"
+            },
+            "name": {
+              ".validate": "newData.isString() && newData.val().length <= 20 && newData.val() == root.child('users').child(auth.uid).child('n').val()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "ready": {
+          "$match": {
+            "$uid": {
+              ".write": "auth != null && auth.uid == $uid && !data.exists() && newData.exists() && root.child('weeklyCups').child($cup).child('players').child(auth.uid).exists() && now >= root.child('weeklyCups').child($cup).child('players').child(auth.uid).child('start').val() + 600000 && now <= root.child('weeklyCups').child($cup).child('players').child(auth.uid).child('start').val() + 8100000 && $match.matches(/^m[1-5]$/)",
+              ".validate": "newData.val() == now"
+            }
+          }
+        },
+        "votes": {
+          "$match": {
+            "$uid": {
+              ".write": "auth != null && auth.uid == $uid && !data.exists() && newData.exists() && root.child('weeklyCups').child($cup).child('players').child(auth.uid).exists() && now >= root.child('weeklyCups').child($cup).child('players').child(auth.uid).child('start').val() + 600000 && now <= root.child('weeklyCups').child($cup).child('players').child(auth.uid).child('start').val() + 8100000 && $match.matches(/^m[1-5]$/)",
+              ".validate": "newData.hasChildren(['at','card'])",
+              "at": {
+                ".validate": "newData.val() == now"
+              },
+              "card": {
+                ".validate": "newData.isString() && newData.val().matches(/^(-1|[0-9]{1,5})(,(-1|[0-9]{1,5})){0,3}$/)"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "users": {
+      "$uid": {
+        "n": {
+          ".read": "auth != null"
+        },
+        "a": {
+          ".read": "auth != null"
+        },
+        "pr": {
+          "t": {
+            ".read": "auth != null"
+          },
+          "cupEntries": {
+            ".read": "auth != null"
+          },
+          "treasury": {
+            "badges": {
+              ".read": "auth != null"
+            }
+          },
+          "cosmetics": {
+            "kingdom": {
+              ".read": "auth != null"
+            },
+            "hexes": {
+              ".read": "auth != null"
+            }
+          }
+        }
+      }
+    }
+  }
+}

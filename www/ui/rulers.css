@@ -1,0 +1,82 @@
+[data-backdrop="0"]{--arena-scene:url('../assets/ui/court/arena-0.webp')}
+[data-backdrop="1"]{--arena-scene:url('../assets/ui/court/arena-1.webp')}
+[data-backdrop="2"]{--arena-scene:url('../assets/ui/court/arena-2.webp')}
+[data-backdrop="3"]{--arena-scene:url('../assets/ui/court/arena-3.webp')}
+[data-backdrop="4"]{--arena-scene:url('../assets/ui/court/arena-4.webp')}
+[data-backdrop="5"]{--arena-scene:url('../assets/ui/court/arena-5.webp')}
+:root[data-ui] #mv{background:linear-gradient(0deg,#0b1719ba,transparent 46%,#171b2336),var(--arena-scene) center/cover}
+.ico.av{flex:none;filter:drop-shadow(0 0 1px #eedeb6);border-radius:20%}
+:root[data-ui] #mv .mtop .rpw{display:flex;align-items:center;justify-content:center;gap:6px}
+.rpw .hbar{flex:1}.rpw .pt2{display:grid;place-items:center;flex:none}
+@media(max-width:760px){:root[data-ui] #mv .mtop .rpw{display:inline-grid;min-width:34px;max-width:44px;flex:0 0 38px}.rpw .hbar{display:none}}
+:root[data-ui] button.portrait-link{display:inline-grid;place-items:center;border:0;box-shadow:none;background:none;padding:0;min-width:0;min-height:0;line-height:1;flex:none}
+:root[data-ui] .portrait-link:focus-visible{outline:2px solid ivory;outline-offset:2px}
+#treasure-dialog .ruler-profile{width:min(540px,100%);padding:clamp(12px,3vw,24px);text-align:start;background:linear-gradient(120deg,#26362e,#111f1d);border:3px double #bfa064}
+.ruler-profile h2{font-size:clamp(20px,3vw,28px);margin:0 2rem 12px 0;color:#fff0cc}
+.ruler-banner{display:flex;align-items:end;gap:16px;min-height:148px;padding:18px;border:1px solid #ab965d;border-radius:16px 3px;background:linear-gradient(0deg,#0e181bf0,transparent 95%),var(--arena-scene) center 42%/cover;color:#fff3d3}
+.ruler-banner h3{font-size:clamp(21px,4vw,32px);line-height:1.1;margin:0;overflow-wrap:anywhere}.ruler-banner p,.ruler-road,.supply-balance{display:flex;align-items:center;gap:7px}.ruler-banner p{margin:5px 0 0}
+.ruler-portrait{line-height:0}.ruler-road{margin:10px 0 0;justify-content:center;width:100%}
+.ruler-medals{width:100%;border-collapse:collapse;margin:13px 0;color:#fff0cc;text-align:start;font-variant-numeric:tabular-nums}.ruler-medals caption{text-align:start;font-size:20px;margin:4px 0 8px;font-weight:bold}.ruler-medals :is(th,td){text-align:start;border-bottom:1px solid #a792665e;padding:7px;background:#12211c}.ruler-medals th{color:#efcf89}.ruler-medals td img{height:34px}
+.ruler-designs{display:flex;flex-wrap:wrap;gap:8px}.ruler-designs figure{width:74px;margin:0;text-align:center}.ruler-designs img{width:62px;height:56px;object-fit:contain}.ruler-designs figcaption{font-size:13px;color:#ffedc8;line-height:1.2}
+.unowned img{filter:brightness(0) drop-shadow(0 0 1px #f2dab5) drop-shadow(0 0 2px #ab966e)!important;opacity:.73}
+:root[data-ui] .collection .item-card{background:linear-gradient(160deg,#36483b,#182822);color:#fff2d4;text-shadow:0 1px 2px #071611}
+:root[data-ui] .collection .item-card :is(b,small,.rarity-label),:root[data-ui] .boutique .category-card :is(h2,p,.eyebrow),:root[data-ui] .item-detail :is(h2,p,.rarity-label){opacity:1;color:#fff2d4;text-shadow:0 1px 2px #16180c}
+:root[data-ui] .collection .rarity-label{border-left:3px solid var(--rarity,#dac494);background:#15211d;padding:2px 5px}
+:root[data-ui] .boutique .category-card>div:nth-child(2){background:#18251eea;padding:5px 8px;border-radius:3px}
+.category-card[data-category=supplies] .category-art img{object-fit:contain;width:95%;height:100%}
+.supply-shop{position:relative}.supply-balance{justify-content:center;color:#ffdf92;font-size:20px}.supply-tier{max-width:720px;width:100%;margin:0 auto 12px}.supply-tier h2{font-size:20px;color:#ffe3af;margin:6px 0}.supply-tier>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.supply-item{display:grid;grid-template-columns:minmax(50px,90px) minmax(0,1fr);align-items:center;gap:4px 10px;padding:10px;background:linear-gradient(135deg,#33463a,#15241c);border:1px solid #ab9264;border-radius:12px 3px;color:#fff1c9}.supply-item img{width:100%;height:65px;grid-row:span 2;object-fit:contain}.supply-item small{display:block;font-size:14px}.supply-item button{display:flex;gap:5px;align-items:center;justify-content:center}
+.reward-jewel{position:relative;isolation:isolate}.reward-jewel::before{content:"";position:absolute;inset:-6px -4px;z-index:-1;background:radial-gradient(ellipse,#fff3bdcf 0%,#ffd16c95 24%,#edb34722 54%,transparent 70%);animation:relic-flare 1.35s calc(var(--order)*.17s) both}
+.opened-prizes .prize-mark,.lucky-finds .prize-mark{isolation:isolate;position:relative;animation:loot-gleam 1.25s .2s both}.opened-prizes .prize-mark:nth-child(2),.lucky-finds .prize-mark:nth-of-type(2){animation-delay:.42s}.lucky-finds .prize-mark:nth-of-type(3){animation-delay:.66s}
+@keyframes relic-flare{0%{opacity:0;transform:scale(.45)}38%{opacity:1;transform:scale(1.14)}100%{opacity:.53;transform:scale(.96)}}
+@keyframes loot-gleam{0%{opacity:.2;transform:translateY(5px)}40%{filter:drop-shadow(0 0 7px #ffce60) brightness(1.3)}100%{opacity:1;transform:none}}
+@media(max-width:580px){.supply-item{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.supply-item img{height:64px;grid-row:auto}.supply-item button{width:100%}.ruler-banner{padding:12px;gap:10px}}
+@media(max-height:430px){.ruler-banner{min-height:80px;padding:8px}.ruler-portrait svg{width:60px;height:60px}}
+@media(prefers-reduced-motion:reduce){.reward-jewel::before,.opened-prizes .prize-mark,.lucky-finds .prize-mark{animation:none}}
+:root[data-ui=medieval] .boutique .boutique-header :is(h1,.eyebrow){color:#ffeac2!important;text-shadow:0 1px 3px #10170e}
+:root[data-ui=medieval] .collection :is(.item-card.slot,.item-detail) .rarity-label{color:#ffdf9e!important;background:#17251e}
+:root[data-ui] .shelf-events button.festival-link{height:auto;min-height:44px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:2px}
+:root[data-ui] button.vault-key{display:grid;grid-template-columns:minmax(0,32px) auto;grid-template-rows:auto auto;column-gap:3px;row-gap:0;height:auto;justify-items:center}
+:root[data-ui] .vault-key img{grid-row:span 2;width:100%;height:34px}
+:root[data-ui] .vault-key :is(span,b){line-height:1.15;font-size:14px}
+@media(max-width:600px) and (orientation:portrait){
+ :root[data-ui] .collection .collection-body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(100px,1fr) auto}
+ :root[data-ui] .collection .collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:164px;align-content:start}
+ :root[data-ui] .collection .item-card.slot{padding:5px;grid-template-rows:minmax(62px,1fr) auto auto auto;gap:2px}
+ :root[data-ui] .collection .item-art.avatars img{aspect-ratio:1;height:100%;width:auto}
+ :root[data-ui] .collection .item-detail{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;justify-items:start;text-align:start;gap:3px 7px;padding:6px 8px}
+ :root[data-ui] .collection .item-detail .detail-art{grid-area:1/1/4/2;height:48px;width:48px;min-height:0}
+ :root[data-ui] .collection .item-detail .rarity-label{grid-area:1/2;font-size:12px}
+ :root[data-ui] .collection .item-detail h2{grid-area:2/2;margin:0;font-size:16px}
+ :root[data-ui] .collection .item-detail p{grid-area:3/2;margin:0;font-size:13px}
+ :root[data-ui] .collection .item-detail button{grid-area:1/3/4/4;max-width:92px;white-space:normal;font-size:14px}
+ :root[data-ui] .boutique .category-card h2{font-size:clamp(16px,4.8vw,21px);white-space:normal}
+ :root[data-ui] #mv .shelf-chests{display:flex;justify-content:start;overflow-x:auto;scrollbar-width:none;gap:3px}
+ :root[data-ui] #mv .shelf-chest{flex:1 0 78px}
+ :root[data-ui] #mv .shelf-chest span{font-size:13px}
+ :root[data-ui] .shelf-events button.festival-link{flex-direction:row}
+}
+#gv button.portrait-link,#kv button.portrait-link{width:max-content;height:max-content;max-height:none;max-width:none;padding:0;border:0}
+#gv .opp .portrait-link .av{width:clamp(23px,3.8vw,38px);height:auto;aspect-ratio:1}
+@media(max-height:480px){#gv .tr .who .portrait-link .av{width:22px;height:22px}}
+@media(max-width:600px) and (orientation:portrait){
+ :root[data-ui] #gv>.hd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"round phases time" "wallet wallet wallet";height:auto;min-height:0;padding:5px;gap:4px;flex:none}
+ #gv>.hd>.rd{grid-area:round;font-size:15px;white-space:nowrap}
+ #gv>.hd>.tabs{grid-area:phases;position:static;justify-self:center;transform:none;margin:0;min-width:0}
+ #gv>.hd>.tmx{grid-area:time;position:static;justify-self:end;transform:none;margin:0;font-size:16px}
+ #gv>.hd>.hr{grid-area:wallet;margin:0;justify-content:center;flex-wrap:wrap;gap:5px}
+ #gv>.hd>.lc{display:none}
+ #gv .realm-preview:has(.realm-commission) .realm-commission{grid-area:auto;grid-column:1;grid-row:2;justify-self:center}
+ #gv .realm-preview:has(.realm-commission){grid-template-rows:auto auto minmax(90px,1fr) auto}
+ #gv .realm-preview:has(.realm-commission) .realm-board{grid-row:3}
+ #gv .realm-preview:has(.realm-commission) .needs-grid{grid-row:4}
+ #gv .realm-preview:has(.realm-commission) .opponent-strip{grid-row:1/5}
+ #gv .realm-preview .opp{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;align-items:center;gap:3px 4px;padding:4px}
+ #gv .realm-preview .opp .oi{display:contents}
+ #gv .realm-preview .opp .oi b{grid-column:1/-1;grid-row:2;min-width:0;padding:0;margin:0;white-space:normal;overflow-wrap:anywhere;font-size:14px;line-height:1.1}
+ #gv .realm-preview .opp .oi .st{grid-column:2;grid-row:1}
+ #gv .realm-preview .opp .eyeb{display:none}
+ #gv .realm-preview .opp>.player-quest{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:4px;min-height:24px}
+ #gv .realm-preview .opp>.player-quest span b{display:none}
+ #gv .realm-preview .opp>.player-quest small{font-size:13px}
+}

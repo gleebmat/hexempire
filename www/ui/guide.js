@@ -85,7 +85,7 @@ function navigateBack(){
     case 'auth':case 'profile':case 'setup':return acc?cardsScreen():choiceScreen();
     case 'settings':return A.sback();
     case 'credits':return A.creditback();
-    case 'shop':return shopHub();
+    case 'supplies':case 'shop':return shopHub();
     default:return menu();
   }
 }

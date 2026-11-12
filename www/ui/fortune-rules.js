@@ -17,6 +17,7 @@ const Fortune = (() => {
   const gifts=[[gems(10)],[gems(15)],[gems(20),item('chests',0)],[gems(25),item('keys',0)],[gems(30),item('chests',1)],[gems(40),item('keys',1)],[gems(55),item('chests',2),item('keys',2)]];
   const contents=[[30,55],[60,95],[110,170],[200,300],[380,580]];
   const resale={keys:[6,12,24,45,85],chests:[10,20,38,70,135]};
+  const supplyPrice=(stock,r)=>(stock==='keys'?[90,165,310,550,900]:[140,260,490,850,1450])[r];
   function treasury(p){
     const t=p.treasury||={}; t.keys||={};t.chests||={};t.badges||={};
     return t;
@@ -57,6 +58,15 @@ const Fortune = (() => {
         t.keys[r]--;const [lo,hi]=contents[r];value=lo+Math.floor(c.roll*(hi-lo+1));
       }else value=resale[c.stock][r];
       t[c.stock][r]--;t.serial=(t.serial||0)+1;const prizes=[gems(value)];credit(p,prizes);return {prizes,r};
+    }
+    if(c.kind==='cupMatch'){
+      t.cupAwards||={};if(t.cupAwards[c.id])return null;
+      t.cupAwards[c.id]=true;credit(p,c.prizes);return {prizes:c.prizes};
+    }
+    if(c.kind==='supply'){
+      if(!['chests','keys'].includes(c.stock)||!Number.isInteger(c.r)||!rarities[c.r]||c.expected!==(t.serial||0))return null;
+      const price=supplyPrice(c.stock,c.r);if((p.d||0)<price)return null;
+      p.d-=price;t.serial=(t.serial||0)+1;const prizes=[item(c.stock,c.r)];credit(p,prizes);return {prizes};
     }
     if(c.kind==='purchase'){
       if(typeof c.id!=='string'||!Number.isSafeInteger(c.price)||c.price<0)return null;
@@ -100,6 +110,6 @@ const Fortune = (() => {
     const d=day(t),i=((d*7)%30+30)%30,row=Math.floor(i/5),col=i%5;
     return {day:d,id:i,name:scenarios[row][col],resource:resources[col],purse:purses[row],target:targets[row],bounty:bounties[row],rivals:rivals[row],seed:'royal-deal-v1/'+d};
   }
-  return {dayMs,day,rarities,random,gems,item,spin,gifts,contents,resale,treasury,credit,loot,giftIndex,apply,deal};
+  return {dayMs,day,rarities,random,gems,item,spin,gifts,contents,resale,supplyPrice,treasury,credit,loot,giftIndex,apply,deal};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Fortune;
