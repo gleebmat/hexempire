@@ -1,5 +1,15 @@
 /* German ships offline with the game. Keys are the same phrases used by the other locales. */
 const germanPhrases=`
+Player profile|Spielerprofil
+Tournament medals|Turniermedaillen
+Medal|Medaille
+Keys & chests|Schlüssel & Truhen
+Added to inventory|Zum Inventar hinzugefügt
+Five matches for the crown|Fünf Partien um die Krone
+Match|Partie
+matches|Partien
+Registration|Anmeldung
+New opponents each match. Master bots fill empty seats. Total crowns decide the medals.|Jede Partie bringt neue Gegner. Meister-Bots besetzen freie Plätze. Die Summe der Kronen entscheidet über die Medaillen.
 Play|Spielen
 Settings|Einstellungen
 Language|Sprache

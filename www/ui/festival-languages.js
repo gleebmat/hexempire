@@ -1,4 +1,13 @@
 addPhrases(`
+Player profile|玩家资料|खिलाड़ी प्रोफ़ाइल|Perfil del jugador|ملف اللاعب|Profil du joueur|খেলোয়াড়ের প্রোফাইল|Perfil do jogador|Профиль игрока|Profil pemain
+Tournament medals|锦标赛奖牌|टूर्नामेंट पदक|Medallas del torneo|ميداليات البطولة|Médailles du tournoi|টুর্নামেন্টের পদক|Medalhas do torneio|Медали турнира|Medali turnamen
+Medal|奖牌|पदक|Medalla|ميدالية|Médaille|পদক|Medalha|Медаль|Medali
+Keys & chests|钥匙和宝箱|चाबियाँ और संदूक|Llaves y cofres|المفاتيح والصناديق|Clés et coffres|চাবি ও সিন্দুক|Chaves e baús|Ключи и сундуки|Kunci dan peti
+Added to inventory|已收入物品栏|संग्रह में जोड़ा गया|Añadido al inventario|أضيف إلى المخزون|Ajouté à l’inventaire|সংগ্রহে যোগ হয়েছে|Adicionado ao inventário|Добавлено в инвентарь|Ditambahkan ke inventaris
+Match|对局|मैच|Partida|مباراة|Partie|ম্যাচ|Partida|Матч|Pertandingan
+matches|场对局|मैच|partidas|مباريات|parties|ম্যাচ|partidas|матчей|pertandingan
+Registration|报名|पंजीकरण|Inscripción|التسجيل|Inscriptions|নিবন্ধন|Inscrições|Регистрация|Pendaftaran
+New opponents each match. Master bots fill empty seats. Total crowns decide the medals.|每场重新匹配，大师机器人补位。按总王冠数颁发奖牌。|हर मैच में नए प्रतिद्वंद्वी। खाली जगह मास्टर बॉट भरते हैं। कुल मुकुट पदक तय करते हैं।|Nuevos rivales en cada partida. Los bots maestros ocupan las plazas libres. La suma de coronas decide las medallas.|خصوم جدد في كل مباراة. تكمل روبوتات الماستر المقاعد الشاغرة. يحدد مجموع التيجان الميداليات.|De nouveaux adversaires à chaque partie. Des bots maîtres occupent les places libres. Le total des couronnes détermine les médailles.|প্রতি ম্যাচে নতুন প্রতিপক্ষ। খালি আসনে মাস্টার বট খেলে। মোট মুকুট পদক নির্ধারণ করে।|Novos rivais a cada partida. Bots mestres preenchem as vagas. A soma das coroas decide as medalhas.|Новые соперники в каждом матче. Свободные места занимают боты-мастера. Медали присуждаются по сумме корон.|Lawan baru setiap pertandingan. Bot master mengisi kursi kosong. Jumlah mahkota menentukan medali.
 Sound|声音|ध्वनि|Sonido|الصوت|Son|শব্দ|Som|Звук|Suara
 Crowns|王冠|मुकुट|Coronas|التيجان|Couronnes|মুকুট|Coroas|Короны|Mahkota
 At match end|对局结束时|खेल समाप्त होने पर|Al final de la partida|عند نهاية المباراة|En fin de partie|খেলা শেষে|No fim da partida|В конце матча|Saat laga berakhir
