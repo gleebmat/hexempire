@@ -1,4 +1,13 @@
 addPhrases(`
+Particles|微粒|कण|Partículas|جسيمات|Particules|কণা|Partículas|Частицы|Partikel
+Particle wheel|微粒转盘|कण चक्र|Ruleta de partículas|عجلة الجسيمات|Roue des particules|কণার চাকা|Roda de partículas|Колесо частиц|Roda partikel
+Daily prize draw|每日奖池|दैनिक पुरस्कार|Premios del día|جوائز اليوم|Lots du jour|দৈনিক পুরস্কার|Prêmios do dia|Призы дня|Hadiah harian
+Spin|转动|घुमाएँ|Girar|أدر|Tourner|ঘোরান|Girar|Крутить|Putar
+Empty sector|空格|खाली खंड|Casilla vacía|خانة فارغة|Case vide|খালি ঘর|Casa vazia|Пустой сектор|Sektor kosong
+No prize this spin.|这次没有奖品。|इस बार कोई पुरस्कार नहीं मिला।|Esta vez no hubo premio.|لا جائزة هذه المرة.|Aucun lot cette fois.|এবার কোনো পুরস্কার নেই।|Nenhum prêmio desta vez.|В этот раз без приза.|Kali ini tidak ada hadiah.
+Duplicate · 5 particles returned|重复物品 · 返还5微粒|डुप्लिकेट · 5 कण वापस|Repetido · recuperas 5 partículas|عنصر مكرر · استعدت 5 جسيمات|Doublon · 5 particules rendues|সদৃশ · ৫ কণা ফেরত|Repetido · 5 partículas devolvidas|Повтор · возвращено 5 частиц|Duplikat · 5 partikel kembali
+Finished matches have a 60% chance to drop 3–6 particles.|完成对局有60%的几率获得3–6个微粒。|मैच पूरा करने पर 60% संभावना से 3–6 कण मिलते हैं।|Al terminar una partida hay un 60 % de probabilidad de recibir de 3 a 6 partículas.|عند إنهاء مباراة لديك فرصة 60٪ لكسب 3–6 جسيمات.|Terminer une partie donne 60 % de chances de gagner 3 à 6 particules.|ম্যাচ শেষে ৩–৬টি কণা পাওয়ার সম্ভাবনা ৬০%।|Ao concluir uma partida, há 60% de chance de ganhar de 3 a 6 partículas.|После матча с вероятностью 60 % выпадает 3–6 частиц.|Selesaikan pertandingan untuk peluang 60% mendapat 3–6 partikel.
+Eight equal sectors. Prizes change daily. Duplicate designs return 5 particles.|八格等概率，每日换奖。重复外观返还5微粒。|आठ बराबर खंड। पुरस्कार रोज़ बदलते हैं। डुप्लिकेट पर 5 कण वापस मिलते हैं।|Ocho casillas iguales. Los premios cambian a diario. Un diseño repetido devuelve 5 partículas.|ثماني خانات متساوية. تتغير الجوائز يوميًا. يعيد التصميم المكرر 5 جسيمات.|Huit cases équiprobables. Les lots changent chaque jour. Un doublon rend 5 particules.|আটটি সমান ঘর। পুরস্কার প্রতিদিন বদলায়। একই নকশা পেলে ৫ কণা ফেরত।|Oito casas iguais. Os prêmios mudam diariamente. Um visual repetido devolve 5 partículas.|Восемь равных секторов. Призы меняются ежедневно. За повтор возвращается 5 частиц.|Delapan sektor setara. Hadiah berganti setiap hari. Desain duplikat mengembalikan 5 partikel.
 Player profile|玩家资料|खिलाड़ी प्रोफ़ाइल|Perfil del jugador|ملف اللاعب|Profil du joueur|খেলোয়াড়ের প্রোফাইল|Perfil do jogador|Профиль игрока|Profil pemain
 Tournament medals|锦标赛奖牌|टूर्नामेंट पदक|Medallas del torneo|ميداليات البطولة|Médailles du tournoi|টুর্নামেন্টের পদক|Medalhas do torneio|Медали турнира|Medali turnamen
 Medal|奖牌|पदक|Medalla|ميدالية|Médaille|পদক|Medalha|Медаль|Medali

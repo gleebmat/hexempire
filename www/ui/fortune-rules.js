@@ -24,7 +24,11 @@ const Fortune = (() => {
   }
   function credit(p,prizes){
     const t=treasury(p);
-    for(const v of prizes){if(v.kind==='gems')p.d=(p.d||0)+v.n;else t[v.kind][v.r]=(t[v.kind][v.r]||0)+v.n}
+    for(const v of prizes){
+      if(v.kind==='gems')p.d=(p.d||0)+v.n;
+      else if(v.kind==='particles')t.particles=(t.particles||0)+v.n;
+      else t[v.kind][v.r]=(t[v.kind][v.r]||0)+v.n;
+    }
   }
   function dropTier(rng,enhanced){
     const value=rng()*100, bands=enhanced?[29,59,81,95]:[47,75,91,98];
@@ -35,11 +39,27 @@ const Fortune = (() => {
     if(rng()<.4)drops.push(gems((enhanced?2:1)*(12+Math.floor(rng()*29))));
     if(rng()<(enhanced?.72:.48))drops.push(item('keys',dropTier(rng,enhanced)));
     if(rng()<(enhanced?.64:.38))drops.push(item('chests',dropTier(rng,enhanced)));
+    if(rng()<.60)drops.push({kind:'particles',n:3+Math.floor(rng()*4)});
     return drops;
   }
   function giftIndex(t,today){return t.giftDay===today?t.giftIndex:t.giftDay===today-1?((t.giftIndex||0)+1)%7:0}
   function apply(p,c){
     const t=treasury(p),d=c.day;
+    if(c.kind==='particleSpin'){
+      if(!Number.isSafeInteger(d)||!Number.isFinite(c.roll)||c.roll<0||c.roll>=1||
+        c.expected!==(t.particleSerial||0)||(t.particles||0)<10||d!==day(treasureTime()))return null;
+      const index=Math.floor(c.roll*8),prize=particleSectors(d)[index],prizes=[];
+      t.particles-=10;t.particleSerial=c.expected+1;
+      let duplicate=false;
+      if(prize.kind==='cosmetic'){
+        const owned=prize.avatar?(p.o||={}):((p.cosmetics||={}).owned||={});
+        duplicate=!!owned[prize.id];
+        if(duplicate){prizes.push({kind:'particles',n:5});credit(p,prizes)}
+        else{owned[prize.id]=1;prizes.push(prize)}
+      }else if(prize.kind!=='empty'){prizes.push(prize);credit(p,prizes)}
+      t.lastParticle={day:d,index,duplicate};
+      return {index,prizes,duplicate};
+    }
     if(c.kind==='spin'||c.kind==='gift'){
       if(!Number.isSafeInteger(d)||!Number.isFinite(c.roll)||c.roll<0||c.roll>=1)return null;
       if(c.kind==='spin'){

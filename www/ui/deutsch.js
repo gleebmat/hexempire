@@ -1,5 +1,14 @@
 /* German ships offline with the game. Keys are the same phrases used by the other locales. */
 const germanPhrases=`
+Particles|Partikel
+Particle wheel|Partikelrad
+Daily prize draw|Tägliche Gewinnauswahl
+Spin|Drehen
+Empty sector|Niete
+No prize this spin.|Dieses Mal gab es keinen Gewinn.
+Duplicate · 5 particles returned|Duplikat · 5 Partikel zurück
+Finished matches have a 60% chance to drop 3–6 particles.|Nach einer gewerteten Partie erhältst du mit 60 % Wahrscheinlichkeit 3–6 Partikel.
+Eight equal sectors. Prizes change daily. Duplicate designs return 5 particles.|Acht gleich große Felder. Die Preise wechseln täglich. Für ein Duplikat erhältst du 5 Partikel zurück.
 Player profile|Spielerprofil
 Tournament medals|Turniermedaillen
 Medal|Medaille

@@ -705,7 +705,7 @@ const MED={f:'#2c5a2e',g:'#a8802a',w:'#1f5f86',m:'#5b6670',d:'#8c6a1c'};
 const LEG={a0:'p01',a1:'p02',a2:'p04',a3:'p05',a4:'p07',a5:'p10',a6:'p11',a7:'p14'},AVG=Object.fromEntries([...Object.keys(THEME.avatars),...Object.keys(LEG)].map(k=>[k,1]));
 const AVC={a0:'#7a1f1a',a1:'#25406b',a2:'#2f5a2c',a3:'#4b2a6b',a4:'#5a3a14',a5:'#1f5560',a6:'#6b2a3e',a7:'#3a3a3a'};
 const TIERC=['#a3a9aa','#986237','#22252a','#ff943d','#fcfaf0','#ffce39'],avKey=k=>THEME.avatars[k]?k:(LEG[k]||'p01');
-const av=(k,s=22,t=0)=>`<svg class="ico av" width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><use href="#avs-${avKey(k)}" width="64" height="64"/><rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="${TIERC[t||0]||TIERC[0]}" stroke-width="3"/></svg>`;
+const av=(k,s=22,t=0)=>`<svg class="ico av" width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><use href="#avs-${avKey(k)}" width="64" height="64"/><rect x="2.5" y="2.5" width="59" height="59" rx="11" fill="none" stroke="${TIERC[t||0]||TIERC[0]}" stroke-width="5"/><rect x="5.1" y="5.1" width="53.8" height="53.8" rx="9" fill="none" stroke="#fff2bf" stroke-width="1.15"/></svg>`;
 const IPAL={wood:'#d8b17a',wheat:'#f1d274',fish:'#9bd5e8',iron:'#d6e0e4',gold:'#ffdf83',coin:'#ffe3a0',crown:'#ffe6a2',field:'#c6d48b',music:'#f7dc91'};
 const IK=k=>RS[k]?RS[k].n:k;
 const iconSVG=(kind,size=20)=>`<svg class="ico" data-icon="${IK(kind)}" width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true">${ICONS[IK(kind)]||ICONS.field}</svg>`;
@@ -1197,7 +1197,7 @@ function prSave(){return saveProfilePreferences()}
 if(acc&&!acc.uid){acc.pr=Object.assign(PR0(),S.get('hxg')||{});acc.t=acc.pr.t}
 VOL=typeof S.get('hxv')==='number'?S.get('hxv'):.8;SFXON=S.get('hxe')!=='off';
 const owned=k=>THEME.free.includes(k)||!!LEG[k]||!!prGet().o[k];
-function tierBadge(t,s){t=t||0;const T=THEME.tiers[t];return `<span class="tb" style="--tc:${T.c}" title="${T.n}"><img src="${THEME.sprites[T.sp]}" alt="" style="height:${s||26}px"><b>${ROM[t]}</b></span>`}
+function tierBadge(t,s){t=t||0;const T=THEME.tiers[t];return `<span class="tb" style="--tc:${T.c}" title="${ARENAS[t]} · Arena ${t+1}"><img src="${THEME.sprites[T.sp]}" alt="" style="height:${s||26}px"><b>${t+1}</b></span>`}
 function rpInfo(pr){const t=pr.t,nx=TIERS[t+1];if(!nx)return{pct:100,txt:'MAX',ready:false};const a=TIERS[t].rp,pct=Math.max(0,Math.min(100,Math.round((pr.rp-a)/(nx.rp-a)*100))),ready=pr.rp>=nx.rp;return{pct,txt:pr.rp+' / '+nx.rp,ready}}
 const hbar=pr=>{const i=rpInfo(pr);return `<div class="hbar${i.ready?' rdy':''}" role="progressbar" aria-label="Renown toward next tier" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${i.pct}"><i style="width:${i.pct}%"></i><span>${i.txt}</span></div>`};
 /* ---- reward after every game ---- */
@@ -1214,7 +1214,7 @@ function choiceScreen(){scr='choice';app.innerHTML=`<div class="card pn"><h1>Hex
 function profileCard(){scr='profile';app.innerHTML=`<div class="card pn"><h1>Hexdomino</h1><h2>${acc?'Edit your guest profile':'Play as guest'}</h2><input type="text" id="nm" maxlength="14" placeholder="Your name" value="${esc(draft.n)}" aria-label="Your name"><div class="avs">${THEME.free.map(a=>`<button data-av="${a}" class="${a===draft.a||LEG[draft.a]===a?'on':''}" aria-label="Portrait">${av(a,56)}</button>`).join('')}</div><button class="pri" data-a="save">Continue</button><button data-a="${acc?'menu':'choice'}">Back</button></div>`}
 function cardsScreen(ns){scr='cards';stop();G=null;VIEWP=null;if(!acc)return titleScreen();const pr=prGet(),on=!!acc.uid,cfg=cfgOk(getCfg());
  const cards=CARDS.map(c=>{const lk=c.on&&!on;return `<button class="mcard${lk?' lk':''}" data-card="${c.id}" style="--order:${CARDS.indexOf(c)}" data-a="${lk?(cfg?'auth':'setup'):c.a}"><span class="cart">${c.art?`<img src="assets/ui/treasury/${c.art}.webp" alt="">`:c.id==='quests'?'<img class=quest-emblem src=assets/ui/quest-map.png alt="Royal commission map">':c.id==='hof'?`<img class="hall-crown" src="assets/ui/hall-crown.webp" alt="Crown of the Hall of Fame">`:`<img src="${THEME.sprites[THEME.cards[c.id]]}" alt="">`}</span><b>${c.t}</b><small>${lk?'Sign in to unlock':c.s}</small>${lk?`<i class="lkb">${iconSVG('lock',26)}</i>`:''}</button>`}).join('');
- app.innerHTML=`<div id="mv" data-backdrop="${pr.t}"><div class="mtop pn"><button class="ib" data-a="home" aria-label="Home">${iconSVG('castle',26)}</button><button class="prof" data-a="myRuler" aria-label="Player profile">${av(acc.a,48,pr.t)}<span class="pn2"><b>${esc(acc.n)}</b></span></button><button class="rpw" data-a="glory" aria-label="Road to Glory"><span class="pt2">${tierBadge(pr.t,24)}</span>${hbar(pr)}</button>${walletBar(pr)}<button class="ib" data-a="${on?'lo':(cfg?'auth':'setup')}">${on?'Sign out':'Sign in'}</button><button class="ib" data-a="settings" aria-label="Settings">${iconSVG('settings',26)}</button></div>
+ app.innerHTML=`<div id="mv" data-backdrop="${pr.t}"><div class="mtop pn"><button class="ib" data-a="home" aria-label="Home">${iconSVG('castle',26)}</button><button class="prof" data-a="myRuler" aria-label="Player profile">${av(acc.a,48,pr.t)}<span class="pn2"><b>${esc(acc.n)}</b></span></button><button class="rpw" data-a="glory" aria-label="Road to Glory"><span class="pt2" aria-label="${ARENAS[pr.t]}">${tierBadge(pr.t,24)}<small>${ARENAS[pr.t]}</small></span>${hbar(pr)}</button>${walletBar(pr)}<button class="ib" data-a="${on?'lo':(cfg?'auth':'setup')}">${on?'Sign out':'Sign in'}</button><button class="ib" data-a="settings" aria-label="Settings">${iconSVG('settings',26)}</button></div>
  <div class="cwrap"><button class="cnav l" data-a="carL" aria-label="Scroll cards left">‹</button><div class="carousel" id="car">${cards}</div><button class="cnav r" data-a="carR" aria-label="Scroll cards right">›</button></div>${treasureShelf(pr)}</div>`;
  realmCardsInit();carInit();if(on&&FB&&!ns){const u=acc.uid,previousProfile=JSON.stringify(acc.pr);FB.db.ref('users/'+u).once('value').then(x=>{const v=x.val();if(v&&acc&&acc.uid===u&&JSON.stringify(acc.pr)===previousProfile&&!G&&scr==='cards'){acc.st=v.st||acc.st;acc.pr=Object.assign(PR0(),v.pr||{});acc.t=acc.pr.t;cardsScreen(1)}}).catch(()=>{})}}
 function carInit(){
@@ -1244,7 +1244,7 @@ function carInit(){
  requestAnimationFrame(upd)}
 const carStep=d=>{const c=$('#car');if(c){const k=c.querySelector('.mcard');c.scrollBy({left:d*(k?k.offsetWidth+parseFloat(getComputedStyle(c).columnGap):240),behavior:reducedMotion()?'instant':'smooth'})}};
 function joinScreen(){scr='join';app.innerHTML=`<div class="card pn"><h2>${iconSVG('scroll',26)} Join a lobby</h2><input type="text" id="jc" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" aria-label="Lobby code" class="codein"><button class="pri wide" data-a="join">Join</button><button class="wide" data-a="menu">Back</button></div>`;setTimeout(()=>{const e=$('#jc');if(e)e.focus()},50)}
-function settingsScreen(){scr='settings';app.innerHTML=`<div class="card pn"><h2>${iconSVG('settings',26)} Settings</h2><div class="setr"><span>Sound</span><button data-a="sound">${SOUND_ON?'On':'Off'}</button></div><div class="setr"><span>${iconSVG('music',24)} Music</span><button data-a="mus">${mus?'On':'Off'}</button></div><div class="setr"><span>Volume</span><input type="range" id="vol" min="0" max="100" value="${Math.round(VOL*100)}" aria-label="Volume"></div><div class="setr"><span>Sound effects</span><button data-a="sfxt">${SFXON?'On':'Off'}</button></div><div class="setr"><span>Fullscreen</span><button data-a="full">${iconSVG('full',20)}</button></div><p class="credit">Art: hex tiles by D. Baumgart · avatars by Craftpix · Pixel HUD demo · theme "${esc(THEME.name.split(' (')[0])}"</p><button class="pri wide" data-a="sback">Back</button></div>`}
+function settingsScreen(){scr='settings';app.innerHTML=`<div class="card pn"><h2>${iconSVG('settings',26)} Settings</h2><div class="setr"><span>Sound</span><button data-a="sound">${SOUND_ON?'On':'Off'}</button></div><div class="setr"><span>Volume</span><input type="range" id="vol" min="0" max="100" value="${Math.round(VOL*100)}" aria-label="Volume"></div><div class="setr"><span>Fullscreen</span><button data-a="full">${iconSVG('full',20)}</button></div><p class="credit">Art: hex tiles by D. Baumgart · avatars by Craftpix · Pixel HUD demo · theme "${esc(THEME.name.split(' (')[0])}"</p><button class="pri wide" data-a="sback">Back</button></div>`}
 function exitScreen(){scr='exit';app.innerHTML=`<div class="card pn"><h1>Fair winds!</h1><p class="how">You can close this tab now.</p><button class="pri wide" data-a="home">Back to the title</button></div>`}
 function shopScreen(tab){scr='shop';stop();G=null;if(!acc)return titleScreen();if(tab)SH={tab,page:0,sel:null};const pr=prGet();
  const keys=Object.keys(THEME.avatars).filter(k=>SH.tab==='mine'?owned(k):!owned(k)).sort((a,b)=>THEME.avMeta[a].price-THEME.avMeta[b].price||(a<b?-1:1));
@@ -1365,6 +1365,7 @@ function syncMusic(){const t=TRACKS[musicMode]||TRACKS.menu;
 au=function(){if(!SOUND_ON||!VOL)return;if(!AC&&SFXON){try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=VOL;MG.connect(AC.destination)}catch(e){}}if(AC?.state==='suspended')AC.resume().catch(()=>{});if(mus&&(!musicAudio||musicAudio.paused))syncMusic()};
 setMusicMode=function(mode){musicMode=mode;clearInterval(mt);mt=null;syncMusic()};
 const audioInput=app.oninput;app.oninput=e=>{audioInput?.(e);if(e.target.id==='vol'){syncVolume();syncMusic()}};
+mus=true;SFXON=true;
 SOUND_ON=S.get('hxsound')===null?S.get('hxm')!=='off':S.get('hxsound')!=='off';
 A.sound=()=>{SOUND_ON=!SOUND_ON;S.set('hxsound',SOUND_ON?'on':'off');syncVolume();syncMusic();if(G)render();else if(scr==='settings')settingsScreen();else if(scr==='title')titleScreen();else menu()};
 A.mus=()=>{mus=!mus;S.set('hxm',mus?'on':'off');syncMusic();if(G)render();else if(scr==='settings')settingsScreen();else if(scr==='title')titleScreen();else menu()};
@@ -1449,6 +1450,7 @@ shopItems=function(){
 <script src="ui/languages.js"></script>
 <script src="ui/treasury.js"></script>
 <script src="ui/weekly-cup.js"></script>
+<script src="ui/particles.js"></script>
 <script src="ui/events.js"></script>
 <script src="ui/cup-online.js"></script>
 <script src="ui/rulers.js"></script>
