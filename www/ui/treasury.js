@@ -63,11 +63,12 @@ addEventListener('storage',e=>{if(e.key==='hxg'&&acc&&!acc.uid&&e.newValue){merg
 
 A.cosmeticbuy=async()=>{const x=selectedItem(),owner=acc;if(!x||itemOwned(x))return;const button=app.querySelector('[data-a=cosmeticbuy]');if(button)button.disabled=true;try{const r=await accountCommand(owner,{kind:'purchase',id:x.id,avatar:x.kind==='avatars',price:x.price});if(acc!==owner||scr!=='shop')return;if(r){sfx('bonus');equipItem(x)}else shopScreen()}catch{if(button?.isConnected)button.disabled=false;treasureMessage('Purchase unavailable','Please try again.')}};
 function prizeMark(p){
+  if(p.kind==='particles')return particleMark(p.n,true);
   if(p.kind==='gems')return '<span class="prize-mark" title="Royal Gems">'+iconSVG('doubloon',23)+'<b>+'+p.n+'</b></span>';
   return '<span class="prize-mark" title="'+rarityTitle(p.r)+' · '+(p.kind==='keys'?'Keys':'Chests')+'"><img src="'+treasureArt(p.kind==='keys'?'key':'chest',p.r)+'" alt="'+rarityTitle(p.r)+' '+(p.kind==='keys'?'key':'chest')+'"><b>×'+p.n+'</b></span>';
 }
 function walletBar(pr){
-  const t=Fortune.treasury(pr);return '<button class="royal-wallet" data-a="inventory" aria-label="Open inventory"><span>'+iconSVG('doubloon',25)+'<b>'+pr.d+'</b></span>'+Fortune.rarities.map((_,i)=>'<span class="'+(t.keys[i]?'':'unowned')+'" title="'+rarityTitle(i)+' · Keys"><img src="'+treasureArt('key',i)+'" alt="'+rarityTitle(i)+'"><b>'+(t.keys[i]||0)+'</b></span>').join('')+'</button>';
+  const t=Fortune.treasury(pr);return '<button class="royal-wallet" data-a="inventory" aria-label="Open inventory"><span>'+iconSVG('doubloon',25)+'<b>'+pr.d+'</b></span>'+particleMark(t.particles||0)+Fortune.rarities.map((_,i)=>'<span class="'+(t.keys[i]?'':'unowned')+'" title="'+rarityTitle(i)+' · Keys"><img src="'+treasureArt('key',i)+'" alt="'+rarityTitle(i)+'"><b>'+(t.keys[i]||0)+'</b></span>').join('')+'</button>';
 }
 function treasureShelf(pr){
   const t=Fortune.treasury(pr),today=Fortune.day(treasureTime());
@@ -81,7 +82,7 @@ function badgeList(badges){
 }
 function inventoryScreen(){
   if(!acc)return;stop();scr='inventory';const p=prGet(),t=Fortune.treasury(p);
-  app.innerHTML='<section class="festival-page treasury-page">'+screenHead('Inventory')+'<div class="vault-heading">'+iconSVG('doubloon',38)+'<b>'+p.d+'</b><span>Royal Gems</span></div><div class="vault-grid">'+Fortune.rarities.map((_,r)=>'<article class="relic-card '+Fortune.rarities[r]+'"><header>'+rarityTitle(r)+'</header><button class="vault-art '+(t.chests[r]?'':'unowned')+'" data-chest="'+r+'"><img src="'+treasureArt('chest',r)+'" alt="'+rarityTitle(r)+'"><b>×'+(t.chests[r]||0)+'</b></button><button class="vault-key '+(t.keys[r]?'':'unowned')+'" data-key="'+r+'"><img src="'+treasureArt('key',r)+'" alt=""><span>Keys</span><b>×'+(t.keys[r]||0)+'</b></button></article>').join('')+'</div><section class="insignia-shelf"><h2>Tournament insignia</h2>'+badgeList(t.badges)+'</section></section>';
+  app.innerHTML='<section class="festival-page treasury-page">'+screenHead('Inventory')+'<div class="vault-heading">'+iconSVG('doubloon',38)+'<b>'+p.d+'</b><span>Royal Gems</span></div><div class="vault-grid">'+Fortune.rarities.map((_,r)=>'<article class="relic-card '+Fortune.rarities[r]+'"><header>'+rarityTitle(r)+'</header><button class="vault-art '+(t.chests[r]?'':'unowned')+'" data-chest="'+r+'"><img src="'+treasureArt('chest',r)+'" alt="'+rarityTitle(r)+'"><b>×'+(t.chests[r]||0)+'</b></button><button class="vault-key '+(t.keys[r]?'':'unowned')+'" data-key="'+r+'"><img src="'+treasureArt('key',r)+'" alt=""><span>Keys</span><b>×'+(t.keys[r]||0)+'</b></button></article>').join('')+'</div><button class="particle-entry" data-a="particles">'+particleMark(t.particles||0)+' <span>Particle wheel</span></button><section class="insignia-shelf"><h2>Tournament insignia</h2>'+badgeList(t.badges)+'</section></section>';
 }
 A.inventory=inventoryScreen;
 function closeTreasure(){
@@ -102,7 +103,7 @@ function chestInfo(r,key=false){
   const t=Fortune.treasury(prGet()),kind=key?'keys':'chests',available=t[kind][r]||0,canOpen=(t.chests[r]||0)>0&&(t.keys[r]||0)>0;
   const lo=Fortune.contents[r];dialog(rarityTitle(r)+' · '+(key?'Keys':'Chests'),'<div class="relic-stage"><img src="'+treasureArt(key?'key':'chest',r)+'" alt=""></div><div class="chest-values"><span>'+prizeMark(Fortune.item('chests',r,t.chests[r]||0))+'</span><span>'+prizeMark(Fortune.item('keys',r,t.keys[r]||0))+'</span></div><p><span>Chest contents</span> · '+lo[0]+'–'+lo[1]+' <span>Royal Gems</span></p><p class="key-cost"><span>Opening cost</span> · '+prizeMark(Fortune.item('keys',r,1))+'</p><footer><button class="pri" data-open-chest="'+r+'" '+(canOpen?'':'disabled')+'>Open chest</button><button data-sell="'+kind+'" data-r="'+r+'" '+(available?'':'disabled')+'><span>Sell one</span> · '+iconSVG('doubloon',18)+Fortune.resale[kind][r]+'</button></footer>',Fortune.rarities[r]);
 }
-function refreshTreasury(){if(scr==='inventory')inventoryScreen();else if(scr==='cards')cardsScreen(1);else if(scr==='gifts')giftScreen();else if(scr==='spin')spinScreen();else if(scr==='supplies')supplyShop()}
+function refreshTreasury(){if(scr==='inventory')inventoryScreen();else if(scr==='cards')cardsScreen(1);else if(scr==='gifts')giftScreen();else if(scr==='spin')spinScreen();else if(scr==='supplies')supplyShop();else if(scr==='particles')particleScreen()}
 function revealChest(r,reward){
   const name=Fortune.rarities[r];const kinds=['dust','leaf','wave','rune','ray'];
   const sparks=Array.from({length:16},(_,i)=>'<i style="--i:'+i+'"></i>').join('');
@@ -116,8 +117,9 @@ function rewardNote(scene,frequency,duration,voice,volume){
 }
 function showReward(source,reward){
   const gift=source==='gift',sale=source==='sale';
-  const title=gift?'Gift collected':sale?'Item sold':source==='purchase'?'Added to inventory':'Wheel reward';
+  const title=reward.duplicate?'Duplicate · 5 particles returned':gift?'Gift collected':sale?'Item sold':source==='purchase'?'Added to inventory':'Wheel reward';
   const items=reward.prizes.map((p,i)=>{
+    if(p.kind==='cosmetic'||p.kind==='particles')return particleRewardItem(p,i);
     const gem=p.kind==='gems',name=gem?gameText('Royal Gems'):gameText(rarityTitle(p.r))+' · '+gameText(p.kind==='keys'?'Keys':'Chests');
     const art=gem?iconSVG('doubloon',84):'<img alt="" src="'+treasureArt(p.kind==='keys'?'key':'chest',p.r)+'">';
     return '<div class="reward-item" style="--order:'+i+'"><div class="reward-jewel" aria-hidden="true">'+art+'</div><b>+'+p.n+'</b><span>'+esc(name)+'</span></div>';
@@ -131,26 +133,26 @@ function showReward(source,reward){
   notes.forEach((pitch,i)=>{const ring=()=>rewardNote(scene,pitch,i===notes.length-1?.46:.19,gift?'triangle':'sine',gift?.031:.045);if(!i)ring();else setTimeout(ring,i*(sale?95:132))});
   return scene;
 }
-async function spinToPrize(result){
+async function spinToPrize(result,screen='spin'){
   const wheel=app.querySelector('.fortune-wheel');if(!wheel)return;
-  app.querySelector('[data-a=takeSpin]').disabled=true;
-  const end=360*5-result.index*45,moving=!reducedMotion(),pointer=app.querySelector('.fortune-machine .pointer');
+  app.querySelector('[data-a=takeSpin],[data-a=spendParticles]').disabled=true;
+  const from=parseFloat(wheel.style.getPropertyValue('--end'))||0,end=360*5-result.index*45,moving=!reducedMotion(),pointer=app.querySelector('.fortune-machine .pointer');
   if(moving){
-    const turn=wheel.animate([{transform:'rotate(0deg)'},{transform:'rotate('+end+'deg)'}],{duration:2650,easing:'cubic-bezier(.19,.57,.17,1)',fill:'forwards'});
+    const turn=wheel.animate([{transform:'rotate('+from+'deg)'},{transform:'rotate('+end+'deg)'}],{duration:2650,easing:'cubic-bezier(.19,.57,.17,1)',fill:'forwards'});
     let sector=0,frame=0,tap;
     function follow(){
-      if(!wheel.isConnected||scr!=='spin'){turn.cancel();return}
+      if(!wheel.isConnected||scr!==screen){turn.cancel();return}
       const progress=turn.effect.getComputedTiming().progress||0;
-      const next=Math.floor((progress*end+22.5)/45);
+      const next=Math.floor((progress*(end-from)+22.5)/45);
       if(next!==sector){sector=next;rewardNote(wheel,750,.032,'triangle',.021);tap?.cancel();tap=pointer.animate([{transform:'rotate(-13deg)'},{transform:'rotate(0deg)'}],{duration:100,easing:'ease-out'})}
       if(turn.playState==='running'||turn.pending)frame=requestAnimationFrame(follow);
     }
     frame=requestAnimationFrame(follow);await turn.finished.catch(()=>{});cancelAnimationFrame(frame);
-    if(!wheel.isConnected||scr!=='spin')return;
+    if(!wheel.isConnected||scr!==screen)return;
     wheel.children[result.index].classList.add('winning-sector');await new Promise(done=>setTimeout(done,320));
   }
-  if(!wheel.isConnected||scr!=='spin')return;
-  spinScreen();showReward('spin',result);
+  if(!wheel.isConnected||scr!==screen)return;
+  if(screen==='particles'){particleScreen();showParticleResult(result)}else{spinScreen();showReward('spin',result)}
 }
 function giftScreen(){
   scr='gifts';const t=Fortune.treasury(prGet()),today=Fortune.day(treasureTime()),idx=Fortune.giftIndex(t,today),taken=t.giftDay===today;
@@ -223,7 +225,7 @@ cardsScreen=function(ns){
   if(!ns&&acc.uid)recoverCupAwards(acc).catch(()=>{});
   if(!ns){const owner=acc,prefix=safeReceiptKey(owner)+'-';for(const k of Object.keys(localStorage))if(k.startsWith(prefix)){const cmd=S.get(k);if(cmd?.kind==='finish')finishReceipt(owner,cmd,null).catch(()=>{})}}
 };
-setInterval(()=>{if(!acc||$('#treasure-dialog')||guideDialog)return;const today=Fortune.day(treasureTime());if(document.body.dataset.festivalDay!=today){document.body.dataset.festivalDay=today;if(scr==='gifts')giftScreen();if(scr==='spin')spinScreen();if(scr==='deal')dealScreen();if(scr==='cards')cardsScreen(1)}},15000);
+setInterval(()=>{if(!acc||$('#treasure-dialog')||guideDialog)return;const today=Fortune.day(treasureTime());if(document.body.dataset.festivalDay!=today){document.body.dataset.festivalDay=today;if(scr==='gifts')giftScreen();if(scr==='spin')spinScreen();if(scr==='particles'&&!fortuneBusy)particleScreen();if(scr==='deal')dealScreen();if(scr==='cards')cardsScreen(1)}},15000);
 
 const signOutOfCourt=A.lo;
 A.lo=()=>{if(acc&&!acc.uid){const id=guestIdentity(acc);clearJournals(preferenceKeys(id));clearJournals(Object.keys(localStorage).filter(k=>k.startsWith(safeReceiptKey(acc)+'-')));localStorage.removeItem('hxGuestKey')}return signOutOfCourt()};
