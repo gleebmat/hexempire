@@ -27,3 +27,5 @@ The new royal commission map (`assets/ui/quest-map.png`) and smoother terrain re
 The seven biome collections, isolated castle sprites, painted auction and workshop emblems, Hall of Fame crown and Medieval valley, capital panorama and six arena paintings were generated for Hexdomino. The original artwork and the existing commission map guided their rendering. Prompts are in [Biome art prompts](assets/concepts/BIOME-PROMPTS.md).
 
 The five matched treasury chests, open chests, antique keys, tournament insignia, illustrated festival cards, merchant arcade and coronation hall were painted for Hexdomino using image generation. The wheel, chest effects and interactive medieval controls are implemented in the game.
+
+The Particle Wheel card (`assets/ui/treasury/particles.webp`) was created with the built-in image-generation tool. Its prompt is recorded in [Particle card prompt](assets/concepts/PARTICLE-CARD-PROMPT.md). Its solid wheel rims, lantern lights and arena portrait frames are implemented in CSS and SVG.

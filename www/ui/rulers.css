@@ -4,14 +4,41 @@
 [data-backdrop="3"]{--arena-scene:url('../assets/ui/court/arena-3.webp')}
 [data-backdrop="4"]{--arena-scene:url('../assets/ui/court/arena-4.webp')}
 [data-backdrop="5"]{--arena-scene:url('../assets/ui/court/arena-5.webp')}
-:root[data-ui] #mv{background:linear-gradient(0deg,#0b1719ba,transparent 46%,#171b2336),var(--arena-scene) center/cover}
+:root[data-ui] body:has(#mv[data-backdrop="0"]){--menu-scene:url('../assets/ui/court/arena-0.webp')}
+:root[data-ui] body:has(#mv[data-backdrop="1"]){--menu-scene:url('../assets/ui/court/arena-1.webp')}
+:root[data-ui] body:has(#mv[data-backdrop="2"]){--menu-scene:url('../assets/ui/court/arena-2.webp')}
+:root[data-ui] body:has(#mv[data-backdrop="3"]){--menu-scene:url('../assets/ui/court/arena-3.webp')}
+:root[data-ui] body:has(#mv[data-backdrop="4"]){--menu-scene:url('../assets/ui/court/arena-4.webp')}
+:root[data-ui] body:has(#mv[data-backdrop="5"]){--menu-scene:url('../assets/ui/court/arena-5.webp')}
+:root[data-ui] body:has(#app #mv[data-backdrop]){background:linear-gradient(0deg,#0b1719ba,transparent 46%,#171b2336),var(--menu-scene) center/cover fixed no-repeat!important}
+:root[data-ui] #mv{background:none!important}
+:root[data-ui] .mcard[data-card=particles]{--view:url('../assets/ui/treasury/particles.webp')}
+:root[data-ui] .mcard[data-card=particles] .cart{visibility:hidden}
 .ico.av{flex:none;filter:drop-shadow(0 0 1px #eedeb6);border-radius:20%}
+.ico.av{filter:drop-shadow(0 0 2px var(--arena-colour,#eedeb6)) drop-shadow(0 1px 1px #000)}
 #mv .rpw .pt2 small{font:600 13px/1.15 Georgia,serif;color:#ffedbc}
 @media(max-width:760px){#mv .rpw .pt2 small{display:none}}
-.wheel-page .fortune-machine{--diameter:min(44vw,60vh,440px);width:var(--diameter);height:var(--diameter);min-width:0;min-height:0;max-width:none;max-height:none;align-self:center;justify-self:center;box-sizing:border-box}
+.wheel-page .fortune-machine{--diameter:min(49vw,72vh,560px);width:var(--diameter);height:var(--diameter);min-width:0;min-height:0;max-width:none;max-height:none;align-self:center;justify-self:center;box-sizing:border-box;isolation:isolate}
 .wheel-page .fortune-wheel{box-sizing:border-box;width:100%;height:100%;border-radius:50%}
-@media(orientation:portrait){.wheel-page .fortune-machine{--diameter:min(75vw,40vh,380px)}}
+@media(orientation:portrait){.wheel-page .fortune-machine{--diameter:min(85vw,46vh,430px)}}
 .particle-page .fortune-wheel{border-color:#bfa777;background:repeating-conic-gradient(from -22.5deg,#164146 0 44deg,#e4c78a 44deg 45deg,#453353 45deg 89deg,#e4c78a 89deg 90deg)}
+.wheel-page .fortune-machine::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ecd29a,#916027 15%,#f8e7b8 30%,#a56d32 48%,#f6dd9c 67%,#8d5f30 83%,#ecd29a);border:2px solid #ebd09b;box-shadow:0 0 0 2px #5e3b1d,0 12px 32px #050d13b0,inset 0 0 0 4px #a16f37;pointer-events:none}
+.wheel-page .fortune-wheel{inset:4.5%;width:91%;height:91%;border:2px solid #ffe7b2;box-shadow:0 0 0 2px #422c1d,inset 0 0 18px #050c1f80}
+.wheel-page .fortune-wheel::before{inset:2%;border:1px solid #e4c98e80}
+.wheel-page .pointer{z-index:5;top:-5px;border-top-color:#fff0bb;filter:drop-shadow(0 2px 2px #301c0c) drop-shadow(0 0 5px #e8b04f)}
+.wheel-lights{position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:50%}
+.wheel-lights i{position:absolute;top:50%;left:50%;width:clamp(3px,.5vw,6px);height:clamp(3px,.5vw,6px);border-radius:50%;background:#fff3c7;box-shadow:0 0 4px #ffdb76,0 0 8px #ec9c36;transform:translate(-50%,-50%) rotate(calc(var(--lamp)*15deg)) translateY(calc(var(--diameter)*-.476));animation:lantern-glow 2.8s calc(var(--lamp)*-.12s) ease-in-out infinite}
+.spinning .wheel-lights i{animation-duration:1.3s}
+.wheel-page .wheel-prize .prize-mark,.wheel-page .wheel-hub{transform:rotate(calc(var(--slot,0)*-45deg - var(--turn,var(--end))))}
+.wheel-page .wheel-hub{border:3px solid #f0d493;box-shadow:0 2px 8px #0b0d13a0,inset 0 0 0 3px #7e562a;background:radial-gradient(circle at 35% 25%,#a47a40,#49301c)}
+.wheel-page .wheel-prize .prize-mark img{width:clamp(30px,4.8vw,64px);height:clamp(30px,4.8vw,64px);object-fit:contain}
+.wheel-page .wheel-prize .prize-mark b{font-size:clamp(16px,2vw,24px);line-height:1.1}
+:root[data-ui=medieval] #app .particle-page{background:linear-gradient(90deg,#102b2be6,#152c27c9),url('../assets/ui/treasury/particles.webp') center 45%/cover}
+.chest-odds{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:9px 0;color:#fff1ca;font-size:16px;font-variant-numeric:tabular-nums}
+.chest-odds span{display:flex;align-items:center;gap:4px}.supply-tier .chest-odds{background:#15251fe8;border-radius:5px;padding:7px}.supply-tier .chest-odds span:last-child{color:#c3fff0}
+#treasure-dialog .reveal-scroll>h2{padding-inline:28px;overflow-wrap:anywhere}
+@keyframes lantern-glow{0%,100%{opacity:.62;filter:brightness(.85)}50%{opacity:1;filter:brightness(1.35)}}
+@media(prefers-reduced-motion:reduce){.wheel-lights i{animation:none}}
 .particle-page .wheel-prize .prize-mark{width:clamp(26px,5vw,56px);aspect-ratio:1;padding:2px;background:#142327a6}
 .particle-page .wheel-prize img,.particle-prizes img{width:100%;height:100%;object-fit:contain}
 .particle-prizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:0;list-style:none;color:#fff0cd;text-align:start}
@@ -21,8 +48,8 @@
 .particle-page .wheel-copy{min-width:0}.particle-page .wheel-copy p{font-size:15px}.particle-page .wheel-court{flex-shrink:0}
 .particle-page{overflow:auto}.particle-mark{color:#c8fff0}.miss-seal{font-size:50px;color:#e7c78e}
 @media(orientation:portrait){
- :root[data-ui] #mv[data-backdrop]{background-position:center,68% center}
- :root[data-ui] #mv[data-backdrop="0"],:root[data-ui] #mv[data-backdrop="4"]{background-position:center,57% center}
+ :root[data-ui] body:has(#app #mv[data-backdrop]){background-position:center,68% center!important}
+ :root[data-ui] body:has(#app #mv[data-backdrop="0"]),:root[data-ui] body:has(#app #mv[data-backdrop="4"]){background-position:center,57% center!important}
 }
 :root[data-ui] #mv .mtop .rpw{display:flex;align-items:center;justify-content:center;gap:6px}
 .rpw .hbar{flex:1}.rpw .pt2{display:grid;place-items:center;flex:none}

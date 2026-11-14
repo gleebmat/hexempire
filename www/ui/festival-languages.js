@@ -1,4 +1,5 @@
 addPhrases(`
+Collect particles from chests and completed matches.|从宝箱和完成的对局收集微粒。|संदूकों और पूरे किए गए मैचों से कण पाएं।|Consigue partículas en cofres y al completar partidas.|اجمع الجسيمات من الصناديق والمباريات المكتملة.|Obtenez des particules dans les coffres et en terminant des parties.|সিন্দুক ও সম্পূর্ণ ম্যাচ থেকে কণা সংগ্রহ করো।|Colete partículas em baús e ao concluir partidas.|Собирайте частицы из сундуков и завершённых матчей.|Kumpulkan partikel dari peti dan pertandingan yang selesai.
 Particles|微粒|कण|Partículas|جسيمات|Particules|কণা|Partículas|Частицы|Partikel
 Particle wheel|微粒转盘|कण चक्र|Ruleta de partículas|عجلة الجسيمات|Roue des particules|কণার চাকা|Roda de partículas|Колесо частиц|Roda partikel
 Daily prize draw|每日奖池|दैनिक पुरस्कार|Premios del día|جوائز اليوم|Lots du jour|দৈনিক পুরস্কার|Prêmios do dia|Призы дня|Hadiah harian

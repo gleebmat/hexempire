@@ -1,5 +1,6 @@
 /* German ships offline with the game. Keys are the same phrases used by the other locales. */
 const germanPhrases=`
+Collect particles from chests and completed matches.|Sammle Partikel aus Truhen und abgeschlossenen Partien.
 Particles|Partikel
 Particle wheel|Partikelrad
 Daily prize draw|Tägliche Gewinnauswahl

@@ -1,7 +1,13 @@
 /* The catalog uses stable IDs. Only IDs travel in a match snapshot. */
-const DESIGN_PRICES = [300,600,1500,3500,7000];
-const STARTER_WORKSHOP = 'greenvale-usual-s';
 THEME.avMeta.p31.r = THEME.avMeta.p41.r = 'legendary';
+const DESIGN_PRICES = Fortune.designPrices;
+// Use one rarity ladder for legacy art, biomes and portraits; starter items stay free.
+for(const item of COSMETICS)if(item.price>0)item.price=DESIGN_PRICES[Fortune.rarities.indexOf(item.rarity)];
+for(const meta of Object.values(THEME.avMeta))if(meta.price>0){
+  const rarity={common:'usual',uncommon:'unusual'}[meta.r]||meta.r;
+  meta.price=DESIGN_PRICES[Fortune.rarities.indexOf(rarity)];
+}
+const STARTER_WORKSHOP = 'greenvale-usual-s';
 RAR.legendary = rarityColor.legendary;
 for (const [biome, set] of Object.entries(BIOMES)) {
   Object.keys(rarityName).forEach((rarity, level) => {

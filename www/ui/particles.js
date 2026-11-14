@@ -42,7 +42,7 @@ function particleScreen(){
     return '<div class="wheel-prize" style="--slot:'+i+'"><span class="prize-mark" title="'+esc(v.name)+'">'+v.art+'</span></div>';
   }).join('');
   const list=slots.map(p=>{const v=particleVisual(p);return '<li>'+v.art+'<span>'+esc(v.name)+'</span></li>'}).join('');
-  app.innerHTML='<section class="festival-page wheel-page particle-page">'+screenHead('Particle wheel')+'<div class="wheel-court"><div class="fortune-machine"><i class="pointer"></i><div class="fortune-wheel" style="--end:'+(-last*45)+'deg">'+sectors+'<b class="wheel-hub">'+iconSVG('particles',36)+'</b></div></div><div class="wheel-copy">'+particleMark(t.particles||0)+'<p>'+gameText('Finished matches have a 60% chance to drop 3–6 particles.')+'</p><button class="pri" data-a="spendParticles" data-day="'+day+'" data-serial="'+(t.particleSerial||0)+'" '+((t.particles||0)<10?'disabled':'')+'>'+gameText('Spin')+' · '+particleMark(10)+'</button><p>'+gameText('Eight equal sectors. Prizes change daily. Duplicate designs return 5 particles.')+'</p><ul class="particle-prizes">'+list+'</ul></div></div></section>';
+  app.innerHTML='<section class="festival-page wheel-page particle-page">'+screenHead('Particle wheel')+'<div class="wheel-court"><div class="fortune-machine">'+wheelLights()+'<i class="pointer"></i><div class="fortune-wheel" style="--end:'+(-last*45)+'deg">'+sectors+'<b class="wheel-hub">'+iconSVG('particles',36)+'</b></div></div><div class="wheel-copy">'+particleMark(t.particles||0)+'<p>'+gameText('Collect particles from chests and completed matches.')+'</p><button class="pri" data-a="spendParticles" data-day="'+day+'" data-serial="'+(t.particleSerial||0)+'" '+((t.particles||0)<10?'disabled':'')+'>'+gameText('Spin')+' · '+particleMark(10)+'</button><p>'+gameText('Eight equal sectors. Prizes change daily. Duplicate designs return 5 particles.')+'</p><ul class="particle-prizes">'+list+'</ul></div></div></section>';
 }
 A.particles=particleScreen;
 A.spendParticles=()=>{
@@ -51,4 +51,4 @@ A.spendParticles=()=>{
   if(+button.dataset.day!==Fortune.day(treasureTime()))return particleScreen();
   playerReward({kind:'particleSpin',day:+button.dataset.day,expected:+button.dataset.serial,roll:freshRoll()},result=>spinToPrize(result,'particles'));
 };
-CARDS.splice(2,0,{id:'particles',t:'Particle wheel',s:'Daily prize draw',a:'particles',art:'spin'});
+CARDS.splice(2,0,{id:'particles',t:'Particle wheel',s:'Daily prize draw',a:'particles',art:'particles'});

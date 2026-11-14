@@ -72,7 +72,7 @@ function supplyShop(){
     const price=Fortune.supplyPrice(kind,r),art=kind==='keys'?'key':'chest';
     return '<article class="supply-item"><img src="'+treasureArt(art,r)+'" alt=""><div><strong>'+gameText(kind==='keys'?'Keys':'Chests')+'</strong><small>'+gameText('Owned')+' ×'+(t[kind][r]||0)+'</small></div><button class="pri" data-stock="'+kind+'" data-tier="'+r+'" data-serial="'+serial+'" '+(p.d<price?'disabled':'')+' aria-label="'+esc(gameText('Buy')+' '+rarityTitle(r)+' '+gameText(kind==='keys'?'Keys':'Chests')+' · '+price)+'">'+iconSVG('doubloon',22)+price+'</button></article>';
   };
-  app.innerHTML='<section class="festival-page supply-shop">'+screenHead('Keys & chests','shophub')+'<div class="supply-balance">'+iconSVG('doubloon',25)+' '+p.d+'</div>'+Fortune.rarities.map((rarity,r)=>'<section class="supply-tier '+rarity+'"><h2>'+rarityTitle(r)+'</h2><div>'+stock('chests',r)+stock('keys',r)+'</div></section>').join('')+'</section>';
+  app.innerHTML='<section class="festival-page supply-shop">'+screenHead('Keys & chests','shophub')+'<div class="supply-balance">'+iconSVG('doubloon',25)+' '+p.d+'</div>'+Fortune.rarities.map((rarity,r)=>'<section class="supply-tier '+rarity+'"><h2>'+rarityTitle(r)+'</h2><div>'+stock('chests',r)+stock('keys',r)+'</div>'+chestOdds(r)+'</section>').join('')+'</section>';
 }
 app.addEventListener('click',e=>{
   const b=e.target.closest('[data-stock]');if(!b||b.disabled)return;

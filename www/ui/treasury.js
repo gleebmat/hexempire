@@ -101,8 +101,13 @@ function treasureMessage(title,body){return dialog(title,'<p>'+body+'</p>')}
 A.dismissTreasure=closeTreasure;
 function chestInfo(r,key=false){
   const t=Fortune.treasury(prGet()),kind=key?'keys':'chests',available=t[kind][r]||0,canOpen=(t.chests[r]||0)>0&&(t.keys[r]||0)>0;
-  const lo=Fortune.contents[r];dialog(rarityTitle(r)+' · '+(key?'Keys':'Chests'),'<div class="relic-stage"><img src="'+treasureArt(key?'key':'chest',r)+'" alt=""></div><div class="chest-values"><span>'+prizeMark(Fortune.item('chests',r,t.chests[r]||0))+'</span><span>'+prizeMark(Fortune.item('keys',r,t.keys[r]||0))+'</span></div><p><span>Chest contents</span> · '+lo[0]+'–'+lo[1]+' <span>Royal Gems</span></p><p class="key-cost"><span>Opening cost</span> · '+prizeMark(Fortune.item('keys',r,1))+'</p><footer><button class="pri" data-open-chest="'+r+'" '+(canOpen?'':'disabled')+'>Open chest</button><button data-sell="'+kind+'" data-r="'+r+'" '+(available?'':'disabled')+'><span>Sell one</span> · '+iconSVG('doubloon',18)+Fortune.resale[kind][r]+'</button></footer>',Fortune.rarities[r]);
+  const lo=Fortune.contents[r];dialog(rarityTitle(r)+' · '+(key?'Keys':'Chests'),'<div class="relic-stage"><img src="'+treasureArt(key?'key':'chest',r)+'" alt=""></div><div class="chest-values"><span>'+prizeMark(Fortune.item('chests',r,t.chests[r]||0))+'</span><span>'+prizeMark(Fortune.item('keys',r,t.keys[r]||0))+'</span></div><p><span>Chest contents</span></p>'+chestOdds(r)+'<p class="key-cost"><span>Opening cost</span> · '+prizeMark(Fortune.item('keys',r,1))+'</p><footer><button class="pri" data-open-chest="'+r+'" '+(canOpen?'':'disabled')+'>Open chest</button><button data-sell="'+kind+'" data-r="'+r+'" '+(available?'':'disabled')+'><span>Sell one</span> · '+iconSVG('doubloon',18)+Fortune.resale[kind][r]+'</button></footer>',Fortune.rarities[r]);
 }
+function chestOdds(r){
+  const drop=Fortune.particleDrops[r],[lo,hi]=Fortune.contents[r];
+  return '<div class="chest-odds"><span>'+iconSVG('doubloon',18)+' '+lo+'–'+hi+' · 100%</span><span>'+iconSVG('particles',18)+' '+drop.min+'–'+drop.max+' · '+Math.round(drop.chance*100)+'%</span></div>';
+}
+function wheelLights(){return '<div class="wheel-lights" aria-hidden="true">'+Array.from({length:24},(_,i)=>'<i style="--lamp:'+i+'"></i>').join('')+'</div>'}
 function refreshTreasury(){if(scr==='inventory')inventoryScreen();else if(scr==='cards')cardsScreen(1);else if(scr==='gifts')giftScreen();else if(scr==='spin')spinScreen();else if(scr==='supplies')supplyShop();else if(scr==='particles')particleScreen()}
 function revealChest(r,reward){
   const name=Fortune.rarities[r];const kinds=['dust','leaf','wave','rune','ray'];
@@ -138,11 +143,13 @@ async function spinToPrize(result,screen='spin'){
   app.querySelector('[data-a=takeSpin],[data-a=spendParticles]').disabled=true;
   const from=parseFloat(wheel.style.getPropertyValue('--end'))||0,end=360*5-result.index*45,moving=!reducedMotion(),pointer=app.querySelector('.fortune-machine .pointer');
   if(moving){
+    wheel.parentElement.classList.add('spinning');
     const turn=wheel.animate([{transform:'rotate('+from+'deg)'},{transform:'rotate('+end+'deg)'}],{duration:2650,easing:'cubic-bezier(.19,.57,.17,1)',fill:'forwards'});
     let sector=0,frame=0,tap;
     function follow(){
       if(!wheel.isConnected||scr!==screen){turn.cancel();return}
       const progress=turn.effect.getComputedTiming().progress||0;
+      wheel.style.setProperty('--turn',(from+progress*(end-from))+'deg');
       const next=Math.floor((progress*(end-from)+22.5)/45);
       if(next!==sector){sector=next;rewardNote(wheel,750,.032,'triangle',.021);tap?.cancel();tap=pointer.animate([{transform:'rotate(-13deg)'},{transform:'rotate(0deg)'}],{duration:100,easing:'ease-out'})}
       if(turn.playState==='running'||turn.pending)frame=requestAnimationFrame(follow);
@@ -160,7 +167,7 @@ function giftScreen(){
 }
 function spinScreen(){
   scr='spin';const t=Fortune.treasury(prGet()),today=Fortune.day(treasureTime()),used=t.spinDay===today;
-  app.innerHTML='<section class="festival-page wheel-page">'+screenHead('Daily spin')+'<div class="wheel-court"><div class="fortune-machine"><i class="pointer"></i><div class="fortune-wheel" style="--end:'+(used?-t.spinIndex*45:0)+'deg">'+Fortune.spin.map((p,i)=>'<div class="wheel-prize" style="--slot:'+i+'">'+prizeMark(p)+'</div>').join('')+'<b class="wheel-hub">'+iconSVG('crown',38)+'</b></div></div><div class="wheel-copy"><h2>Wheel of Fortune</h2><p>One free spin each UTC day. Every sector has an equal chance.</p><button class="pri" data-a="takeSpin" '+(used?'disabled':'')+'>'+(used?'Collected today':'Spin the wheel')+'</button>'+(used?'<div class="wheel-result">'+prizeMark(Fortune.spin[t.spinIndex])+'</div>':'')+'</div></div></section>';
+  app.innerHTML='<section class="festival-page wheel-page">'+screenHead('Daily spin')+'<div class="wheel-court"><div class="fortune-machine">'+wheelLights()+'<i class="pointer"></i><div class="fortune-wheel" style="--end:'+(used?-t.spinIndex*45:0)+'deg">'+Fortune.spin.map((p,i)=>'<div class="wheel-prize" style="--slot:'+i+'">'+prizeMark(p)+'</div>').join('')+'<b class="wheel-hub">'+iconSVG('crown',38)+'</b></div></div><div class="wheel-copy"><h2>Wheel of Fortune</h2><p>One free spin each UTC day. Every sector has an equal chance.</p><button class="pri" data-a="takeSpin" '+(used?'disabled':'')+'>'+(used?'Collected today':'Spin the wheel')+'</button>'+(used?'<div class="wheel-result">'+prizeMark(Fortune.spin[t.spinIndex])+'</div>':'')+'</div></div></section>';
 }
 let fortuneBusy=false;
 async function playerReward(cmd,after){
@@ -213,7 +220,7 @@ async function finishReceipt(owner,cmd,g){
 function settleMatchRewards(){
   if(!acc||!G||G.aw||G.tutorial||G.phase!=='end')return;
   const owner=acc,g=G,p=me(),sc=p.score,pl=1+g.P.filter(x=>x.score>sc).length,real=g.P.some(x=>!x.me&&(x.h||x.pid&&!x.bot)),f=real?1:(g.botReward??ECON.botF);
-  g.aw=1;const cmd={kind:'finish',id:g.matchId,owner:owner.uid||'local',sc,pl,real,thresholds:TIERS.map(t=>t.rp),d:Math.max(1,Math.round((ECON.gems[pl-1]+sc*1.35/pl)*f)),rp:Math.max(1,Math.round((ECON.base[pl-1]+Math.min(32,Math.floor(sc/60)))*f)),questGems:p.questDone?(questById(p.questChoice)?.gems||0):0,questCrowns:p.questCrowns||0,daily:g.deal?{day:g.deal.day}:null};
+  g.aw=1;const cmd={kind:'finish',id:g.matchId,owner:owner.uid||'local',sc,pl,real,thresholds:TIERS.map(t=>t.rp),d:Fortune.matchGems(sc,pl,f),rp:Math.max(1,Math.round((ECON.base[pl-1]+Math.min(32,Math.floor(sc/60)))*f)),questGems:p.questDone?(questById(p.questChoice)?.gems||0):0,questCrowns:p.questCrowns||0,daily:g.deal?{day:g.deal.day}:null};
   queueReceipt(owner,cmd);g.payout=finishReceipt(owner,cmd,g).catch(()=>{g.aw=0;g.rewardError=true;if(G===g)render()});
   if(g.cup)submitCupResult(g);return g.payout;
 };

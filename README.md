@@ -24,6 +24,8 @@ Clients at one table must use this rules version. Private lobbies fill empty pla
 
 ## Treasury and festivals
 
+Chest particle drops, direct cosmetic prices and match Gem rewards follow the shared [economy table](ECONOMY.md). Chest previews and the supply shop display particle ranges and odds. Epic and legendary chests guarantee particles. Ten particles buy one spin on the daily rotating cosmetic wheel; two of its eight equal sectors are empty. Duplicates return five particles. Both wheels use a stationary illuminated rim.
+
 The menu wallet opens the inventory. Each chest needs one key of the same rarity. Chests contain 30–55, 60–95, 110–170, 200–300 or 380–580 Royal Gems. Key and chest drops are rolled independently at match end. Chest previews show contents and resale prices before an action. Each UTC day offers a free eight-sector spin, a consecutive-login gift, a discounted cosmetic and one of 30 seeded Daily Deal scenarios. Seven consecutive gifts complete a book. A missed day starts a new book. Each scenario shares its deck, opponents, initial bidding purse and resource objective. The first completed run counts for the day, with practice replays afterward.
 
 Royal Cup registration runs on Saturdays from 09:45 through 10:10 UTC. The game shows these times in the player's time zone. Five matches follow, with a fresh draw before each one and Master bots filling vacant seats. The sum of each ruler's crowns determines their place. Matching medals appear on player profiles. Confirmed games pay double match Gems and a key and chest. [Tournament operation and access rules](server/README.md)

@@ -17,7 +17,20 @@ const Fortune = (() => {
   const gifts=[[gems(10)],[gems(15)],[gems(20),item('chests',0)],[gems(25),item('keys',0)],[gems(30),item('chests',1)],[gems(40),item('keys',1)],[gems(55),item('chests',2),item('keys',2)]];
   const contents=[[30,55],[60,95],[110,170],[200,300],[380,580]];
   const resale={keys:[6,12,24,45,85],chests:[10,20,38,70,135]};
-  const supplyPrice=(stock,r)=>(stock==='keys'?[90,165,310,550,900]:[140,260,490,850,1450])[r];
+  const supplyPrice=(stock,r)=>(stock==='keys'?[45,80,140,240,400]:[85,160,300,540,950])[r];
+  const designPrices=[900,1600,2800,4800,8000];
+  function matchGems(score,place,rate=1){
+    const i=Math.max(0,Math.min(3,place-1)),bonus=Math.min(300,Math.max(0,score)*.12);
+    return Math.max(1,Math.round(([220,180,150,120][i]+bonus*[1,.85,.7,.6][i])*rate));
+  }
+  const particleDrops=[{chance:.65,min:3,max:5},{chance:.8,min:5,max:8},{chance:.9,min:8,max:12},{chance:1,min:13,max:18},{chance:1,min:24,max:32}];
+  function chestLoot(r,roll,serial){
+    const [lo,hi]=contents[r],prizes=[gems(lo+Math.floor(roll*(hi-lo+1)))];
+    // Stable across transaction retries; independent of the gem amount.
+    const rng=random('chest-particles-v2/'+r+'/'+serial+'/'+roll),drop=particleDrops[r];
+    if(rng()<drop.chance)prizes.push({kind:'particles',n:drop.min+Math.floor(rng()*(drop.max-drop.min+1))});
+    return prizes;
+  }
   function treasury(p){
     const t=p.treasury||={}; t.keys||={};t.chests||={};t.badges||={};
     return t;
@@ -72,12 +85,12 @@ const Fortune = (() => {
     if(c.kind==='open'||c.kind==='sell'){
       if(!Number.isInteger(c.r)||!rarities[c.r]||!['keys','chests'].includes(c.stock)||c.expected!==(t.serial||0))return null;
       const r=c.r;if(!(t[c.stock][r]>0))return null;
-      let value;
+      let prizes;
       if(c.kind==='open'){
         if(c.stock!=='chests'||!(t.keys[r]>0)||!Number.isFinite(c.roll)||c.roll<0||c.roll>=1)return null;
-        t.keys[r]--;const [lo,hi]=contents[r];value=lo+Math.floor(c.roll*(hi-lo+1));
-      }else value=resale[c.stock][r];
-      t[c.stock][r]--;t.serial=(t.serial||0)+1;const prizes=[gems(value)];credit(p,prizes);return {prizes,r};
+        t.keys[r]--;prizes=chestLoot(r,c.roll,c.expected);
+      }else prizes=[gems(resale[c.stock][r])];
+      t[c.stock][r]--;t.serial=(t.serial||0)+1;credit(p,prizes);return {prizes,r};
     }
     if(c.kind==='cupMatch'){
       t.cupAwards||={};if(t.cupAwards[c.id])return null;
@@ -130,6 +143,6 @@ const Fortune = (() => {
     const d=day(t),i=((d*7)%30+30)%30,row=Math.floor(i/5),col=i%5;
     return {day:d,id:i,name:scenarios[row][col],resource:resources[col],purse:purses[row],target:targets[row],bounty:bounties[row],rivals:rivals[row],seed:'royal-deal-v1/'+d};
   }
-  return {dayMs,day,rarities,random,gems,item,spin,gifts,contents,resale,supplyPrice,treasury,credit,loot,giftIndex,apply,deal};
+  return {dayMs,day,rarities,random,gems,item,spin,gifts,contents,resale,supplyPrice,designPrices,matchGems,particleDrops,chestLoot,treasury,credit,loot,giftIndex,apply,deal};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Fortune;
