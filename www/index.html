@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hexdomino</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=IM+Fell+English&family=MedievalSharp&display=swap" rel="stylesheet">
+<title>HexEmpire</title><link rel="icon" type="image/svg+xml" href="assets/ui/favicon.svg"><link rel="canonical" href="https://hexempire-game.web.app/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=IM+Fell+English&family=MedievalSharp&display=swap" rel="stylesheet">
 
 <style>
 :root{--bg:#d8cbab;--panel:#efe5cb;--ink:#2b2013;--mut:#6e5d3f;--gold:#a8740c;--goldd:#7a5a1c;--glow:#e0b13c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -666,8 +666,9 @@ select{font:inherit;color:#f2e1b7;background:#18303b;border:1px solid #af945c;bo
 </style><link rel="stylesheet" href="ui/polish.css"><link rel="stylesheet" href="ui/medieval.css"><link rel="stylesheet" href="ui/table.css"><link rel="stylesheet" href="ui/court.css">
 <link rel="stylesheet" href="ui/treasury.css">
 <link rel="stylesheet" href="ui/rulers.css">
-</head><body><svg id="defs" aria-hidden="true"></svg><div class="wrap" id="app"></div><div id="rot"><div><h2>Turn your device sideways</h2><p>Hexdomino is played in landscape.</p></div></div>
+</head><body><svg id="defs" aria-hidden="true"></svg><div class="wrap" id="app"></div><div id="rot"><div><h2>Turn your device sideways</h2><p>HexEmpire is played in landscape.</p></div></div>
 <script src="ui/fortune-rules.js"></script>
+<script src="ui/portal-config.js"></script>
 <script src="ui/commissions.js"></script>
 <script src="ui/portraits.js"></script>
 <script>
@@ -813,7 +814,14 @@ function mkDeck() {
   const supports = shuf([...'s'.repeat(6), ...Array.from({length:12}, () => rnd(2) ? 'p' : 'q')]);
   const deck = supports.map(t => shuf([{t, r:0}, {t:resources.pop(), r:1}]));
   while (resources.length) deck.push([{t:resources.pop(), r:1}, {t:resources.pop(), r:1}]);
-  return shuf(deck);
+  const mixed=shuf(deck),workshops=i=>mixed.slice(i*4,i*4+4).filter(t=>t.some(h=>h.t==='s')).length;
+  // Preserve the six workshop halves while capping each four-tile auction at two.
+  for(let round=0;round<9;round++)while(workshops(round)>2){
+    const source=round*4+mixed.slice(round*4,round*4+4).findIndex(t=>t.some(h=>h.t==='s'));
+    const choices=mixed.map((t,i)=>i).filter(i=>Math.floor(i/4)!==round&&workshops(Math.floor(i/4))<2&&!mixed[i].some(h=>h.t==='s'));
+    const target=choices[rnd(choices.length)];[mixed[source],mixed[target]]=[mixed[target],mixed[source]];
+  }
+  return mixed;
 }
 const hexName=h=>h.r?RS[h.t].n:h.t==='s'?'workshop':'empty field';
 const desc=t=>t.map(h=>`${iconSVG(h.r?h.t:h.t==='s'?'workshop':'field',18)} ${hexName(h)}${h.r?' '+RS[h.t].v:''}`).join(' + ');
@@ -968,13 +976,13 @@ document.onkeydown=e=>{if((e.key==='r'||e.key==='R')&&!e.ctrlKey&&!e.metaKey&&!/
 /* ===== ONLINE: Firebase accounts, lobbies, matchmaking queue (free Spark plan, no server of your own) ===== */
 /* ====== PASTE YOUR FIREBASE CONFIG HERE (replace "null" with the { ... } block), or use "Set up online play" in the game ====== */
 const firebaseConfig = {
-    apiKey: "AIzaSyCZ63WRCO4ivgBBs3sBUNLK2t0ADD1y1ZE",
-    authDomain: "hexdomino-6eea1.firebaseapp.com",
-    databaseURL: "https://hexdomino-6eea1-default-rtdb.europe-west1.firebasedatabase.app",
-    projectId: "hexdomino-6eea1",
-    storageBucket: "hexdomino-6eea1.firebasestorage.app",
-    messagingSenderId: "23326513080",
-    appId: "1:23326513080:web:65c4bc7fa1614863efa14d"
+    apiKey: "AIzaSyB6xbnlXTSHIJypWA33HA1UT8ux68_XHpA",
+    authDomain: "hexempire-game.firebaseapp.com",
+    databaseURL: "https://hexempire-game-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "hexempire-game",
+    storageBucket: "hexempire-game.firebasestorage.app",
+    messagingSenderId: "373799459565",
+    appId: "1:373799459565:web:bb1210a8391c969457cae4"
   };
 /* ====== END OF FIREBASE CONFIG ====== */
 const TM={bid:30,res:7,place:30,sum:9},QT={fill:15000,solo:35000,wait:12000};
@@ -983,7 +991,7 @@ const CODE=()=>Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[rnd(24)]).jo
 const b64u=s=>btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const unb64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return atob(s)};
 const cfgOk=c=>!!(c&&c.apiKey&&c.projectId&&/^https:\/\//.test(c.databaseURL||''));
-function getCfg(){const m=location.hash.match(/cfg=([\w-]+)/);if(m){try{const c=JSON.parse(unb64u(m[1]));if(cfgOk(c))S.set('hxfb',c)}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}return S.get('hxfb')||firebaseConfig}
+function getCfg(){const m=location.hash.match(/cfg=([\w-]+)/);if(m){try{const c=JSON.parse(unb64u(m[1]));if(cfgOk(c))S.set('hxfb',c)}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const saved=S.get('hxfb');if(saved?.projectId==='hexdomino-6eea1'){S.set('hxfb',firebaseConfig);return firebaseConfig}return saved||firebaseConfig}
 function fbReady(ok,fail){const cfg=getCfg();if(!cfgOk(cfg))return fail&&fail('nocfg');if(FB)return ok();if(fbQ){fbQ.push([ok,fail]);return}fbQ=[[ok,fail]];
  const done=err=>{const q=fbQ;fbQ=null;q.forEach(([o,f])=>err?f&&f(err):o())};
  const go=()=>{try{if(!firebase.apps.length)firebase.initializeApp(cfg);FB={auth:firebase.auth(),db:firebase.database()};hookAuth();done()}catch(e){done(String(e&&e.message||e))}};
@@ -1004,12 +1012,12 @@ const authErr=e=>{const c=e&&e.code||'';return({'auth/email-already-in-use':'Tha
 function hookAuth(){FB.auth.onAuthStateChanged(u=>{const fin=()=>{const f=AUTHCB;AUTHCB=null;f&&f();if(scr==='load')titleScreen();else if(scr==='auth')menu()};
  if(!u){if(acc&&acc.uid)acc=S.get('hx');return fin()}
  if(acc&&acc.uid===u.uid)return fin();
- FB.db.ref('users/'+u.uid).once('value').then(s=>{let v=s.val();if(!v){v={n:(REG&&REG.n)||String(u.email||'lord').split('@')[0],a:(REG&&REG.a)||'p01',st:{p:0,w:0,b:0},pr:PR0()};FB.db.ref('users/'+u.uid).set(v)}
+ FB.db.ref('users/'+u.uid).transaction(v=>v||{n:String((REG&&REG.n)||u.displayName||'Ruler').slice(0,20),a:(REG&&REG.a)||'p01',st:{p:0,w:0,b:0},pr:PR0()}).then(result=>{const v=result.snapshot.val();
   REG=null;acc={n:v.n,a:AVG[v.a]?v.a:'p01',uid:u.uid,st:v.st||{p:0,w:0,b:0},pr:Object.assign(PR0(),v.pr||{})};acc.pr.o=acc.pr.o||{};acc.t=acc.pr.t;fin()}).catch(e=>{AUTHCB=null;fbFail(e)})})}
 /* ---- screens ---- */
-const busy=m=>{app.innerHTML=`<div class="card pn"><h1>Hexdomino</h1><div class="spin"></div><p class="how">${esc(m)}</p></div>`};
+const busy=m=>{app.innerHTML=`<div class="card pn"><h1>HexEmpire</h1><div class="spin"></div><p class="how">${esc(m)}</p></div>`};
 function authScreen(msg){scr='auth';stop();G=null;const up=AUTHM==='up';
- app.innerHTML=`<div class="card pn"><h1>Hexdomino</h1><h2>${up?'Create your account':'Sign in'}</h2><div class="seg"><button data-a="tin" class="${up?'':'on'}">Sign in</button><button data-a="tup" class="${up?'on':''}">New account</button></div><input type="text" id="un" maxlength="14" placeholder="Lord name" value="${esc(draft.un||'')}" autocomplete="username" aria-label="Lord name" autocapitalize="off"><br><input type="password" id="pw" placeholder="Password (6+ characters)" value="${esc(draft.pw||'')}" autocomplete="${up?'new-password':'current-password'}" aria-label="Password">${up?`<p class="how">Choose your emblem</p><div class="avs">${THEME.free.map(a=>`<button data-av2="${a}" class="${a===draft.a?'on':''}" aria-label="Portrait">${av(a,54)}</button>`).join('')}</div>`:''}${msg?`<p class="err">${esc(msg)}</p>`:''}<button class="pri" data-a="doauth">${up?'Create account':'Sign in'}</button><br><button data-a="menu">Back</button></div>`}
+ app.innerHTML=`<div class="card pn"><h1>HexEmpire</h1><h2>${up?'Create your account':'Sign in'}</h2><div class="seg"><button data-a="tin" class="${up?'':'on'}">Sign in</button><button data-a="tup" class="${up?'on':''}">New account</button></div><input type="text" id="un" maxlength="14" placeholder="Lord name" value="${esc(draft.un||'')}" autocomplete="username" aria-label="Lord name" autocapitalize="off"><br><input type="password" id="pw" placeholder="Password (6+ characters)" value="${esc(draft.pw||'')}" autocomplete="${up?'new-password':'current-password'}" aria-label="Password">${up?`<p class="how">Choose your emblem</p><div class="avs">${THEME.free.map(a=>`<button data-av2="${a}" class="${a===draft.a?'on':''}" aria-label="Portrait">${av(a,54)}</button>`).join('')}</div>`:''}${msg?`<p class="err">${esc(msg)}</p>`:''}<button class="pri" data-a="doauth">${up?'Create account':'Sign in'}</button><br><button data-a="menu">Back</button></div>`}
 function setupScreen(msg){scr='setup';const c=getCfg(),okc=cfgOk(c),link=okc?location.href.split('#')[0]+'#cfg='+b64u(JSON.stringify(c)):'';
  app.innerHTML=`<div class="card pn"><h2>Online play</h2><p class="how">${okc?'Connected to Firebase project <b>'+esc(c.projectId)+'</b>.':'One free Firebase project powers accounts, lobbies and the queue. Follow SETUP.txt (about 10 minutes), then paste the config block here.'}</p><textarea id="cfg" placeholder="Paste the firebaseConfig block from Firebase here" aria-label="Firebase config"></textarea>${msg?`<p class="err">${esc(msg)}</p>`:''}<button class="pri" data-a="savecfg">Save</button>${okc?'<button data-a="invite">Copy invite link</button><button data-a="clearcfg">Remove</button>':''}${okc?`<p class="how">${location.protocol==='file:'?'To invite friends, first put this game on a website (SETUP.txt, step 6), open it there and copy the invite link again.':'Send this link to friends: it contains the online settings, so they only need to open it.'}</p><input type="text" readonly id="inv" value="${esc(link)}" style="width:100%;font-size:.7rem">`:''}<br><button data-a="menu">Back</button></div>`}
 function parseCfg(t){
@@ -1106,14 +1114,14 @@ function onHost(c,m){if(!m||typeof m!=='object')return;if(m.t==='hello'){if(NET.
 function bc(sec){if(!NET||!NET.host||!G)return;Object.entries(NET.conns).forEach(([id,c])=>{const you=G.P.findIndex(p=>p.pid===id),p=G.P[you];if(!p)return;
  try{c.send({t:'snap',previousLeaders:G.previousLeaders,cup:G.cup,round:G.round,phase:G.phase,tiles:G.tiles,you,hold:p.hold||null,left:sec,questDay:G.questDay,questIds:G.questIds,questsEnabled:!!G.questsEnabled,questSelectionFinished:!!G.questSelectionFinished,matchId:G.matchId,P:G.P.map(x=>({...x,hold:null,rank:G.phase==='bid'?null:x.rank,bid:G.phase==='bid'&&x.pid!==id?null:x.bid,coins:x.pid===id?x.coins:null})),res:G.res.map(r=>({...r,p:G.P.indexOf(r.p)}))})}catch(e){}})}
 function joinLobby(code,viaQ){code=(code||'').trim().toUpperCase();if(!/^[A-Z]{5}$/.test(code)){const input=$('#jc');if(input){input.setCustomValidity('Enter the five-letter room code.');input.reportValidity();input.oninput=()=>input.setCustomValidity('')}return}const attempt=connecting('Seeking the lobby…'),active=()=>pendingRoom===attempt&&acc?.uid===attempt.uid,fail=e=>{if(active())fbFail(e)};
- fbReady(()=>{if(!active())return;const db=FB.db,uid=acc.uid;db.ref('rooms/'+code+'/meta').once('value').then(s=>{if(!active())return;if(!s.exists())return netErr('No lobby with that code.');if(s.val().protocol!==3)return netErr('This table uses a different version of Hexdomino.');
+ fbReady(()=>{if(!active())return;const db=FB.db,uid=acc.uid;db.ref('rooms/'+code+'/meta').once('value').then(s=>{if(!active())return;if(!s.exists())return netErr('No lobby with that code.');if(s.val().protocol!==3)return netErr('This table uses a different version of HexEmpire.');
   const n=NET={host:0,code,uid,hostUid:s.val().host,cup:s.val().cup||null,L:[],refs:[],db,n:0,sn:0,q:!!viaQ};const b='rooms/'+code,pr=db.ref(b+'/pres/'+uid);
   watch(n,'out/'+uid,s=>{const m=s.val();if(!m||!m.d||!Number.isSafeInteger(m.n)||m.n<=n.n||NET!==n)return;n.n=m.n;let o;try{o=JSON.parse(m.d)}catch(e){return}onClient(o)});
   watch(n,'lobby',s=>{const v=s.val();if(!v||NET!==n)return;try{onClient({t:'lobby',L:JSON.parse(v)})}catch(e){}});
   watch(n,'meta',s=>{if(!s.exists()&&NET===n)netErr('The host closed the lobby.');else if(s.exists()&&NET===n){NET.questsEnabled=!!s.val().questsEnabled;if(!G)lobbyView()}});
   n.hc={send:m=>db.ref(b+'/in/'+uid).set({n:++n.sn,d:JSON.stringify(G?{...m,round:G.round,matchId:G.matchId}:m)})};
   return pr.set(true).then(()=>{if(NET!==n)return;pendingRoom=null;pr.onDisconnect().remove();n.hc.send({t:'hello',n:acc.n,a:acc.a,tr:acc.t||0,skins:mySkins(),protocol:3});lobbyView()})}).catch(fail)},fail)}
-function onClient(m){if(!NET||!m||typeof m!=='object')return;if(m.t==='version'){netErr('Update Hexdomino to join this table.');return}if(m.t==='lobby'){NET.L=m.L;if(!G)lobbyView()}else if(m.t==='full')netErr('This lobby is full or already playing.');
+function onClient(m){if(!NET||!m||typeof m!=='object')return;if(m.t==='version'){netErr('Update HexEmpire to join this table.');return}if(m.t==='lobby'){NET.L=m.L;if(!G)lobbyView()}else if(m.t==='full')netErr('This lobby is full or already playing.');
  else if(m.t==='snap'){if(!Array.isArray(m.P)||!m.P[m.you]||!Array.isArray(m.tiles)||!Array.isArray(m.res))return;const sameMatch=G?.clientView&&G.matchId===m.matchId;
   if(sameMatch&&m.round<G.round)return;
   if(!sameMatch)applyCosmetics();
@@ -1185,7 +1193,7 @@ new MutationObserver(ms=>{if(ms.every(m=>{const t=m.target;return t.nodeType===1
 addEventListener('resize',reFit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reFit);
 document.addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!/INPUT|TEXTAREA/.test(e.target.tagName))A.full()});
 /* ===== v3: tiers, doubloons, shop, menus (all art comes from THEME; see handover) ===== */
-const TIERS=[0,100,300,650,1200,2000].map(rp=>({rp}));
+const TIERS=[0,750,2400,5400,10500,18000].map(rp=>({rp}));
 const ECON={botF:.5,base:[90,66,48,32],gems:[160,130,110,95]};
 const ROM=['0','I','II','III','IV','V'],RAR={free:'#9bd49b',common:'#cfc8b4',uncommon:'#6fb7ff',rare:'#c58bff',epic:'#ffb347'};
 const PR0=()=>({d:0,rp:0,t:0,o:{}});
@@ -1209,9 +1217,9 @@ function rewardHTML(){const r=G.rew;if(!r)return `<div class="rew">${iconSVG('ho
 let SETPREV='title',SH={tab:'store',page:0,sel:null};
 const CARDS=[{id:'bots',t:'vs 3 Bots',s:'Practice',a:'go',on:0},{id:'qm',t:'Quick Match',s:'Multiplayer',a:'qm',on:1},{id:'mk',t:'Create Lobby',s:'Invite friends',a:'mp',on:1},{id:'jn',t:'Join Lobby',s:'Enter a code',a:'jnm',on:1},{id:'hof',t:'Hall of Fame',s:'Top lords',a:'hof',on:0},{id:'shop',t:'Shop',s:'Spend Royal Gems',a:'shop',on:0}];
 function menu(edit){stop();G=null;VIEWP=null;if(edit)return profileCard();if(!acc)return titleScreen();return cardsScreen()}
-function titleScreen(){scr='title';stop();G=null;VIEWP=null;app.innerHTML=`<div id="title"><div class="tbox"><div class="logo">Hexdomino</div><div class="tag">Auction · Build · Rule</div><button class="pri big" data-a="play">${iconSVG('castle',30)} Play</button><button class="big" data-a="settings">${iconSVG('settings',26)}Settings</button><button class="big" data-a="exit">Exit</button></div></div>`}
-function choiceScreen(){scr='choice';app.innerHTML=`<div class="card pn"><h1>Hexdomino</h1><h2>Who goes there?</h2><button class="pri wide" data-a="${cfgOk(getCfg())?'auth':'setup'}">${iconSVG('crown',24)} Sign in / Create account</button><button class="wide" data-a="guest">${iconSVG('scroll',24)} Play as guest</button><button class="wide" data-a="home">Back</button><p class="how">Guests can play vs bots offline. Accounts keep progress and unlock online play.</p></div>`}
-function profileCard(){scr='profile';app.innerHTML=`<div class="card pn"><h1>Hexdomino</h1><h2>${acc?'Edit your guest profile':'Play as guest'}</h2><input type="text" id="nm" maxlength="14" placeholder="Your name" value="${esc(draft.n)}" aria-label="Your name"><div class="avs">${THEME.free.map(a=>`<button data-av="${a}" class="${a===draft.a||LEG[draft.a]===a?'on':''}" aria-label="Portrait">${av(a,56)}</button>`).join('')}</div><button class="pri" data-a="save">Continue</button><button data-a="${acc?'menu':'choice'}">Back</button></div>`}
+function titleScreen(){scr='title';stop();G=null;VIEWP=null;app.innerHTML=`<div id="title"><div class="tbox"><div class="logo">HexEmpire</div><div class="tag">Auction · Build · Rule</div><button class="pri big" data-a="play">${iconSVG('castle',30)} Play</button><button class="big" data-a="settings">${iconSVG('settings',26)}Settings</button><button class="big" data-a="exit">Exit</button></div></div>`}
+function choiceScreen(){scr='choice';app.innerHTML=`<div class="card pn"><h1>HexEmpire</h1><h2>Who goes there?</h2><button class="pri wide" data-a="${cfgOk(getCfg())?'auth':'setup'}">${iconSVG('crown',24)} Sign in / Create account</button><button class="wide" data-a="guest">${iconSVG('scroll',24)} Play as guest</button><button class="wide" data-a="home">Back</button><p class="how">Guests can play vs bots offline. Accounts keep progress and unlock online play.</p></div>`}
+function profileCard(){scr='profile';app.innerHTML=`<div class="card pn"><h1>HexEmpire</h1><h2>${acc?'Edit your guest profile':'Play as guest'}</h2><input type="text" id="nm" maxlength="14" placeholder="Your name" value="${esc(draft.n)}" aria-label="Your name"><div class="avs">${THEME.free.map(a=>`<button data-av="${a}" class="${a===draft.a||LEG[draft.a]===a?'on':''}" aria-label="Portrait">${av(a,56)}</button>`).join('')}</div><button class="pri" data-a="save">Continue</button><button data-a="${acc?'menu':'choice'}">Back</button></div>`}
 function cardsScreen(ns){scr='cards';stop();G=null;VIEWP=null;if(!acc)return titleScreen();const pr=prGet(),on=!!acc.uid,cfg=cfgOk(getCfg());
  const cards=CARDS.map(c=>{const lk=c.on&&!on;return `<button class="mcard${lk?' lk':''}" data-card="${c.id}" style="--order:${CARDS.indexOf(c)}" data-a="${lk?(cfg?'auth':'setup'):c.a}"><span class="cart">${c.art?`<img src="assets/ui/treasury/${c.art}.webp" alt="">`:c.id==='quests'?'<img class=quest-emblem src=assets/ui/quest-map.png alt="Royal commission map">':c.id==='hof'?`<img class="hall-crown" src="assets/ui/hall-crown.webp" alt="Crown of the Hall of Fame">`:`<img src="${THEME.sprites[THEME.cards[c.id]]}" alt="">`}</span><b>${c.t}</b><small>${lk?'Sign in to unlock':c.s}</small>${lk?`<i class="lkb">${iconSVG('lock',26)}</i>`:''}</button>`}).join('');
  app.innerHTML=`<div id="mv" data-backdrop="${pr.t}"><div class="mtop pn"><button class="ib" data-a="home" aria-label="Home">${iconSVG('castle',26)}</button><button class="prof" data-a="myRuler" aria-label="Player profile">${av(acc.a,48,pr.t)}<span class="pn2"><b>${esc(acc.n)}</b></span></button><button class="rpw" data-a="glory" aria-label="Road to Glory"><span class="pt2" aria-label="${ARENAS[pr.t]}">${tierBadge(pr.t,24)}<small>${ARENAS[pr.t]}</small></span>${hbar(pr)}</button>${walletBar(pr)}<button class="ib" data-a="${on?'lo':(cfg?'auth':'setup')}">${on?'Sign out':'Sign in'}</button><button class="ib" data-a="settings" aria-label="Settings">${iconSVG('settings',26)}</button></div>
@@ -1330,7 +1338,7 @@ function botMove(p,t,nz=0){const level=p.botLevel||'medium';if(level==='medium')
  if(level==='amateur'){return gameRandom()<.4?choices[0]:choices[rnd(Math.max(1,Math.ceil(choices.length*.7)))];}
  choices=choices.slice(0,6);for(const c of choices){put(p,t,...c.m);c.g+=Math.min(20,moves(p).length*.2);c.g+=Math.max(0,...Object.values(mult(p.g)))*1.5;put(p,t,...c.m,1)}return choices.sort((a,b)=>b.g-a.g)[0]}
 function botSetup(){scr='bots';stop();G=null;app.innerHTML=`<div class="bot-setup pn"><div class="eyebrow">THE COUNCIL AWAITS</div><h1>Choose your rivals</h1><p>Set each opponent’s skill. Stronger rivals earn you more Royal Gems and Renown.</p><div class="bot-seats">${BOT_SETUP.map((v,i)=>`<section><div class="seat-emblem">${iconSVG('robot',42)}</div><h2>Opponent ${i+1}</h2><select data-bot="${i}" aria-label="Opponent ${i+1} difficulty">${Object.entries(BOT_LEVELS).map(([k,l])=>`<option value="${k}" ${v===k?'selected':''}>${l.name} · ${l.reward*100}% rewards</option>`).join('')}</select></section>`).join('')}</div><div class="difficulty-note">Amateur experiments · Medium plans groups · Master protects space and competes harder at auction</div><div class="setup-actions"><button data-a="menu">Back</button><button class="pri" data-a="beginbots">Enter the realm</button></div></div>`}
-Object.assign(A,{beginbots:()=>{S.set('hxbd',BOT_SETUP);start()},credits:()=>{scr='credits';app.innerHTML=`<div class="card pn credits"><h2>Music & artwork</h2><p>Menu: “Lord of the Land”<br>Match: “Celtic Impulse”</p><p>Kevin MacLeod (<a href="https://incompetech.com/" target="_blank" rel="noopener">incompetech.com</a>)</p><p>Lord of the Land: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><br>Celtic Impulse: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></p><p>Recordings are unmodified. Bonus chimes are synthesized for Hexdomino.<br>Terrain and kingdom artwork: D. Baumgart. Portraits: Craftpix. Painted resource symbols: generated for Hexdomino.</p><button class="pri wide" data-a="settings">Back</button></div>`}});
+Object.assign(A,{beginbots:()=>{S.set('hxbd',BOT_SETUP);start()},credits:()=>{scr='credits';app.innerHTML=`<div class="card pn credits"><h2>Music & artwork</h2><p>Menu: “Lord of the Land”<br>Match: “Celtic Impulse”</p><p>Kevin MacLeod (<a href="https://incompetech.com/" target="_blank" rel="noopener">incompetech.com</a>)</p><p>Lord of the Land: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><br>Celtic Impulse: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></p><p>Recordings are unmodified. Bonus chimes are synthesized for HexEmpire.<br>Terrain and kingdom artwork: D. Baumgart. Portraits: Craftpix. Painted resource symbols: generated for HexEmpire.</p><button class="pri wide" data-a="settings">Back</button></div>`}});
 function cosmeticProfile(){const p=prGet();if(!p.cosmetics||typeof p.cosmetics!=='object')p.cosmetics={owned:{},hexes:{},kingdom:'kingdom-0'};p.cosmetics.owned||={};p.cosmetics.hexes||={};return p.cosmetics}
 const BASE_TERRAIN={...THEME.terrain},BASE_CASTLE=THEME.sprites.castle;
 $('#defs defs').insertAdjacentHTML('beforeend',Object.entries(BASE_TERRAIN).map(([k,v])=>`<pattern id="base-${k}" patternContentUnits="objectBoundingBox" width="1" height="1"><image href="${v}" width="1" height="1" preserveAspectRatio="xMidYMid slice"/></pattern>`).join(''));
@@ -1341,7 +1349,7 @@ function shopItems(){if(SH.kind==='avatars')return Object.keys(THEME.avatars).ma
 function itemOwned(x){return x.kind==='avatars'?owned(x.id):x.price===0||!!cosmeticProfile().owned[x.id]}
 function itemEquipped(x){return x.kind==='avatars'?acc.a===x.id:x.kind==='kingdoms'?(cosmeticProfile().kingdom||'kingdom-0')===x.id:(cosmeticProfile().hexes[x.type]||slotDefault(x.type))===x.id && (!x.biome||x.type!=='p'||cosmeticProfile().hexes.q===x.id)}
 function shopScreen(tab){scr='shop';stop();G=null;if(!acc)return titleScreen();if(tab)SH={kind:'avatars',tab,rarity:'all',type:'all',page:0,sel:null};SH.kind||='avatars';SH.rarity||='all';SH.type||='all';const all=shopItems(),list=all.filter(matchesCollection),pages=Math.max(1,Math.ceil(list.length/12));SH.page=Math.max(0,Math.min(SH.page||0,pages-1));const view=list.slice(SH.page*12,SH.page*12+12);if(!view.some(x=>x.id===SH.sel))SH.sel=view[0]?.id;const sel=view.find(x=>x.id===SH.sel);
- app.innerHTML=`<div class="collection"><header class="collection-header"><button data-a="shophub">‹ Shop</button><div><h1>${{avatars:'Avatars',hexes:'Hex designs',kingdoms:'Kingdoms'}[SH.kind]}</h1></div>${plq('doubloon',prGet().d,24)}</header><nav class="rarity-tabs" aria-label="Filter designs by rarity"><div class="quality-options">${['all',...Object.keys(rarityName)].map(r=>`<button data-rarity="${r}" class="${SH.rarity===r?'on':''}">${rarityName[r]||'All rarities'}</button>`).join('')}<button data-owned-filter="1" class="${SH.tab==='mine'?'on':''}">Owned</button></div><div class="compact-quality"><select id="rarity-filter" aria-label="Rarity">${['all',...Object.keys(rarityName)].map(r=>`<option value="${r}" ${r===SH.rarity?'selected':''}>${rarityName[r]||'All rarities'}</option>`).join('')}</select><button data-owned-filter="1" aria-pressed="${SH.tab==='mine'}" class="${SH.tab==='mine'?'on':''}">Owned</button></div>${collectionFilters()}</nav><div class="collection-body"><div class="collection-grid">${view.map(x=>`<button class="item-card slot ${SH.sel===x.id?'on':''}" data-s="${x.id}" style="--rarity:${rarityColor[x.rarity]}">${shopTypeSeal(x)}<div class="item-art ${x.kind} ${x.kind==='kingdoms'&&x.biome?'painted-keep':''}">${x.kind==='hexes'?`<img src="${x.art}" alt="">`:`<img src="${x.art}" alt="">`}</div><span class="rarity-label">${rarityName[x.rarity]}</span><b>${x.name}</b><small>${itemEquipped(x)?'Equipped':itemOwned(x)?'Owned':iconSVG('doubloon',16)+' '+x.price}</small></button>`).join('')||'<p class="empty-collection">No designs in this selection.</p>'}</div><aside class="item-detail pn">${sel?`<div class="detail-art ${sel.kind} ${sel.kind==='kingdoms'&&sel.biome?'painted-keep':''}"><img src="${sel.art}" alt=""></div><span class="rarity-label" style="color:${rarityColor[sel.rarity]}">${rarityName[sel.rarity]}</span><h2>${sel.name}</h2><p>${sel.kind==='avatars'?'':(TERRAIN_NAMES[sel.type]||'Empty field')+' · '+(BIOMES[sel.biome]?.name||'Original')}</p><button class="pri wide" data-a="${itemOwned(sel)?'cosmeticequip':'cosmeticbuy'}" ${itemEquipped(sel)||!itemOwned(sel)&&prGet().d<sel.price?'disabled':''}>${itemEquipped(sel)?'Equipped':itemOwned(sel)?'Equip':'Buy · '+sel.price+' Gems'}</button>`:'<p>Choose another rarity or terrain.</p>'}</aside></div><footer class="pager"><button data-a="spv" ${SH.page?'':'disabled'}>‹</button><span>${SH.page+1} / ${pages}</span><button data-a="snx" ${SH.page<pages-1?'':'disabled'}>›</button></footer></div>`}
+ app.innerHTML=`<div class="collection"><header class="collection-header"><button data-a="shophub">‹ Shop</button><div><h1>${{avatars:'Avatars',hexes:'Hex designs',kingdoms:'Kingdoms'}[SH.kind]}</h1></div>${plq('doubloon',prGet().d,24)}</header><nav class="rarity-tabs" aria-label="Filter designs by rarity"><div class="quality-options">${['all',...Object.keys(rarityName)].map(r=>`<button data-rarity="${r}" class="${SH.rarity===r?'on':''}">${rarityName[r]||'All rarities'}</button>`).join('')}<button data-owned-filter="1" class="${SH.tab==='mine'?'on':''}">Owned</button></div><div class="compact-quality"><select id="rarity-filter" aria-label="Rarity">${['all',...Object.keys(rarityName)].map(r=>`<option value="${r}" ${r===SH.rarity?'selected':''}>${rarityName[r]||'All rarities'}</option>`).join('')}</select><button data-owned-filter="1" aria-pressed="${SH.tab==='mine'}" class="${SH.tab==='mine'?'on':''}">Owned</button></div>${collectionFilters()}</nav><div class="collection-body"><div class="collection-grid">${view.map(x=>`<button class="item-card slot ${SH.sel===x.id?'on':''}" data-s="${x.id}" style="--rarity:${rarityColor[x.rarity]}">${shopTypeSeal(x)}<div class="item-art ${x.kind} ${x.kind==='kingdoms'&&x.biome?'painted-keep':''}">${designPreview(x)}</div><span class="rarity-label">${rarityName[x.rarity]}</span><b>${x.name}</b><small>${itemEquipped(x)?'Equipped':itemOwned(x)?'Owned':iconSVG('doubloon',16)+' '+x.price}</small></button>`).join('')||'<p class="empty-collection">No designs in this selection.</p>'}</div><aside class="item-detail pn">${sel?`<div class="detail-art ${sel.kind} ${sel.kind==='kingdoms'&&sel.biome?'painted-keep':''}">${designPreview(sel)}</div><span class="rarity-label" style="color:${rarityColor[sel.rarity]}">${rarityName[sel.rarity]}</span><h2>${sel.name}</h2><p>${sel.kind==='avatars'?'':(TERRAIN_NAMES[sel.type]||'Empty field')+' · '+(BIOMES[sel.biome]?.name||'Original')}</p><button class="pri wide" data-a="${itemOwned(sel)?'cosmeticequip':'cosmeticbuy'}" ${itemEquipped(sel)||!itemOwned(sel)&&prGet().d<sel.price?'disabled':''}>${itemEquipped(sel)?'Equipped':itemOwned(sel)?'Equip':'Buy · '+sel.price+' Gems'}</button>`:'<p>Choose another rarity or terrain.</p>'}</aside></div><footer class="pager"><button data-a="spv" ${SH.page?'':'disabled'}>‹</button><span>${SH.page+1} / ${pages}</span><button data-a="snx" ${SH.page<pages-1?'':'disabled'}>›</button></footer></div>`}
 function selectedItem(){return shopItems().find(x=>x.id===SH.sel)}
 function equipItem(x){if(!x||!itemOwned(x))return;if(x.kind==='avatars')equipAvatar(x.id);else{const c=cosmeticProfile();if(x.kind==='hexes'){if(x.type==='p'){if(x.biome)c.hexes.q=x.id;else if(c.hexes.q===c.hexes.p)delete c.hexes.q}c.hexes[x.type]=x.id}else c.kingdom=x.id;prSave();applyCosmetics()}shopScreen()}
 Object.assign(A,{shop:shopHub,shophub:shopHub,cosmeticequip:()=>equipItem(selectedItem()),cosmeticbuy:()=>{const x=selectedItem(),p=prGet();if(!x||itemOwned(x)||p.d<x.price)return;p.d-=x.price;if(x.kind==='avatars')p.o[x.id]=1;else cosmeticProfile().owned[x.id]=1;prSave();sfx('bonus');equipItem(x)}});
@@ -1384,7 +1392,7 @@ const QUEST_POOL=makeCommissions();
 const MATCH_OPTIONS={quests:S.get('hxquestmode')===true};
 function dailyQuests(now){return commissionDay(now)}
 function questProgress(q,p){return measureCommission(q,p)}
-function questById(id){if(id==='daily-charter'&&G?.deal)return charterQuest(G.deal);return QUEST_POOL.find(q=>q.id===id)}
+function questById(id){if(id==='daily-charter'&&G?.deal)return charterQuest(G.deal);return QUEST_POOL.find(q=>q.id===id)||legacyCommission(id)}
 function ensureMatchQuests(game){if(!game.questsEnabled)return[];if(!game.questIds){const d=dailyQuests();game.questDay=d.day;game.questIds=d.quests.map(q=>q.id)}return game.questIds.map(questById).filter(Boolean)}
 function availableQuests(){return ensureMatchQuests(G)}
 function modeChoice(host=false){const active=host?!!NET.questsEnabled:MATCH_OPTIONS.quests;return `<div class="mode-choice"><div><span class="eyebrow">MATCH RULES</span><b>${active?'Personal quest match':'Classic match'}</b></div><div class="mode-buttons" role="group" aria-label="Quest mode"><button data-mode="off" aria-pressed="${!active}" class="${!active?'selected':''}">Standard</button><button data-mode="on" aria-pressed="${active}" class="${active?'selected':''}">With quests</button></div></div>`}
@@ -1444,6 +1452,7 @@ shopItems=function(){
 <script src="ui/polish.js"></script>
 <script src="ui/medieval.js"></script>
 <script src="ui/biomes.js"></script>
+<script src="ui/skin-layouts.js"></script>
 <script src="ui/terrain.js"></script>
 <script src="ui/court.js"></script>
 <script src="ui/guide.js"></script>
@@ -1456,4 +1465,13 @@ shopItems=function(){
 <script src="ui/rulers.js"></script>
 <script src="ui/festival-languages.js"></script>
 <script src="ui/deutsch.js"></script>
+<script src="ui/web-ads.js"></script>
+<link rel="stylesheet" href="ui/web-release.css">
+<script src="ui/extra-languages.js"></script>
+<script src="ui/quest-translations.js"></script>
+<script src="ui/web-release.js"></script>
+<link rel="stylesheet" href="ui/quest-cards.css">
+<link rel="stylesheet" href="ui/audit-polish.css">
+<link rel="stylesheet" href="ui/portrait-release.css">
+<script src="ui/portrait-release.js"></script>
 <script>boot();</script></body></html>

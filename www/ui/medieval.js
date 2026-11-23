@@ -31,7 +31,7 @@ function setInterface(){
   S.set('hxui',UI_MODE);
 }
 const creditsBeforeTheme=A.credits;
-A.credits=()=>{creditsBeforeTheme();const back=app.querySelector('.credits button');if(back)back.dataset.a='creditback';back?.insertAdjacentHTML('beforebegin','<p>Medieval parchment and panel components: <a href="https://opengameart.org/content/gui-elements" target="_blank" rel="noopener">GUI elements by yd</a>, CC0. Adapted for Hexdomino. Interface symbols, minted coin and ruby: project SVG. Royal commission map: generated for Hexdomino.</p>')};
+A.credits=()=>{creditsBeforeTheme();const back=app.querySelector('.credits button');if(back)back.dataset.a='creditback';back?.insertAdjacentHTML('beforebegin','<p>Medieval parchment and panel components: <a href="https://opengameart.org/content/gui-elements" target="_blank" rel="noopener">GUI elements by yd</a>, CC0. Adapted for HexEmpire. Interface symbols, minted coin and ruby: project SVG. Royal commission map: generated for HexEmpire.</p>')};
 A.creditback=()=>settingsScreen();
 function decorateMedievalControls(){if(UI_MODE!=='medieval')return;app.querySelectorAll('button').forEach(b=>{if(b.querySelector('svg,img'))return;const k={'‹':'arrowleft','›':'arrowright','▲':'arrowup','▼':'arrowdown'}[b.textContent.trim()];if(k){b.dataset.controlGlyph=b.textContent.trim();b.innerHTML=iconSVG(k,23)}})}
 const iconObserver=new MutationObserver(()=>{iconObserver.disconnect();decorateMedievalControls();iconObserver.observe(app,{childList:true,subtree:true})});

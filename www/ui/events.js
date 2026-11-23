@@ -49,18 +49,19 @@ function cupScreen(){
     const action=!owner.uid?'auth':failed?'cup':registration&&!v.joined?'enrolCup':v.canSeat?'seatCup':null;
     const label=!owner.uid?'Sign in to compete':failed?'Retry':registration&&!v.joined?'Enter tournament':v.waitingSeat?'Waiting for the table':v.canSeat?'Take your seat':v.joined?'Registered':active?'Registration closed':'Next tournament';
     const stamp=when.getTime(),time=cupTime(stamp,true);
-    app.innerHTML='<section class="festival-page tournament-page">'+screenHead('Royal Cup')+'<div class="festival-hero"><img src="'+treasureArt('cup')+'" alt=""><div><small>Weekly tournament</small><h2>Royal Cup</h2><p>'+esc(time)+'</p></div></div><div class="cup-facts"><span>'+iconSVG('auction',27)+' 5 <span>matches</span></span><span>'+iconSVG('doubloon',27)+' ×2 <span>match Gems</span></span><span><img src="'+medalArt(1)+'" alt=""> <span>Tournament insignia</span></span></div><p class="cup-rules"><span>Registration</span> · '+esc(cupTime(stamp-900000))+' – '+esc(cupTime(stamp+600000))+'<br><span>New opponents each match. Master bots fill empty seats. Total crowns decide the medals.</span></p><div class="cup-enter"><button class="pri" '+(action?'data-a="'+action+'"':'disabled')+'>'+label+'</button><span>'+(failed?'Tournament service unavailable.':v.entrants!=null?v.entrants+' '+gameText('entrants')+' · '+v.prizeSlots+' '+gameText('prize places'):'')+'</span></div>'+(v.joined&&active?'<h3><span>Match</span> '+v.heat+' / 5</h3>':'')+'<div class="cup-ranking">'+(v.rows||[]).map(p=>'<div role="button" tabindex="0" data-show-ruler="'+esc(p.uid)+'"><b>#'+p.rank+'</b><span class="ruler-name">'+esc(p.name)+'</span><strong>'+p.crowns+' '+iconSVG('crown',18)+'</strong></div>').join('')+'</div></section>';
+    app.innerHTML='<section class="festival-page tournament-page">'+screenHead('Royal Cup')+'<div class="festival-hero"><img src="'+treasureArt('cup')+'" alt=""><div><small>Daily tournament</small><h2>Royal Cup</h2><p>'+esc(time)+'</p></div></div><div class="cup-facts"><span>'+iconSVG('auction',27)+' 5 <span>matches</span></span><span>'+iconSVG('doubloon',27)+' ×2 <span>match Gems</span></span><span><img src="'+medalArt(1)+'" alt=""> <span>Tournament insignia</span></span></div><p class="cup-rules"><span>Registration</span> · '+esc(cupTime(stamp-900000))+' – '+esc(cupTime(stamp+600000))+'<br><span>New opponents each match. Master bots fill empty seats. Total crowns decide the medals.</span></p><div class="cup-enter"><button class="pri" '+(action?'data-a="'+action+'"':'disabled')+'>'+label+'</button><span>'+(failed?'Tournament service unavailable.':v.entrants!=null?v.entrants+' '+gameText('entrants')+' · '+v.prizeSlots+' '+gameText('prize places'):'')+'</span></div>'+(v.joined&&active?'<h3><span>Match</span> '+v.heat+' / 5</h3>':'')+'<div class="cup-ranking">'+(v.rows||[]).map(p=>'<div role="button" tabindex="0" data-show-ruler="'+esc(p.uid)+'"><b>#'+p.rank+'</b><span class="ruler-name">'+esc(p.name)+'</span><strong>'+p.crowns+' '+iconSVG('crown',18)+'</strong></div>').join('')+'</div></section>';
   }
   const base=cupSchedule(treasureTime());show(base);
   if(!owner.uid)return;
   async function refresh(){
     if(scr!=='cup'||n!==cupViewId)return;
+    if(document.hidden){setTimeout(refresh,15000);return}
     let v;try{v=await festivalCall('status');show(v);
       if(v.joined&&v.canSeat&&scr==='cup'&&n===cupViewId){
         const response=await festivalCall('table',{start:v.start});if(response.assigned&&scr==='cup'&&n===cupViewId){takeCupTable(response.assigned);return}
       }
     }catch{show(cupSchedule(treasureTime()),true)}
-    if(scr==='cup'&&n===cupViewId)setTimeout(refresh,v?.joined?3500:15000);
+    if(scr==='cup'&&n===cupViewId)setTimeout(refresh,v?.stage==='playing'&&v?.joined?3500:v?.stage==='registration'?15000:60000);
   }
   refresh();
 }

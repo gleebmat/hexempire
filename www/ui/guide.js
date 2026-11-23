@@ -1,16 +1,23 @@
 let startingLesson=false, menuTour=false, guideDialog=null;
 const guideCopy={
- offer:['knight','Learn to rule','Play one guided round with three bots. Try a bid, build a group and see how your kingdom scores.'],
- bid:['auction','Set your priorities','Move your favourite domino to the top. Set a secret bid with the slider, then lock it in. First choice costs your full bid, second costs half, third a quarter and fourth is free.'],
- res:['receipt','Read the auction','Higher bids choose first. Won shows your domino, and Paid shows the coins spent. Continue to your kingdom.'],
- place:['placement','Build your kingdom','Tap a glowing space beside your kingdom. Rotate to try another direction, then tap Place. Matching resources score together. A workshop joins every resource group touching it.'],
- sum:['harvest','Count the harvest','A group of three wood scores 3 × 3 × 20 gold. Earnings show how much your kingdom grew this round. The highest kingdom score wins after nine rounds.'],
+ offer:['knight','Learn to rule','One guided round. Bid, connect resources, and grow your kingdom. Take your time.'],
+ bid:['auction','Set your priorities','Move your favourite tile to the top. Choose your bid, then lock it in. Higher bids choose first.'],
+ res:['receipt','Read the auction','Your tile is ready. Paid is the final cost. Continue to your kingdom.'],
+ place:['placement','Build your kingdom','Tap a glowing space. Rotate if needed, then Place. Connect matching resources to grow their bonus.'],
+ sum:['harvest','Count the harvest','Larger connected groups score more. Three woods earn 180 crowns. Highest total after nine rounds wins.'],
  end:['coronation','Your first harvest','You have played a full round. Visit the daily quests, the shop and your arena next.'],
  quests:['compass','Daily quests','Five quests rotate together at midnight UTC. Enable quests before a match and choose one. A completed quest adds Crowns and Royal Gems at the end of the match.'],
  shop:['workshop','The royal shop','Spend Royal Gems on designs. The seal on a tile shows its resource. Choose a biome or rarity to narrow the collection, then equip a design you own.'],
  glory:['coronation','Road to Glory','Every completed match earns Renown. Swipe right along the road to see the next arenas and their thresholds.'],
- home:['knight','Choose your table','Play three bots, find an online match or join friends by room code. Tap your portrait to return to the arena road.']
+ home:['knight','Choose your table','Play bots or invite friends. Your portrait opens your profile; the arena badge opens Road to Glory.']
 };
+const lessonSteps=['bid','res','place','sum'];
+function guideVisual(id){
+  if(id==='bid'||id==='res')return '<div class="lesson-auction">'+[100,50,25,0].map((v,i)=>'<div><b>'+String(i+1)+'</b>'+tileFlat([{t:['f','w','g','m'][i],r:1},{t:['f','w','g','m'][i],r:1}],24)+'<span>'+iconSVG('coin',20)+' '+v+'%</span></div>').join('')+'</div>';
+  if(id==='place'||id==='sum')return '<div class="lesson-example"><svg viewBox="-45 -49 258 100" aria-hidden="true">'+[0,1,2].map(q=>cellSVG({t:'f',r:1},q,0,45)).join('')+'</svg><b>'+iconSVG('crown',27)+' 180</b></div>';
+  if(id==='offer')return '<div class="lesson-journey">'+['auction','placement','coronation'].map((art,i)=>'<span><img src="assets/icons/table/'+art+'.webp" alt=""><b>'+String(i+1)+'</b></span>').join('')+'</div>';
+  return '';
+}
 function guideState(){const pr=prGet();return pr.guide ||= {tips:{}}}
 function closeGuide(run=false){
   if(!guideDialog)return;
@@ -23,7 +30,8 @@ function showGuide(id,continueWith,skip) {
   if(guideDialog)return;
   const [art,title,copy]=guideCopy[id],layer=document.createElement('div');
   layer.id='ruler-guide';
-  layer.innerHTML='<section class="guide-scroll" role="dialog" aria-modal="true" aria-labelledby="guide-title"><img src="assets/icons/table/'+art+'.webp" alt=""><div><h2 id="guide-title">'+title+'</h2><p>'+copy+'</p></div><footer>'+(skip?'<button data-guide-skip>Skip tutorial</button>':'')+'<button class="pri" data-guide-next>'+(id==='offer'?'Play tutorial':'Continue')+'</button></footer></section>';
+  const step=lessonSteps.indexOf(id),visual=guideVisual(id);
+  layer.innerHTML='<section class="guide-scroll '+(visual?'illustrated-guide':'')+'" role="dialog" aria-modal="true" aria-labelledby="guide-title"><div class="guide-crown">'+iconSVG('crown',24)+(step>=0?'<span>'+String(step+1)+' / 4</span>':'')+'</div><img class="guide-emblem" src="assets/icons/table/'+art+'.webp" alt=""><div class="guide-copy"><h2 id="guide-title">'+title+'</h2><p>'+copy+'</p></div>'+visual+'<footer>'+(skip?'<button data-guide-skip>Skip tutorial</button>':'')+'<button class="pri" data-guide-next>'+(id==='offer'?'Play tutorial':'Continue')+'</button></footer></section>';
   const obscured=document.getElementById('app'),focus=document.activeElement;
   guideDialog={layer,focus,continueWith,skip,obscured};document.body.append(layer);obscured.inert=true;
   layer.querySelector('[data-guide-next]').onclick=()=>closeGuide(true);
@@ -69,6 +77,7 @@ const regularRewards=rewardHTML;rewardHTML=function(){return G?.tutorial?'':regu
 A.tutorial=startLesson;
 
 function navigateBack(){
+  if(window.hexAdBusy)return;
   if(document.getElementById("treasure-dialog"))return closeTreasure();
   if(guideDialog){const skip=guideDialog.skip;if(skip){closeGuide();skip()}else closeGuide(true);return}
   if(document.querySelector('details[open]')){document.querySelector('details[open]').open=false;return}
@@ -90,6 +99,7 @@ function navigateBack(){
   }
 }
 document.addEventListener('keydown',e=>{
+  if(window.hexAdBusy)return;
   if(e.isComposing)return;
   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();navigateBack();return}
   if(guideDialog){

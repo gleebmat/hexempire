@@ -14,14 +14,20 @@ const Fortune = (() => {
   const gems=n=>({kind:'gems',n});
   const item=(kind,r,n=1)=>({kind,r,n});
   const spin=[gems(24),item('keys',0),gems(36),item('chests',1),gems(60),item('keys',2),item('chests',0),item('keys',1)];
+  function spinForDay(d){
+    const rng=random('daily-wheel-v2/'+d),out=spin.map(p=>({...p}));
+    out[0]=gems(20+Math.floor(rng()*11));out[2]=gems(32+Math.floor(rng()*17));out[4]=gems(55+Math.floor(rng()*21));
+    out[3]=item('chests',rng()<.25?2:1);out[5]=item('keys',rng()<.2?3:2);
+    for(let i=out.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out;
+  }
   const gifts=[[gems(10)],[gems(15)],[gems(20),item('chests',0)],[gems(25),item('keys',0)],[gems(30),item('chests',1)],[gems(40),item('keys',1)],[gems(55),item('chests',2),item('keys',2)]];
   const contents=[[30,55],[60,95],[110,170],[200,300],[380,580]];
   const resale={keys:[6,12,24,45,85],chests:[10,20,38,70,135]};
   const supplyPrice=(stock,r)=>(stock==='keys'?[45,80,140,240,400]:[85,160,300,540,950])[r];
-  const designPrices=[900,1600,2800,4800,8000];
+  const designPrices=[990,1760,3080,5280,8800];
   function matchGems(score,place,rate=1){
     const i=Math.max(0,Math.min(3,place-1)),bonus=Math.min(300,Math.max(0,score)*.12);
-    return Math.max(1,Math.round(([220,180,150,120][i]+bonus*[1,.85,.7,.6][i])*rate));
+    return Math.max(1,Math.round(([220,180,150,120][i]+bonus*[1,.85,.7,.6][i])*rate*.85));
   }
   const particleDrops=[{chance:.65,min:3,max:5},{chance:.8,min:5,max:8},{chance:.9,min:8,max:12},{chance:1,min:13,max:18},{chance:1,min:24,max:32}];
   function chestLoot(r,roll,serial){
@@ -57,7 +63,25 @@ const Fortune = (() => {
   }
   function giftIndex(t,today){return t.giftDay===today?t.giftIndex:t.giftDay===today-1?((t.giftIndex||0)+1)%7:0}
   function apply(p,c){
+    // Reject damaged/replayed command payloads before touching a saved balance.
+    // This is client robustness; competitive rewards still need trusted validation.
+    const amount=n=>Number.isSafeInteger(n)&&n>=0;
+    const identifier=id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{1,160}$/.test(id)&&!['__proto__','constructor','prototype'].includes(id);
+    if(!p||typeof p!=='object'||!c||typeof c!=='object'||!amount(p.d??0))return null;
+    if(c.kind==='finish'&&(!identifier(c.id)||![c.sc,c.d,c.rp,c.questGems??0,c.questCrowns??0].every(amount)||!Number.isInteger(c.pl)||c.pl<1||c.pl>4||!Array.isArray(c.thresholds)||!c.thresholds.length||c.thresholds.some((n,i)=>!amount(n)||(i>0&&n<=c.thresholds[i-1]))||c.daily&&!amount(c.daily.day)))return null;
+    if(['cupMatch','cupPrize'].includes(c.kind)&&(!Array.isArray(c.prizes)||c.prizes.some(v=>!v||!amount(v.n)||!['gems','particles','keys','chests'].includes(v.kind)||['keys','chests'].includes(v.kind)&&(!Number.isInteger(v.r)||!rarities[v.r]))))return null;
     const t=treasury(p),d=c.day;
+    if(c.kind==='adChest'){
+      if(typeof c.id!=='string'||!/^[a-zA-Z0-9-]{8,100}$/.test(c.id)||!Number.isSafeInteger(d)||!Number.isSafeInteger(c.at)||day(c.at)!==d)return null;
+      const ads=t.ads||={receipts:{}};ads.receipts||={};
+      if(ads.receipts[c.id])return {existing:true,prizes:[]};
+      if(d<(ads.day||0)||c.at<(ads.lastAt||0)+180000)return null;
+      const count=ads.day===d?(ads.count||0):0;if(count>=3)return null;
+      const prizes=[item('chests',0),item('keys',0)];credit(p,prizes);
+      ads.day=d;ads.count=count+1;ads.lastAt=c.at;ads.receipts[c.id]=true;
+      const ids=Object.keys(ads.receipts);for(const id of ids.slice(0,-20))delete ads.receipts[id];
+      return {prizes};
+    }
     if(c.kind==='particleSpin'){
       if(!Number.isSafeInteger(d)||!Number.isFinite(c.roll)||c.roll<0||c.roll>=1||
         c.expected!==(t.particleSerial||0)||(t.particles||0)<10||d!==day(treasureTime()))return null;
@@ -77,7 +101,7 @@ const Fortune = (() => {
       if(!Number.isSafeInteger(d)||!Number.isFinite(c.roll)||c.roll<0||c.roll>=1)return null;
       if(c.kind==='spin'){
         if(t.spinDay>=d)return null;
-        t.spinDay=d;t.spinIndex=Math.floor(c.roll*spin.length);const prizes=[spin[t.spinIndex]];credit(p,prizes);return {prizes,index:t.spinIndex};
+        const pool=spinForDay(d);t.spinDay=d;t.spinIndex=Math.floor(c.roll*pool.length);const prizes=[pool[t.spinIndex]];t.spinPrize=prizes[0];credit(p,prizes);return {prizes,index:t.spinIndex};
       }
       if(t.giftDay>=d)return null;
       const index=giftIndex(t,d);t.giftDay=d;t.giftIndex=index;credit(p,gifts[index]);return {prizes:gifts[index],index};
@@ -102,10 +126,10 @@ const Fortune = (() => {
       p.d-=price;t.serial=(t.serial||0)+1;const prizes=[item(c.stock,c.r)];credit(p,prizes);return {prizes};
     }
     if(c.kind==='purchase'){
-      if(typeof c.id!=='string'||!Number.isSafeInteger(c.price)||c.price<0)return null;
+      if(!identifier(c.id)||!Number.isSafeInteger(c.price)||c.price<0)return null;
       const owned=c.avatar?(p.o||={}):((p.cosmetics||={}).owned||={});
-      if(owned[c.id]||p.d<c.price)return null;
-      p.d-=c.price;owned[c.id]=1;return {id:c.id};
+      if(owned[c.id]||(p.d??0)<c.price)return null;
+      p.d=(p.d??0)-c.price;owned[c.id]=1;return {id:c.id};
     }
     if(c.kind==='cupPrize'){
       if(t.badges[c.id])return null;
@@ -119,7 +143,7 @@ const Fortune = (() => {
         if(daily[c.daily.day])return {practice:true,reward:{d:0,rp:0,sc:c.sc,pl:c.pl,practice:true,drops:[]}};
         daily[c.daily.day]={score:c.sc,place:c.pl,id:c.id};
       }
-      const drops=loot(c.id+'/'+c.owner),previous=p.t||0,reward={d:c.d+c.questGems,rp:c.rp,pl:c.pl,t0:previous,sc:c.sc,real:c.real,questGems:c.questGems,questCrowns:c.questCrowns,drops};
+      const drops=loot(c.id+'/'+c.owner),previous=p.t||0,reward={d:c.d+(c.questGems??0),rp:c.rp,pl:c.pl,t0:previous,sc:c.sc,real:!!c.real,questGems:c.questGems??0,questCrowns:c.questCrowns??0,drops};
       p.d=(p.d||0)+reward.d;p.rp=Math.max(c.thresholds[previous]||0,p.rp||0)+c.rp;
       while(c.thresholds[(p.t||0)+1]!=null&&p.rp>=c.thresholds[(p.t||0)+1])p.t=(p.t||0)+1;
       reward.t1=p.t||0;reward.up=reward.t1>previous;credit(p,drops);receipts[c.id]=reward;
@@ -143,6 +167,6 @@ const Fortune = (() => {
     const d=day(t),i=((d*7)%30+30)%30,row=Math.floor(i/5),col=i%5;
     return {day:d,id:i,name:scenarios[row][col],resource:resources[col],purse:purses[row],target:targets[row],bounty:bounties[row],rivals:rivals[row],seed:'royal-deal-v1/'+d};
   }
-  return {dayMs,day,rarities,random,gems,item,spin,gifts,contents,resale,supplyPrice,designPrices,matchGems,particleDrops,chestLoot,treasury,credit,loot,giftIndex,apply,deal};
+  return {dayMs,day,rarities,random,gems,item,spin,spinForDay,gifts,contents,resale,supplyPrice,designPrices,matchGems,particleDrops,chestLoot,treasury,credit,loot,giftIndex,apply,deal};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Fortune;

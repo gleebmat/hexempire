@@ -62,14 +62,21 @@ function surfaceId(type, player) {
 }
 function kingdomArt(x,y,size,player) {
   const item = DESIGNS.get(player.me ? wearing.castle : player.skins?.castle);
-  const keep = slotAccepts(item,'castle') ? item : null;
-  if (keep?.biome) {
-    const field=DESIGNS.get([keep.biome,keep.rarity,'p'].join('-'));
-    const w=size*2, h=w*288/224;
-    return terrainPolygon(x,y,size,designPattern(field))+
-      '<image data-keep="'+keep.id+'" href="'+keep.art+'" x="'+(x-size)+'" y="'+(y+size-h)+'" width="'+w+'" height="'+h+'" pointer-events="none"/>';
-  }
-  return '<polygon points="'+hx(x,y,size-.6)+'" fill="#958260" stroke="#1d211b" stroke-width="1.4"/>'+castleArt(x,y,size,keep?.art || BASE_CASTLE);
+  const keep = slotAccepts(item,'castle') ? item : DESIGNS.get('kingdom-0');
+  const field=keep.biome?DESIGNS.get([keep.biome,keep.rarity,'p'].join('-')):null;
+  const ground=terrainPolygon(x,y,size,field?designPattern(field):'base-p');
+  const layout=SKIN_LAYOUTS[keep.id]||{width:224,height:288,box:[0,0,224,288]},box=layout.box;
+  // Register visible artwork, not its transparent canvas. All keeps share the
+  // same footprint, including legacy assets with different source dimensions.
+  const width=Math.sqrt(3)*(size-.6),height=width*(box[3]-box[1])/(box[2]-box[0]);
+  const foot=y+size*(/^kingdom-[012]$/.test(keep.id)?.98:.82);
+  return ground+'<svg data-keep="'+keep.id+'" x="'+(x-width/2)+'" y="'+(foot-height)+'" width="'+width+'" height="'+height+'" viewBox="'+[box[0],box[1],box[2]-box[0],box[3]-box[1]].join(' ')+'" overflow="visible" pointer-events="none"><image href="'+keep.art+'" width="'+layout.width+'" height="'+layout.height+'"/></svg>';
+}
+function designPreview(item){
+  if(item.kind==='avatars')return '<img src="'+item.art+'" alt="">';
+  const kingdom=item.kind==='kingdoms',s=48;
+  const art=kingdom?kingdomArt(0,0,s,{me:false,skins:{castle:item.id}}):terrainPolygon(0,0,s,designPattern(item));
+  return '<svg class="design-preview '+(kingdom?'keep-preview':'hex-preview')+'" viewBox="-44 '+(kingdom?'-76 88 126':'-50 88 100')+'" aria-hidden="true">'+art+'</svg>';
 }
 function terrainPolygon(x,y,size,id) {
   const r=size-.6;

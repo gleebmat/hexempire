@@ -38,9 +38,31 @@
 .chest-odds span{display:flex;align-items:center;gap:4px}.supply-tier .chest-odds{background:#15251fe8;border-radius:5px;padding:7px}.supply-tier .chest-odds span:last-child{color:#c3fff0}
 #treasure-dialog .reveal-scroll>h2{padding-inline:28px;overflow-wrap:anywhere}
 @keyframes lantern-glow{0%,100%{opacity:.62;filter:brightness(.85)}50%{opacity:1;filter:brightness(1.35)}}
+.guide-scroll{position:relative;border:3px double #d5b477;border-radius:30px 8px;box-shadow:inset 0 0 0 5px #b99b594d,0 20px 70px #07130fe6;background:radial-gradient(ellipse at top,#fff4d7,#e4c792 85%);width:min(620px,94vw);gap:12px 15px;animation:guide-unfurl .38s ease-out}
+.guide-crown{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;color:#72502c;font-size:16px;border-bottom:1px solid #96734066;padding-bottom:8px}
+.guide-scroll .guide-emblem{width:70px;height:76px;object-fit:contain}.guide-scroll .guide-copy{min-width:0}
+.lesson-auction,.lesson-example,.lesson-journey{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 8px;background:#856d3c14;border-block:1px solid #a68b5a55}
+.lesson-auction>div{display:grid;justify-items:center;gap:6px;min-width:0;flex:1}.lesson-auction .tf{width:100%;height:65px}.lesson-auction b{display:grid;place-items:center;border:1px solid #a77c40;border-radius:50%;width:25px;height:25px;background:#775032;color:#fff1c9}.lesson-auction span{display:flex;align-items:center;gap:2px;font-size:16px;white-space:nowrap}
+.lesson-example>svg{width:min(70%,310px);height:auto}.lesson-example>b{display:flex;align-items:center;gap:4px;font-size:26px;white-space:nowrap}.lesson-journey>span{display:grid;place-items:center;gap:4px;flex:1}.lesson-journey img{width:80px;height:80px;object-fit:contain}.lesson-journey b{font-size:17px;color:#805d32}
+.guide-scroll footer{justify-content:center;flex-wrap:wrap}.guide-scroll footer button{flex:1;min-width:120px;white-space:normal}
+@keyframes guide-unfurl{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:420px){.guide-scroll{padding:15px;grid-template-columns:48px minmax(0,1fr);gap:10px}.guide-scroll .guide-emblem{width:48px;height:58px}.guide-scroll p{font-size:16px}.lesson-auction{gap:4px;padding:9px 0}.lesson-auction .tf{height:45px}.lesson-example>b{font-size:21px}.lesson-journey img{width:65px;height:65px}}
+@media(max-width:480px){:root[data-ui] #mv .mtop .royal-wallet{display:grid;grid-template-columns:minmax(64px,1.6fr) repeat(6,minmax(0,1fr));width:100%;min-width:0;gap:1px;padding:5px}.royal-wallet>span{min-width:0;gap:2px}.royal-wallet img,.royal-wallet .ico{width:17px;height:21px}.royal-wallet b{font-size:13px}}
+@media(max-height:450px){.illustrated-guide{width:min(730px,96vw);grid-template-columns:42px minmax(0,1fr) minmax(180px,.8fr);padding:12px 18px;gap:8px 12px}.guide-crown{padding:0;border:0}.illustrated-guide .guide-emblem{width:42px;height:54px}.illustrated-guide :is(.lesson-auction,.lesson-example,.lesson-journey){grid-column:3;grid-row:2;padding:4px}.lesson-journey img{width:50px;height:50px}.lesson-auction .tf{height:40px}.guide-scroll h2{font-size:23px}.guide-scroll p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.guide-scroll{animation:none}}
 @media(prefers-reduced-motion:reduce){.wheel-lights i{animation:none}}
 .particle-page .wheel-prize .prize-mark{width:clamp(26px,5vw,56px);aspect-ratio:1;padding:2px;background:#142327a6}
 .particle-page .wheel-prize img,.particle-prizes img{width:100%;height:100%;object-fit:contain}
+.design-preview{display:block;width:100%;height:100%;overflow:visible}
+.advert-break{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#10211ed9;color:#ffe3a4;font:24px Georgia,serif;pointer-events:all}
+.advert-break[hidden]{display:none}
+.ad-chest-button{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto;max-width:100%;white-space:normal}
+.ad-chest-button img{width:36px;height:36px;object-fit:contain}
+.particle-page .wheel-prize .design-preview{width:clamp(35px,5vw,68px);height:clamp(40px,6vw,78px);max-width:none;flex:none}
+.particle-prizes .design-preview{width:36px;height:40px;flex:none}
+.particle-page .wheel-prize .prize-mark:has(.design-preview){background:none;border-radius:0}
+.reward-jewel .design-preview{width:94px;height:108px}
+:root[data-ui] .collection :is(.item-art,.detail-art):has(.design-preview){clip-path:none;background:none;overflow:visible;padding:0}
 .particle-prizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:0;list-style:none;color:#fff0cd;text-align:start}
 .particle-prizes li{display:flex;align-items:center;gap:6px;background:#202c26;border:1px solid #8e805c;padding:3px 6px;font-size:14px;line-height:1.2}
 .particle-prizes img,.particle-prizes .empty-sector{width:32px;height:32px;flex:none;object-fit:contain;text-align:center}

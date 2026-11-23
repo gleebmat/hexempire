@@ -53,9 +53,9 @@ async function cupDatabase(action,fields={}){
     if(!saved)try{await dest.set({at:cupStamp,card})}catch(error){if((await dest.once('value')).val()?.card!==card)throw error}
     raw=await read();cup=value();
   }
-  await claimCupAwards(owner,cup);
+  const awardsPending=await claimCupAwards(owner,cup);
   const submitted=raw.votes?.['m'+round?.match]?.[uid];
-  return {...cup,joined:!!raw.players?.[uid],waitingSeat:!!table?.ready[uid]&&!table.result&&!submitted,canSeat:cup.stage==='playing'&&!!table&&!table.result&&!submitted&&(table.active.includes(uid)||time<=round.opens+90000),assigned,confirmed:!!cup.rounds[fields.heat-1]?.tables.find(t=>t.seats.includes(uid))?.result};
+  return {...cup,awardsPending,joined:!!raw.players?.[uid],waitingSeat:!!table?.ready[uid]&&!table.result&&!submitted,canSeat:cup.stage==='playing'&&!!table&&!table.result&&!submitted&&(table.active.includes(uid)||time<=round.opens+90000),assigned,confirmed:!!cup.rounds[fields.heat-1]?.tables.find(t=>t.seats.includes(uid))?.result};
 }
 function earnedMedal(cup,uid){
   const mine=cup.rows.find(p=>p.uid===uid);
@@ -64,7 +64,8 @@ function earnedMedal(cup,uid){
   return {rank,r};
 }
 async function claimCupAwards(owner,cup){
-  const mine=cup.rows.find(p=>p.uid===owner.uid);if(!mine)return;
+  const mine=cup.rows.find(p=>p.uid===owner.uid);if(!mine)return false;
+  let pending=false;
   for(const round of cup.rounds){
     const table=round.tables.find(t=>t.seats.includes(owner.uid));
     const score=table?.result?.scores[table.seats.indexOf(owner.uid)];
@@ -73,13 +74,16 @@ async function claimCupAwards(owner,cup){
     if(owner.pr?.treasury?.cupAwards?.[id])continue;
     // The regular match receipt includes all four competitors, including Master bots.
     const receipt=owner.pr?.results?.[['cup',cup.start,round.match,table.tid].join('-')];
-    if(!receipt)continue;
+    // A regular match payout may still be waiting for the connection to return.
+    // Do not close this event's recovery journal until that receipt has arrived.
+    if(!receipt||!Number.isInteger(receipt.pl)||receipt.pl<1||receipt.pl>4){pending=true;continue}
     const tier=[3,2,1,1][receipt.pl-1];
-    await accountCommand(owner,{kind:'cupMatch',id,prizes:[Fortune.gems(receipt.d),Fortune.item('keys',tier),Fortune.item('chests',tier)]});
+    await accountCommand(owner,{kind:'cupMatch',id,prizes:[Fortune.gems(Fortune.matchGems(score,receipt.pl,1)),Fortune.item('keys',tier),Fortune.item('chests',tier)]});
   }
-  const medal=earnedMedal(cup,owner.uid);if(!medal||owner.pr?.treasury?.badges?.[cup.start])return;
+  const medal=earnedMedal(cup,owner.uid);if(!medal||owner.pr?.treasury?.badges?.[cup.start])return pending;
   const {r,rank}=medal;
   await accountCommand(owner,{kind:'cupPrize',id:cup.start,r,rank,prizes:[Fortune.gems([75,125,200,320,500][r]),Fortune.item('keys',r),Fortune.item('chests',r)]});
+  return pending;
 }
 async function recoverCupAwards(owner){
   if(!owner?.uid||!FB)return;
@@ -88,7 +92,7 @@ async function recoverCupAwards(owner){
     if(acc!==owner)return;
     if(entries[stamp]==='settled'||treasureTime()<Number(stamp)+600000)continue;
     const v=await cupDatabase('status',{start:Number(stamp)});
-    if(v.stage==='finished'&&acc===owner){
+    if(v.stage==='finished'&&!v.awardsPending&&acc===owner){
       await FB.db.ref('users/'+owner.uid+'/pr/cupEntries/'+stamp).set('settled');
       if(owner.pr?.cupEntries)owner.pr.cupEntries[stamp]='settled';
     }

@@ -1,13 +1,26 @@
 /* The draw is reconstructed from immutable, server-timestamped entries and scorecards.
    All participants therefore see the same tables, including after a reconnect. */
 const WeeklyCup = (() => {
-  const minute=60000, week=7*86400000, firstSaturday=208800000;
+  const minute=60000, day=86400000, week=7*day, zone='Europe/Vienna';
+  const rules=typeof Fortune!=='undefined'?Fortune:require('./fortune-rules.js');
+  const localDate=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'});
+  const localClock=new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
   const checkIn=90000, matchLimit=25*minute;
+  const parts=(format,time)=>Object.fromEntries(format.formatToParts(time).filter(p=>p.type!=='literal').map(p=>[p.type,Number(p.value)]));
+  function onDate(time,offset=0){
+    const p=parts(localDate,time),date=new Date(Date.UTC(p.year,p.month-1,p.day+offset));
+    const wall=Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate(),20);
+    let utc=wall;
+    // Convert 20:00 local wall time to UTC. This hour is never ambiguous at DST changes.
+    for(let i=0;i<2;i++){const c=parts(localClock,utc);utc+=wall-Date.UTC(c.year,c.month-1,c.day,c.hour,c.minute)}
+    return utc;
+  }
+  const nextStart=start=>onDate(start,1),previousStart=start=>onDate(start,-1);
   function startAt(time){
-    return firstSaturday+Math.floor((time+15*minute-firstSaturday)/week)*week;
+    const today=onDate(time);return time<today-15*minute?previousStart(today):today;
   }
   function draw(ids,start,match,history){
-    const rng=Fortune.random('cup/draw/'+start+'/'+match),pool=[...ids].sort(),tables=[];
+    const rng=rules.random('cup/draw/'+start+'/'+match),pool=[...ids].sort(),tables=[];
     for(let i=pool.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
     while(pool.length){
       const seats=[pool.pop()];
@@ -56,8 +69,8 @@ const WeeklyCup = (() => {
     }
     rows.sort((a,b)=>b.crowns-a.crowns||b.games-a.games||(a.uid<b.uid?-1:1));
     rows.forEach((p,i)=>{p.rank=i&&rows[i-1].crowns===p.crowns?rows[i-1].rank:i+1});
-    return {start,stage,rounds,heat:rounds.length,rows,entrants:ids.length,prizeSlots:Math.min(ids.length,Math.max(ids.length<4?1:3,Math.ceil(ids.length/10))),next:stage==='finished'?start+week:stage==='registration'?start+10*minute:rounds.at(-1)?.closes||start-15*minute};
+    return {start,stage,rounds,heat:rounds.length,rows,entrants:ids.length,prizeSlots:Math.min(ids.length,Math.max(ids.length<4?1:3,Math.ceil(ids.length/10))),next:stage==='finished'?nextStart(start):stage==='registration'?start+10*minute:rounds.at(-1)?.closes||start-15*minute};
   }
-  return {minute,week,startAt,project};
+  return {minute,day,week,zone,onDate,nextStart,previousStart,startAt,project};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=WeeklyCup;

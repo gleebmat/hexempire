@@ -1,1 +1,9 @@
-{"appId":"com.hexdomino.game","appName":"Hexdomino","webDir":"www","backgroundColor":"#13161c","server":{"androidScheme":"https"}}
+{
+  "appId": "com.hexdomino.game",
+  "appName": "HexEmpire",
+  "webDir": "www",
+  "backgroundColor": "#132820",
+  "server": {
+    "androidScheme": "https"
+  }
+}

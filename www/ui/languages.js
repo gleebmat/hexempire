@@ -219,11 +219,11 @@ function gameText(value){
   let translated=direct(text);
   if(!translated && objectives.has(text)){
     const q=objectives.get(text);
-    translated=direct('objective.'+q.type).replace('{n}',q.target).replace('{r}',direct(q.resource?RS[q.resource].n:'Matching resource'));
+    translated=(direct('objective.'+q.type)||text).replace('{n}',q.target).replace('{r}',direct(q.resource?RS[q.resource].n:'Matching resource')||(q.resource?RS[q.resource].n:'Matching resource'));
   }
   if(!translated && questTitles.has(text)){
-    const q=questTitles.get(text),key=q.resource?RS[q.resource].n:({border:'Kingdom',workshops:'Workshop',score:'Gold',trades:'Quests',resources:'Your realm',group:'Matching resource',diversity:'Your realm'}[q.type]);
-    translated=direct(key)+' · '+q.target;
+    const q=questTitles.get(text),key=q.resource?RS[q.resource].n:({border:'Kingdom',workshops:'Workshop',workshopTrades:'Workshop',workshopChain:'Workshop',forgeGroup:'Workshop',linkedTrades:'Quests',score:'Gold',trades:'Quests',resources:'Your realm',group:'Matching resource',diversity:'Your realm'}[q.type]||'Quests');
+    translated=(direct(key)||key)+' · '+q.target;
   }
   if(!translated){
     const timed=text.match(/^New pool in (\d+)h (\d+)m$/i),numbered=text.match(/^(Round|Portrait) (\d+)$/i),buy=text.match(/^Buy · (\d+) Gems$/i),prefix=text.match(/^([‹✓]\s*)(.+)$/),quality=text.split(' · ');
