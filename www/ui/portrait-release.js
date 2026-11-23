@@ -22,3 +22,8 @@ if(window.Capacitor?.isNativePlatform?.()){
  // Google OAuth cannot run in an embedded WebView. Email and guest access remain.
  const nativeAuth=authScreen;authScreen=function(...args){nativeAuth(...args);app.querySelectorAll('.google-signin,[data-a="linkgoogle"]').forEach(el=>el.remove())};
 }
+const accountSettings=settingsScreen;
+settingsScreen=function(...args){accountSettings(...args);if(acc?.uid&&!portalBuild){const pane=app.querySelector('.pn')||app.firstElementChild;if(pane)pane.insertAdjacentHTML('beforeend','<a class="account-delete-link" href="account-deletion.html" target="_blank" rel="noopener">Request account deletion</a>')}};
+// Fullscreen keeps the portrait host rather than stretching the inner game.
+const portraitFullscreen=A.full;
+A.full=()=>{if(window.parent!==window){try{const doc=window.parent.document;if(doc.fullscreenElement)return doc.exitFullscreen?.();return doc.documentElement.requestFullscreen?.().catch(()=>{})}catch{}}return portraitFullscreen()};

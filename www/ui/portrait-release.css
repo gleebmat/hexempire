@@ -45,3 +45,6 @@
 @media(max-height:480px){:root[data-ui] #app .realm-road{max-height:96dvh;overflow:auto;display:block}:root[data-ui] #app .realm-road>footer{padding:12px 0;position:static}:root[data-ui] #app .road-track{min-height:210px;height:210px}}
 .native-android body{box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 .native-android #app{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+@media(max-height:600px) and (orientation:landscape){:root[data-ui] #app #gv .tr.rs:not(.rsh){min-height:46px;height:auto;flex-shrink:0}:root[data-ui] #app #gv .tr.rs .who{min-height:34px}}
+.account-delete-link{display:block;margin:16px 0;text-align:center;color:#ffdca2!important;text-decoration:underline;font-size:16px}
+@media(max-height:600px) and (orientation:landscape){:root[data-ui] #app #gv .tr.rs .who{min-height:0;height:40px;max-height:40px;display:flex;flex-direction:row;align-items:center}:root[data-ui] #app #gv .tr.rs .who .av{width:28px;height:28px;flex:none}}
