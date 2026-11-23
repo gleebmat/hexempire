@@ -29,3 +29,5 @@ The seven biome collections, isolated castle sprites, painted auction and worksh
 The five matched treasury chests, open chests, antique keys, tournament insignia, illustrated festival cards, merchant arcade and coronation hall were painted for Hexdomino using image generation. The wheel, chest effects and interactive medieval controls are implemented in the game.
 
 The Particle Wheel card (`assets/ui/treasury/particles.webp`) was created with the built-in image-generation tool. Its prompt is recorded in [Particle card prompt](assets/concepts/PARTICLE-CARD-PROMPT.md). Its solid wheel rims, lantern lights and arena portrait frames are implemented in CSS and SVG.
+
+The five treasury keys were individually reconstructed with the built-in image-generation tool to remove neighbouring sprites and clipped edges. The transparent outputs were converted to WebP without cropping. [Key artwork record](assets/concepts/KEY-ART.md).

@@ -59,7 +59,7 @@ function saveProfilePreferences(){
   const key='hx-pref-'+id+'-'+Date.now().toString(36)+'-'+crypto.getRandomValues(new Uint32Array(1))[0].toString(36);
   S.set(key,changes);return flushPreferences(owner,id);
 };
-addEventListener('storage',e=>{if(e.key==='hxg'&&acc&&!acc.uid&&e.newValue){mergeLocalProfile(acc,JSON.parse(e.newValue));if(scr==='cards'&&!guideDialog)cardsScreen(1);if(scr==='inventory'&&!$('#treasure-dialog'))inventoryScreen()}});
+addEventListener('storage',e=>{if(e.key==='hxg'&&acc&&!acc.uid&&e.newValue){let p;try{p=JSON.parse(e.newValue)}catch{return}if(!p||typeof p!=='object'||Array.isArray(p))return;mergeLocalProfile(acc,p);if(scr==='cards'&&!guideDialog)cardsScreen(1);if(scr==='inventory'&&!$('#treasure-dialog'))inventoryScreen()}});
 
 A.cosmeticbuy=async()=>{const x=selectedItem(),owner=acc;if(!x||itemOwned(x))return;const button=app.querySelector('[data-a=cosmeticbuy]');if(button)button.disabled=true;try{const r=await accountCommand(owner,{kind:'purchase',id:x.id,avatar:x.kind==='avatars',price:x.price});if(acc!==owner||scr!=='shop')return;if(r){sfx('bonus');equipItem(x)}else shopScreen()}catch{if(button?.isConnected)button.disabled=false;treasureMessage('Purchase unavailable','Please try again.')}};
 function prizeMark(p){
@@ -82,7 +82,7 @@ function badgeList(badges){
 }
 function inventoryScreen(){
   if(!acc)return;stop();scr='inventory';const p=prGet(),t=Fortune.treasury(p);
-  app.innerHTML='<section class="festival-page treasury-page">'+screenHead('Inventory')+'<div class="vault-heading">'+iconSVG('doubloon',38)+'<b>'+p.d+'</b><span>Royal Gems</span></div><div class="vault-grid">'+Fortune.rarities.map((_,r)=>'<article class="relic-card '+Fortune.rarities[r]+'"><header>'+rarityTitle(r)+'</header><button class="vault-art '+(t.chests[r]?'':'unowned')+'" data-chest="'+r+'"><img src="'+treasureArt('chest',r)+'" alt="'+rarityTitle(r)+'"><b>×'+(t.chests[r]||0)+'</b></button><button class="vault-key '+(t.keys[r]?'':'unowned')+'" data-key="'+r+'"><img src="'+treasureArt('key',r)+'" alt=""><span>Keys</span><b>×'+(t.keys[r]||0)+'</b></button></article>').join('')+'</div><button class="particle-entry" data-a="particles">'+particleMark(t.particles||0)+' <span>Particle wheel</span></button><section class="insignia-shelf"><h2>Tournament insignia</h2>'+badgeList(t.badges)+'</section></section>';
+  app.innerHTML='<section class="festival-page treasury-page">'+screenHead('Inventory')+'<button class="vault-shop-link pri" data-a="shop">'+iconSVG('chest',22)+' <span>Shop</span></button><div class="vault-heading">'+iconSVG('doubloon',38)+'<b>'+p.d+'</b><span>Royal Gems</span></div><div class="vault-grid">'+Fortune.rarities.map((_,r)=>'<article class="relic-card '+Fortune.rarities[r]+'"><header>'+rarityTitle(r)+'</header><button class="vault-art '+(t.chests[r]?'':'unowned')+'" data-chest="'+r+'"><img src="'+treasureArt('chest',r)+'" alt="'+rarityTitle(r)+'"><b>×'+(t.chests[r]||0)+'</b></button><button class="vault-key '+(t.keys[r]?'':'unowned')+'" data-key="'+r+'"><img src="'+treasureArt('key',r)+'" alt=""><span>Keys</span><b>×'+(t.keys[r]||0)+'</b></button></article>').join('')+'</div><button class="particle-entry" data-a="particles">'+particleMark(t.particles||0)+' <span>Particle wheel</span></button><section class="insignia-shelf"><h2>Tournament insignia</h2>'+badgeList(t.badges)+'</section></section>';
 }
 A.inventory=inventoryScreen;
 function closeTreasure(){
@@ -108,6 +108,13 @@ function chestOdds(r){
   return '<div class="chest-odds"><span>'+iconSVG('doubloon',18)+' '+lo+'–'+hi+' · 100%</span><span>'+iconSVG('particles',18)+' '+drop.min+'–'+drop.max+' · '+Math.round(drop.chance*100)+'%</span></div>';
 }
 function wheelLights(){return '<div class="wheel-lights" aria-hidden="true">'+Array.from({length:24},(_,i)=>'<i style="--lamp:'+i+'"></i>').join('')+'</div>'}
+const wheelPoses={};
+function wheelPose(screen,day,index){const p=wheelPoses[screen];return p?.day===day&&p.index===index?p.angle:-index*45}
+function wheelMotion(from,index){
+  const turns=4+Math.floor(freshRoll()*4),offset=(freshRoll()-.5)*26;
+  const target=-index*45+offset,delta=((target-from)%360+360)%360;
+  return {end:from+turns*360+delta,duration:2900+Math.floor(freshRoll()*1000)};
+}
 function refreshTreasury(){if(scr==='inventory')inventoryScreen();else if(scr==='cards')cardsScreen(1);else if(scr==='gifts')giftScreen();else if(scr==='spin')spinScreen();else if(scr==='supplies')supplyShop();else if(scr==='particles')particleScreen()}
 function revealChest(r,reward){
   const name=Fortune.rarities[r];const kinds=['dust','leaf','wave','rune','ray'];
@@ -141,10 +148,11 @@ function showReward(source,reward){
 async function spinToPrize(result,screen='spin'){
   const wheel=app.querySelector('.fortune-wheel');if(!wheel)return;
   app.querySelector('[data-a=takeSpin],[data-a=spendParticles]').disabled=true;
-  const from=parseFloat(wheel.style.getPropertyValue('--end'))||0,end=360*5-result.index*45,moving=!reducedMotion(),pointer=app.querySelector('.fortune-machine .pointer');
+  const from=parseFloat(wheel.style.getPropertyValue('--end'))||0,{end,duration}=wheelMotion(from,result.index),moving=!reducedMotion(),pointer=app.querySelector('.fortune-machine .pointer');
+  wheelPoses[screen]={day:Fortune.day(treasureTime()),index:result.index,angle:((end%360)+360)%360};
   if(moving){
     wheel.parentElement.classList.add('spinning');
-    const turn=wheel.animate([{transform:'rotate('+from+'deg)'},{transform:'rotate('+end+'deg)'}],{duration:2650,easing:'cubic-bezier(.19,.57,.17,1)',fill:'forwards'});
+    const turn=wheel.animate([{transform:'rotate('+from+'deg)'},{transform:'rotate('+end+'deg)'}],{duration,easing:'cubic-bezier(.14,.6,.12,1)',fill:'forwards'});
     let sector=0,frame=0,tap;
     function follow(){
       if(!wheel.isConnected||scr!==screen){turn.cancel();return}
@@ -156,7 +164,7 @@ async function spinToPrize(result,screen='spin'){
     }
     frame=requestAnimationFrame(follow);await turn.finished.catch(()=>{});cancelAnimationFrame(frame);
     if(!wheel.isConnected||scr!==screen)return;
-    wheel.children[result.index].classList.add('winning-sector');await new Promise(done=>setTimeout(done,320));
+    wheel.children[result.index].classList.add('winning-sector');await new Promise(done=>setTimeout(done,750));
   }
   if(!wheel.isConnected||scr!==screen)return;
   if(screen==='particles'){particleScreen();showParticleResult(result)}else{spinScreen();showReward('spin',result)}
@@ -167,7 +175,7 @@ function giftScreen(){
 }
 function spinScreen(){
   scr='spin';const t=Fortune.treasury(prGet()),today=Fortune.day(treasureTime()),used=t.spinDay===today;
-  app.innerHTML='<section class="festival-page wheel-page">'+screenHead('Daily spin')+'<div class="wheel-court"><div class="fortune-machine">'+wheelLights()+'<i class="pointer"></i><div class="fortune-wheel" style="--end:'+(used?-t.spinIndex*45:0)+'deg">'+Fortune.spin.map((p,i)=>'<div class="wheel-prize" style="--slot:'+i+'">'+prizeMark(p)+'</div>').join('')+'<b class="wheel-hub">'+iconSVG('crown',38)+'</b></div></div><div class="wheel-copy"><h2>Wheel of Fortune</h2><p>One free spin each UTC day. Every sector has an equal chance.</p><button class="pri" data-a="takeSpin" '+(used?'disabled':'')+'>'+(used?'Collected today':'Spin the wheel')+'</button>'+(used?'<div class="wheel-result">'+prizeMark(Fortune.spin[t.spinIndex])+'</div>':'')+'</div></div></section>';
+  app.innerHTML='<section class="festival-page wheel-page">'+screenHead('Daily spin')+'<div class="wheel-court"><div class="fortune-machine">'+wheelLights()+'<i class="pointer"></i><div class="fortune-wheel" style="--end:'+wheelPose('spin',today,used?t.spinIndex:0)+'deg">'+Fortune.spinForDay(today).map((p,i)=>'<div class="wheel-prize" style="--slot:'+i+'">'+prizeMark(p)+'</div>').join('')+'<b class="wheel-hub">'+iconSVG('crown',38)+'</b></div></div><div class="wheel-copy"><h2>Wheel of Fortune</h2><p>One free spin each UTC day. Every sector has an equal chance.</p><button class="pri" data-a="takeSpin" '+(used?'disabled':'')+'>'+(used?'Collected today':'Spin the wheel')+'</button>'+(used?'<div class="wheel-result">'+prizeMark(t.spinPrize||Fortune.spin[t.spinIndex])+'</div>':'')+'</div></div></section>';
 }
 let fortuneBusy=false;
 async function playerReward(cmd,after){
@@ -232,7 +240,7 @@ cardsScreen=function(ns){
   if(!ns&&acc.uid)recoverCupAwards(acc).catch(()=>{});
   if(!ns){const owner=acc,prefix=safeReceiptKey(owner)+'-';for(const k of Object.keys(localStorage))if(k.startsWith(prefix)){const cmd=S.get(k);if(cmd?.kind==='finish')finishReceipt(owner,cmd,null).catch(()=>{})}}
 };
-setInterval(()=>{if(!acc||$('#treasure-dialog')||guideDialog)return;const today=Fortune.day(treasureTime());if(document.body.dataset.festivalDay!=today){document.body.dataset.festivalDay=today;if(scr==='gifts')giftScreen();if(scr==='spin')spinScreen();if(scr==='particles'&&!fortuneBusy)particleScreen();if(scr==='deal')dealScreen();if(scr==='cards')cardsScreen(1)}},15000);
+setInterval(()=>{if(!acc||G||fortuneBusy||window.hexAdBusy||$('#treasure-dialog')||guideDialog)return;const today=Fortune.day(treasureTime());if(document.body.dataset.festivalDay!=today){document.body.dataset.festivalDay=today;if(scr==='gifts')giftScreen();if(scr==='spin')spinScreen();if(scr==='particles')particleScreen();if(scr==='deal')dealScreen();if(scr==='cards')cardsScreen(1)}},15000);
 
 const signOutOfCourt=A.lo;
 A.lo=()=>{if(acc&&!acc.uid){const id=guestIdentity(acc);clearJournals(preferenceKeys(id));clearJournals(Object.keys(localStorage).filter(k=>k.startsWith(safeReceiptKey(acc)+'-')));localStorage.removeItem('hxGuestKey')}return signOutOfCourt()};

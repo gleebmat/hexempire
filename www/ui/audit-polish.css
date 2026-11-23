@@ -1,0 +1,60 @@
+/* Keep long names, large balances and narrow browsers within their layout. */
+:root[data-ui] #app #mv{width:100%;max-width:100%;min-width:0}
+:root[data-ui] #app #mv>*{min-width:0;max-width:100%;box-sizing:border-box}
+:root[data-ui] #app #mv .mcard{min-height:0}
+:root[data-ui] #app #mv .mtop{flex-wrap:wrap;min-width:0;gap:8px}
+:root[data-ui] #app #mv .prof{min-width:0;max-width:230px;flex:0 1 230px}
+:root[data-ui] #app #mv .pn2{min-width:0;overflow:hidden}
+:root[data-ui] #app #mv .pn2 b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root[data-ui] #app #mv .royal-wallet{min-width:0;max-width:100%;flex-wrap:wrap}
+:root[data-ui] #app .festival-hero h2,:root[data-ui] #app .wheel-copy h2,:root[data-ui] #app .final-banner h1{line-height:1.25;overflow-wrap:anywhere}
+:root[data-ui] #app .final-banner>div{min-width:0}
+:root[data-ui] #app .feedback-page{scrollbar-width:thin;scrollbar-color:#98713c #ead5a7}
+@media(max-height:480px){
+ :root[data-ui] #app #mv .mcard{padding:10px 8px;gap:5px}
+ :root[data-ui] #app #mv .mcard .cart{padding:8px 0 0}
+ :root[data-ui] #app #mv .mcard>b{font-size:16px;flex:none}
+ :root[data-ui] #app #mv .mcard>small{display:none}
+}
+@media(max-width:1000px){
+ :root[data-ui] #app #mv .prof{flex-basis:150px;max-width:180px}
+ :root[data-ui] #app #mv .rpw{flex:0 0 44px;min-width:0;max-width:44px}
+ :root[data-ui] #app #mv .rpw .hbar,:root[data-ui] #app #mv .rpw small{display:none}
+ :root[data-ui] #app #mv .royal-wallet{order:10;width:100%;margin:0!important;display:flex;justify-content:space-evenly;gap:4px 8px}
+ :root[data-ui] #app #mv .royal-wallet>span{flex:0 0 auto;white-space:nowrap;gap:3px}
+ :root[data-ui] #app #mv .royal-wallet b{font-size:14px}
+ :root[data-ui] #app #mv .royal-wallet img,:root[data-ui] #app #mv .royal-wallet .ico{width:20px;height:22px}
+ :root[data-ui] #app #mv .treasure-shelf{width:100%;grid-template-columns:minmax(0,1fr) auto}
+ :root[data-ui] #app #mv .shelf-chests{min-width:0;overflow-x:auto}
+}
+@media(max-width:480px){
+ :root[data-ui] #app #mv .mtop{gap:4px;padding:6px}
+ :root[data-ui] #app #mv .prof{flex:1 1 120px;max-width:170px}
+ :root[data-ui] #app #mv .prof .av{width:32px;height:32px}
+ :root[data-ui] #app #mv .pn2 b{font-size:15px}
+ :root[data-ui] #app #mv .mtop>button{min-height:36px;padding:4px 8px}
+ :root[data-ui] #app #mv .royal-wallet{justify-content:center;gap:5px 10px}
+ :root[data-ui] #app #mv .treasure-shelf{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px) and (orientation:portrait){
+ :root[data-ui] #app #gv{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#bea269 #213b30;display:flex;flex-direction:column;gap:10px}
+ :root[data-ui] #app #gv>.hd{flex:none;min-height:78px}
+ :root[data-ui] #app #gv>.row{display:flex;flex-direction:column;flex:none;gap:8px}
+ :root[data-ui] #app #gv .row>.stage{width:100%;height:min(480px,65dvh);min-height:330px;flex:none;padding:6px}
+ :root[data-ui] #app #gv #dock{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-height:60px;padding:4px}
+ :root[data-ui] #app #gv #dock>button{min-width:100px;min-height:44px}
+ :root[data-ui] #app #gv .row>aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;flex:none;width:100%}
+ :root[data-ui] #app #gv .row>aside .pr{min-height:78px;padding:6px;min-width:0}
+ :root[data-ui] #app #gv .row>aside .mini{display:none}
+ :root[data-ui] #app #gv>.auction-layout{flex:none;display:flex;flex-direction:column;gap:10px}
+ :root[data-ui] #app #gv .auction-left{flex:none}
+ :root[data-ui] #app #gv .auction-window{min-height:370px}
+ :root[data-ui] #app #gv .realm-preview{min-height:310px;flex:none}
+ :root[data-ui] #app #gv .bidr{flex-wrap:wrap;min-width:0;gap:8px}
+ :root[data-ui] #app #gv .bidr input{flex:1 1 80px;min-width:70px}
+ :root[data-ui] #app #gv .bidr .bn{flex:none}
+ :root[data-ui] #app #gv .bidr+button{position:static;min-height:44px}
+ :root[data-ui] #app #gv .bid-controls{display:flex;flex-wrap:wrap}
+ :root[data-ui] #app #gv:has(.session-finale){display:flex}
+ :root[data-ui] #app #gv>.session-finale{flex:none;max-height:none;align-self:center}
+}

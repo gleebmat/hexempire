@@ -143,16 +143,16 @@ The Iron Covenant|Der eiserne Bund
 The Gilded Order|Der goldene Orden
 The royal shop|Der königliche Markt
 Choose your table|Wähle deinen Spieltisch
-intro.offer|Spiele eine geführte Runde gegen drei Bots. Biete auf einen Stein, bilde eine Gruppe und entdecke, wie dein Reich Punkte sammelt.
-intro.bid|Schiebe deinen Wunschstein nach oben. Gib mit dem Regler ein geheimes Gebot ab. Für die erste Wahl zahlst du alles, für die zweite die Hälfte, für die dritte ein Viertel. Die vierte ist kostenlos.
-intro.res|Höhere Gebote wählen zuerst. Unter „Gewonnen“ siehst du deinen Stein, unter „Bezahlt“ den Preis. Weiter geht es im Königreich.
-intro.place|Tippe auf ein leuchtendes Feld. Drehe den Stein und wähle „Legen“. Gleiche Rohstoffe bilden Gruppen. Eine Werkstatt zählt für jede angrenzende Rohstoffgruppe.
-intro.sum|Drei verbundene Holzfelder bringen 3 × 3 × 20 Gold. Der Ertrag zeigt den Zuwachs dieser Runde. Wer nach neun Runden die meisten Kronen hat, gewinnt.
+intro.offer|Eine geführte Runde: bieten, Rohstoffe verbinden und dein Reich ausbauen. Lass dir Zeit.
+intro.bid|Schiebe deinen Wunschstein nach oben. Wähle dein Gebot und bestätige es. Höhere Gebote wählen zuerst.
+intro.res|Dein Stein ist bereit. „Bezahlt“ zeigt den endgültigen Preis. Weiter geht es im Königreich.
+intro.place|Tippe auf ein leuchtendes Feld. Drehe den Stein bei Bedarf und wähle „Legen“. Verbinde gleiche Rohstoffe für größere Boni.
+intro.sum|Größere Gruppen bringen mehr Punkte. Drei Holzfelder ergeben 180 Kronen. Die meisten Kronen nach neun Runden gewinnen.
 intro.end|Du hast eine ganze Runde gespielt. Entdecke jetzt die Tagesaufträge, den Markt und deine Arena.
 intro.quests|Fünf Aufträge wechseln um Mitternacht UTC. Wähle vor der ersten Runde einen davon. Für einen erfüllten Auftrag bekommst du bei der Schlusswertung Kronen und Kronjuwelen.
 intro.shop|Auf dem Markt erhältst du Motive für Kronjuwelen. Das Siegel auf einem Feld zeigt seinen Rohstoff. Filtere nach Biom oder Seltenheit und lege gekaufte Motive an.
 intro.glory|Jede abgeschlossene Partie bringt Ruhm. Wische nach rechts, um die nächsten Arenen und ihre Ruhmschwellen zu sehen.
-intro.home|Spiele gegen drei Bots, suche ein Onlinespiel oder tritt Freunden per Raumcode bei. Dein Porträt öffnet den Pfad des Ruhms.
+intro.home|Spiele gegen Bots oder lade Freunde ein. Dein Porträt öffnet dein Profil, das Arena-Symbol den Pfad des Ruhms.
 objective.group|Verbinde {n} Felder in einer Gruppe ({r}). Werkstätten zählen mit.
 objective.stock|Lege {n} Felder mit dem Rohstoff {r} in deinem Königreich.
 objective.diversity|Lege {n} verschiedene Rohstoffarten.
@@ -354,6 +354,14 @@ Invite friends|Freunde einladen
 Enter a code|Code eingeben
 Top lords|Beste Herrscher
 Spend gems|Juwelen ausgeben
+Advertisement|Werbung
+Watch ad|Werbung ansehen
+Usual chest|Gewöhnliche Truhe
+Usual key|Gewöhnlicher Schlüssel
+No ad available|Keine Werbung verfügbar
+Try again later. Your items are unchanged.|Versuche es später erneut. Deine Gegenstände bleiben unverändert.
+Reward saved|Belohnung gespeichert
+Your reward will be retried when you return to the menu.|Deine Belohnung wird bei der Rückkehr ins Menü erneut gutgeschrieben.
 `;
 for(const line of germanPhrases.trim().split('\n')){
   const [en,de]=line.split('|'),k=en.toLowerCase();

@@ -2,7 +2,7 @@ function makeCommissions() {
   const result=[];
   const resources={f:['wood','forest','Woodland alliance','The ancient forest'],g:['wheat','wheat','Fields of plenty','The great harvest'],w:['fish','fish','A thriving harbour','The silver shoal'],m:['iron','iron','The iron pact','The iron guild'],d:['gold','gold','A golden bond','The royal vein']};
   function add(id,name,type,target,difficulty,resource) {
-    const levels={Easy:[5,65],Medium:[8,110],Hard:[12,175]};
+    const levels={Easy:[100,65],Medium:[150,110],Hard:[220,175]};
     const [crowns,gems]=levels[difficulty];
     const noun=resources[resource]?.[0];
     const descriptions={
@@ -13,6 +13,10 @@ function makeCommissions() {
       score:'Reach '+target+' victory gold in your kingdom.',
       border:'Occupy '+target+' hexes on the outer border.',
       workshops:'Place '+target+' workshops in your kingdom.',
+      forgeGroup:'Connect '+target+' '+noun+' or workshop hexes in one group, including at least one workshop and one '+noun+' hex.',
+      workshopTrades:'Place one workshop next to '+target+' different resource types.',
+      workshopChain:'Connect '+target+' workshops together.',
+      linkedTrades:'Build groups of at least three for '+target+' different resources. Workshops count.',
       trades:'Build groups of at least two for '+target+' different resources. Workshops count.'
     };
     result.push({id,name,type,resource,target,difficulty,crowns,gems,description:descriptions[type]});
@@ -27,13 +31,23 @@ function makeCommissions() {
   for(const [type,entries] of Object.entries({
     group:[[3,'Common cause'],[4,'A charter of guilds'],[5,'Strength in numbers']],
     diversity:[[3,'Trade routes','variety3'],[4,'The open market'],[5,'A realm of every kind','diversity']],
-    resources:[[7,'Breaking ground'],[9,'A busy province'],[10,'A prosperous land'],[13,'A land of plenty']],
-    score:[[350,'First tribute'],[600,'A royal treasury'],[900,'The royal mint'],[1250,'The crown estate'],[1650,'A gilded reign']],
-    border:[[4,'First watch'],[6,'Border patrol'],[8,'Beyond the walls'],[10,'A ring of watchtowers']],
+    workshopTrades:[[2,'A shared forge'],[3,'The crossroads workshop'],[4,'A workshop for every guild']],
+    workshopChain:[[2,'The builders’ bond'],[3,'A chain of craft']],
+    linkedTrades:[[2,'Two thriving guilds'],[3,'The flourishing council'],[4,'A kingdom of guilds']],
     workshops:[[1,'First forge'],[2,'Hammer and tongs'],[3,'The master builders']],
     trades:[[2,'Twin guilds'],[3,'The guild council'],[4,'A charter of trades']]
   })) entries.forEach(([n,name,id],i)=>add(id||type+n,name,type,n,i===0?'Easy':i===entries.length-1?'Hard':'Medium'));
+  for(const [resource,[noun]] of Object.entries(resources))add('forge-'+resource,'The '+noun+' workshop','forgeGroup',resource==='m'||resource==='d'?3:4,'Medium',resource);
   return result;
+}
+
+// Historical match snapshots may still refer to retired objectives. Never deal them anew.
+function legacyCommission(id){
+  const match=/^(resources|score|border)(\d+)$/.exec(id||'');if(!match)return;
+  const type=match[1],target=+match[2],table={resources:[[7,'Breaking ground'],[9,'A busy province'],[10,'A prosperous land'],[13,'A land of plenty']],score:[[350,'First tribute'],[600,'A royal treasury'],[900,'The royal mint'],[1250,'The crown estate'],[1650,'A gilded reign']],border:[[4,'First watch'],[6,'Border patrol'],[8,'Beyond the walls'],[10,'A ring of watchtowers']]};
+  const i=table[type].findIndex(([n])=>n===target);if(i<0)return;
+  const level=i===0?0:i===table[type].length-1?2:1;
+  return {id,type,target,name:table[type][i][1],difficulty:['Easy','Medium','Hard'][level],crowns:[5,8,12][level],gems:[65,110,175][level],description:type==='resources'?'Place '+target+' resource hexes in your kingdom.':type==='score'?'Reach '+target+' victory gold in your kingdom.':'Occupy '+target+' hexes on the outer border.'};
 }
 
 function commissionDay(now=Date.now()) {
@@ -56,10 +70,21 @@ function measureCommission(q,player) {
     case 'resources':return real.length;
     case 'score':return score(grid);
     case 'workshops':return Object.values(grid).filter(h=>h.t==='s').length;
+    case 'workshopTrades':return Math.max(0,...Object.keys(grid).filter(k=>grid[k].t==='s').map(k=>{const [a,b]=k.split(',').map(Number);return new Set(D.map(([x,y])=>grid[K(a+x,b+y)]).filter(h=>h?.r).map(h=>h.t)).size}));
+    case 'workshopChain':
+    case 'forgeGroup':{
+      const seen=new Set();let best=0;
+      for(const key of Object.keys(grid)){
+        if(seen.has(key)||!(grid[key].t==='s'||q.type==='forgeGroup'&&grid[key].r&&grid[key].t===q.resource))continue;
+        const stack=[key];let count=0,forge=false,resource=false;
+        while(stack.length){const k=stack.pop();if(seen.has(k))continue;const h=grid[k];if(!h||!(h.t==='s'||q.type==='forgeGroup'&&h.r&&h.t===q.resource))continue;seen.add(k);count++;forge ||= h.t==='s';resource ||= !!h.r;const [a,b]=k.split(',').map(Number);D.forEach(([x,y])=>stack.push(K(a+x,b+y)))}
+        if(q.type==='workshopChain'||forge&&resource)best=Math.max(best,count);
+      }return best;
+    }
     case 'border':return Object.keys(grid).filter(key=>{const [a,b]=key.split(',').map(Number);return Math.max(Math.abs(a),Math.abs(b),Math.abs(a+b))===R}).length;
     default:{
       const sizes=groupSizes(grid);
-      if(q.type==='trades')return new Set(Object.keys(sizes).filter(k=>sizes[k]>=2).map(k=>grid[k].t)).size;
+      if(q.type==='trades'||q.type==='linkedTrades')return new Set(Object.keys(sizes).filter(k=>grid[k].r&&sizes[k]>=(q.type==='trades'?2:3)).map(k=>grid[k].t)).size;
       return Math.max(0,...Object.keys(sizes).filter(k=>!q.resource||grid[k].t===q.resource).map(k=>sizes[k]));
     }
   }
@@ -74,14 +99,17 @@ function drawCommission(q) {
     for(const [a,b] of cells){const [x,y]=px(a,b,20),active=rim.includes(K(a,b));drawing+='<polygon points="'+hx(110+x,75+y,19.6)+'" fill="'+(active?'#dbb369':'#314542')+'" stroke="#a28e66"/>';if(!a&&!b)drawing+=resourceMark('castle',110,75,25)}
   }else if(q.type==='score'){
     drawing=resourceMark('crown',110,45,64)+text(110,110,q.target,34);
-  }else if(q.type==='trades'){
+  }else if(q.type==='workshopTrades'){
+    drawing=draw(110,75,29,'s');
+    for(let i=0;i<q.target;i++){const [x,y]=px(...D[i],29);drawing+=draw(110+x,75+y,29,types[i])}
+  }else if(q.type==='trades'||q.type==='linkedTrades'){
     const x0=110-(q.target-1)*44/2;
-    for(let i=0;i<q.target;i++){drawing+=draw(x0+i*44,52,20,types[i])+draw(x0+i*44+1,86,20,types[i])}
+    for(let i=0;i<q.target;i++){drawing+=draw(x0+i*44,52,20,types[i])+draw(x0+i*44+1,86,20,types[i]);if(q.type==='linkedTrades')drawing+=draw(x0+i*44,120,20,types[i])}
   }else{
-    const n=q.target, cols=Math.min(n,5), rows=Math.ceil(n/cols), s=q.type==='group'?Math.min(31,119/n):Math.min(26,112/cols,52/rows);
-    const dx=s*(q.type==='group'?1.732:1.95),dy=s*1.95;
+    const connected=['group','forgeGroup','workshopChain'].includes(q.type),n=q.target, cols=Math.min(n,5), rows=Math.ceil(n/cols), s=connected?Math.min(31,119/n):Math.min(26,112/cols,52/rows);
+    const dx=s*(connected?1.732:1.95),dy=s*1.95;
     for(let i=0;i<n;i++){const r=Math.floor(i/cols),c=i%cols,len=Math.min(cols,n-r*cols),x=110+(c-(len-1)/2)*dx,y=70+(r-(rows-1)/2)*dy;
-      const kind=q.resource||(q.type==='workshops'?'s':q.type==='group'?'f':types[i%types.length]);drawing+=draw(x,y,s,kind)}
+      const kind=q.type==='forgeGroup'&&i===1?'s':q.resource||(['workshops','workshopChain'].includes(q.type)?'s':q.type==='group'?'f':types[i%types.length]);drawing+=draw(x,y,s,kind)}
   }
   return '<svg class="quest-diagram" viewBox="0 0 220 150" role="img" aria-label="'+esc(q.description)+'">'+drawing+'</svg>';
 }
