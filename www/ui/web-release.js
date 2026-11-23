@@ -1,5 +1,5 @@
 /* Browser release: keep account IDs, inventory IDs and storage keys stable. */
-const RELEASE='2026.11.22', SUPPORT_EMAIL='glebsmailbox@gmail.com';
+const RELEASE='2026.11.23', SUPPORT_EMAIL='glebsmailbox@gmail.com';
 const portalBuild=window.HEXDOMINO_PORTAL?.provider==='crazygames';
 const menuOrder=['qm','quests','bots','cup','shop','particles','hof','mk','jn'];
 CARDS.sort((a,b)=>{const rank=c=>menuOrder.includes(c.id)?menuOrder.indexOf(c.id):99;return rank(a)-rank(b)});
