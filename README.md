@@ -1,37 +1,33 @@
-# Hexdomino
+# HexEmpire
 
-Open **index.html** beside the **ui** and **assets** folders. Guests can play complete matches against three bots offline. Accounts, shared lobbies and matchmaking use the configured Firebase project. The first guest or account visit offers a playable tutorial. Settings lets a player replay it or select one of eleven interface languages, including German.
+A portrait kingdom-building game for browsers, with an Android test build.
 
-## At the table
+Play: https://hexempire-game.web.app
 
-Each match deals four dominoes for each of nine rounds. Arrange your priorities from top to bottom and set a secret bid. Higher bids choose first, with lower kingdom scores winning bid ties. A first choice costs the full bid, second costs half, third costs a quarter and fourth is free. Fractional coin payments round up. After the auction, tap a glowing space to preview, rotate, and confirm. A second tap on the selected space also confirms.
+- [Current release and verification](LAUNCH.md)
+- [Publishing instructions and release gates](PUBLISHING.md)
+- [Economy and reward tables](ECONOMY.md)
+- [Music and artwork credits](CREDITS.md)
+- [Tournament service](server/README.md)
 
-Each connected group of size N earns N × N × its resource value. A workshop counts as an ordinary member of each resource group that reaches it, including through other workshops. Wood–workshop–wood earns 180 gold. A wheat group reaching that same workshop earns its own wheat income. A chain of workshops alone earns zero. Exactly six workshop halves are included in the 36-domino deck in every full match. Every player can draw them. The included Greenvale workshop is its starting appearance.
+## Play
 
-Quest matches offer one personal commission per player. Five of the 50 commissions are available from midnight to midnight UTC. All 50 appear over ten days. A match keeps the five it started with. Progress settles at round end. A completed commission adds its displayed Crowns to the final kingdom score and pays its Royal Gems when the match finishes. The bidding purse remains available for auctions. It can be chosen and rewarded again in the next match that day.
+Nine rounds deal four two-hex tiles. Rank your choices and place a secret bid. Auction position determines the price paid: full bid, half, quarter, or free. Connect matching resources to grow their income. Workshops count as members of every resource group reaching them; workshops alone produce nothing. Every full deck contains six workshop halves, with at most two in a round.
 
-Every completed regular match pays Royal Gems and positive Renown at every placing. In bot-only matches the three opponents' difficulty rates determine the average reward rate. Training rounds award no currency or Renown. The six arenas unlock by cumulative Renown at 0, 100, 300, 650, 1,200 and 2,000. Tap the profile or Renown bar to browse the arena paintings from left to right.
+Choose one optional quest per match. Five of fifty objectives rotate daily; a chosen objective can be replayed during that day. Rewards settle at the end of the match. Daily gifts, wheels and deals have separate saved claim receipts. The particle wheel has one empty sector; owned cosmetic duplicates return half the particle entry cost.
 
-## Collections and controls
+The Daily Royal Cup starts at 20:00 Vienna time, with registration from 19:45–20:10. Five matches reshuffle the entrants; Master bots fill spare seats. Total crowns determine standings. The interface displays the schedule in each player's local time.
 
-The seven biomes are Greenvale, Reedfen, Frostmarch, Amber Coast, Emberwild, Saffron Dunes and Jade Highlands. Each has eight subjects in five rarities for 280 biome designs. The shop seal identifies the terrain, workshop or kingdom. The details show the biome. Use the [standalone gallery](tile-gallery.html) to compare the skins with the starting art.
+Escape goes back or opens the match exit menu. Enter advances tutorial messages. R rotates a tile. F toggles fullscreen. Sound controls music and effects together. The published web shell preserves portrait; sideways phones show a rotation prompt. The Android activity is portrait and supports system Back.
 
-Escape goes back one level and opens the exit menu during a match. Enter continues a guide message. R rotates and F toggles fullscreen. Mobile browsers support portrait and landscape. The Android application uses landscape and the system Back button. The medieval interface is used on desktop and mobile. The Sound control mutes music and effects together. Music and artwork credits are included in [CREDITS.md](CREDITS.md).
+## Development and publishing
 
-## Online and Android
+Source `index.html` is the game. `portrait.html` is the publishing shell. Run `python scripts/prepare-web-release.py` to write the shell as `web-site/dist/index.html` and the game as `web-site/dist/game.html`, and to create the three web/portal ZIPs. Do not use the older packaging helper alone for a portrait release.
 
-Clients at one table must use this rules version. Private lobbies fill empty places with medium bots if the host starts with two or three occupied seats. The Hall displays your local match history for guests. Its online ranking orders real multiplayer records by wins, then best score. Historical rulers are included by the festival service. Players can inspect public insignia and equipped designs in the Hall. Only the owner sees their Gem and key balances.
+Run `npm test` for game/regression checks, then the portrait shell test against the prepared distribution. Browser tests use Playwright. The game source can also be served directly for development.
 
-## Treasury and festivals
+The Android branch `codex/portrait-publication` in https://github.com/gleebmat/hexdominio uses Capacitor 8, package ID `com.hexdomino.game`, and the same web assets. Its workflow creates a debug test APK and unsigned release bundle. Google Play needs separate release signing and device/closed testing. Android currently supports email and guest login; the website also supports Google.
 
-Chest particle drops, direct cosmetic prices and match Gem rewards follow the shared [economy table](ECONOMY.md). Chest previews and the supply shop display particle ranges and odds. Epic and legendary chests guarantee particles. Ten particles buy one spin on the daily rotating cosmetic wheel; two of its eight equal sectors are empty. Duplicates return five particles. Both wheels use a stationary illuminated rim.
+Frontend updates preserve database records and stable item/account IDs. Guest saves are origin-specific. Never rerun account migration as part of ordinary deployment. Thirty languages are selectable; nineteen remain Beta with some English fallbacks.
 
-The menu wallet opens the inventory. Each chest needs one key of the same rarity. Chests contain 30–55, 60–95, 110–170, 200–300 or 380–580 Royal Gems. Key and chest drops are rolled independently at match end. Chest previews show contents and resale prices before an action. Each UTC day offers a free eight-sector spin, a consecutive-login gift, a discounted cosmetic and one of 30 seeded Daily Deal scenarios. Seven consecutive gifts complete a book. A missed day starts a new book. Each scenario shares its deck, opponents, initial bidding purse and resource objective. The first completed run counts for the day, with practice replays afterward.
-
-Royal Cup registration runs on Saturdays from 09:45 through 10:10 UTC. The game shows these times in the player's time zone. Five matches follow, with a fresh draw before each one and Master bots filling vacant seats. The sum of each ruler's crowns determines their place. Matching medals appear on player profiles. Confirmed games pay double match Gems and a key and chest. [Tournament operation and access rules](server/README.md)
-
-The Android repository uses Capacitor and the existing application ID **com.hexdomino.game**. Open the **Build Android APK** workflow on GitHub and download the **hexdomino-apk** artifact. Unzip it and install the debug APK on Android. Different debug signing certificates require uninstalling the earlier debug app, which removes local guest progress. Signed-in progress is stored in Firebase. Keep your own production signing key for a store release.
-
-## Checks
-
-Run `npm install`, `npx playwright install chromium`, and `npm test` in the development project. The browser tests cover full matches, purchase persistence, quest replays, wildcard scoring, phone layouts, the tutorial, keyboard navigation, languages and simulated host/client messages.
+This is a beta. Automated layout and game tests are not physical-device certification or anti-cheat validation. Trusted score/reward validation and a real multiplayer Cup rehearsal remain required before valuable prizes or paid currency.
