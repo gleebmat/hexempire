@@ -1,0 +1,74 @@
+# Publish HexEmpire
+
+Updated 24 November 2026. Recommended order: **own-site beta → itch.io → CrazyGames review → Google Play testing**. Keep one community and one daily play window. More stores can help discovery, but none guarantees players or revenue.
+
+## Prepared files
+
+| File in output/ | Purpose |
+| --- | --- |
+| HexEmpire-web.zip | Full portrait browser game |
+| HexEmpire-itch.zip | itch.io HTML upload |
+| HexEmpire-crazygames-basic.zip | Guest practice for Basic Launch; external accounts and ads disabled |
+| HexEmpire-portrait-test.apk | Installable Android test build, debug signed |
+| HexEmpire-unsigned.aab | Android bundle awaiting release signing |
+| HexEmpire-trailer-portrait.mp4 | Approximately one-minute advertisement |
+| HexEmpire-trailer-landscape.mp4 | Landscape version for YouTube/store pages |
+| HexEmpire-trailer-en.srt | English narration captions |
+| TRAILER-CREDITS.txt | Music attribution and narration details |
+
+## 1. Own website
+
+Use https://hexempire-game.web.app as the canonical address. A purchased domain is optional. Firebase runs while your computer is off.
+
+Invite a small first group to finish the tutorial and one match, then rehearse the Cup. It starts at 20:00 Vienna time daily; registration is 19:45–20:10. The game shows local time. Collect feedback in-game or at glebsmailbox@gmail.com. Bring everyone to the same play window instead of separating platform queues.
+
+No advertising is enabled on the own-site beta. Keep Blaze usage monitoring and budget alerts; alerts do not stop spending. Portals can host game assets but do not eliminate Firebase traffic for online play.
+
+Before broad promotion, test a real Android phone, returning signed-in progress, a five-match Cup with disconnects, and support/deletion requests. Confirm commercial rights for supplied art and complete any required operator information on the privacy page.
+
+## 2. itch.io
+
+1. Open https://itch.io/game/new. Create **HexEmpire**, select **HTML Game**, and choose free browser play.
+2. Upload `HexEmpire-itch.zip` and mark it playable in the browser. Its `index.html` is already at the ZIP root; do not nest it inside another folder.
+3. Start with a **450 × 800** embed and enable mobile/fullscreen playback. The game preserves portrait layout.
+4. Keep the page draft while testing the actual hosted iframe: touch, audio, fullscreen, returning guest saves and email login. Google popups may require the actual iframe hostname in Firebase's authorized domains. Test before advertising that login; the official website is the fallback.
+5. Add screenshots, trailer, gameplay description, credits, support link and the platform's generated-art disclosure. Enable comments/devlogs, then publish after testing.
+
+Signed-in players share Firebase; guest saves remain specific to each website/browser. Uploading updates to the same page preserves the save path if IDs and storage keys remain stable. [Official HTML upload instructions](https://itch.io/docs/creators/html5)
+
+## 3. CrazyGames
+
+1. Register at https://developer.crazygames.com.
+2. Submit `HexEmpire-crazygames-basic.zip` for **Basic Launch**. Describe it as the bot-practice version, set portrait support, and supply the requested artwork.
+3. Test their preview on desktop and phone. Measure actual initial loading there; ZIP size is not the same as first-play download. Verify pause/mute and guest progress.
+4. Choose a **non-exclusive** arrangement. The published terms allow one; read the actual agreement and decline any separate exclusivity deal that conflicts with this distribution plan.
+5. For the full online version, integrate CrazyGames identity with a verified backend bridge. Standalone Google/email login must not appear there. Enable only approved SDK ads after acceptance and test successful, skipped and unavailable ads before granting rewards.
+
+Portrait games are supported. Basic Launch disables advertising, so this package will not immediately produce ad income. It does not include the full online Cup. Acceptance and Full Launch integration remain outstanding; no submission or agreement was made for you. [Technical requirements](https://docs.crazygames.com/requirements/technical/), [accounts](https://docs.crazygames.com/requirements/account-integration/), [ads](https://docs.crazygames.com/requirements/ads/), [terms](https://files.crazygames.com/documents/developer_terms_20250818.pdf)
+
+## 4. Google Play
+
+Web and Android distribution can coexist. Google Play requires a signed Android release, not the HTML ZIP.
+
+1. Create/verify your developer account at https://play.google.com/console. Registration currently costs **US$25 once**; supply the identity/contact information required for your account type. [Registration requirements](https://support.google.com/googleplay/android-developer/answer/6112435)
+2. Install `HexEmpire-portrait-test.apk` on your phone. Test tutorial, login keyboard, background/resume, mute, shop/equipped skins, full matches and reconnection. This is debug signed. An older debug build signed differently may need uninstalling first; that removes local guest saves, so preserve signed-in progress first.
+3. Create the free game **HexEmpire**, retaining package ID `com.hexdomino.game`. The build uses Capacitor 8 and targets API 36. Check current target/API and device requirements during submission.
+4. Configure your upload key and Play App Signing, then build a signed release AAB. `HexEmpire-unsigned.aab` is **not upload-ready**. Keep keys/passwords outside the repository and never send them in chat.
+5. Prepare a 512 × 512 icon, 1024 × 500 feature graphic, phone screenshots and store description. Complete content rating, target audience, app access, ads and Data safety truthfully. No ads are enabled in this build. Guest practice is available; provide a review account for online features if requested.
+6. Use https://hexempire-game.web.app/privacy.html after completing operator disclosures, and https://hexempire-game.web.app/account-deletion.html for deletion requests. Signed-in Settings links there. Requests are manual: verify ownership and actually remove the requested account/data. [Deletion requirements](https://support.google.com/googleplay/android-developer/answer/13327111)
+7. Begin internal testing, then the required closed test. New personal accounts normally need **12 opted-in testers continuously for at least 14 days** before applying for production access. Gather real feedback; elapsed time alone is not approval. [Testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465)
+8. Resolve the pre-launch report and apply for production review. Native Google login remains unimplemented; Android currently offers email and guest access.
+
+Builds: https://github.com/gleebmat/hexdominio/actions, branch `codex/portrait-publication`. The workflow produces a test APK and unsigned bundle. No Play listing has been submitted.
+
+## Release limits and monetization
+
+The tests cover storage, rules, duplicate payouts and simulated connection failures. They do not prove a modified client is honest. Trusted score validation and valuable economic changes must move to server logic before paid currency or valuable competitive prizes.
+
+Nineteen of the thirty selectable languages still have English fallbacks. Keep asset licences and music credits. Portal ads require approved SDK/consent integration; Android advertising would be separate work. Avoid paid acquisition until first-match completion and repeat visits demonstrate interest.
+
+## Trailer and community
+
+The trailer shows actual local game demonstrations, not a live public tournament. Narration is synthetic Windows text-to-speech. Use the landscape file on YouTube/store pages and portrait for short-video posts. Include the supplied captions and music credit. A human voiceover can replace the narration without reshooting gameplay.
+
+Start with the website and itch.io, seek CrazyGames discovery if accepted, and add Play after signing/testing. Decline incompatible exclusivity offers. Publish concise patch notes and invite everyone to the same Cup time. Extra platforms help after onboarding works; they do not replace an active first group of players.

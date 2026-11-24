@@ -48,3 +48,4 @@
 @media(max-height:600px) and (orientation:landscape){:root[data-ui] #app #gv .tr.rs:not(.rsh){min-height:46px;height:auto;flex-shrink:0}:root[data-ui] #app #gv .tr.rs .who{min-height:34px}}
 .account-delete-link{display:block;margin:16px 0;text-align:center;color:#ffdca2!important;text-decoration:underline;font-size:16px}
 @media(max-height:600px) and (orientation:landscape){:root[data-ui] #app #gv .tr.rs .who{min-height:0;height:40px;max-height:40px;display:flex;flex-direction:row;align-items:center}:root[data-ui] #app #gv .tr.rs .who .av{width:28px;height:28px;flex:none}}
+@media(max-height:600px) and (orientation:landscape){:root[data-ui] #app #gv .tr:not(.rsh){min-height:64px;height:auto;flex-shrink:0}:root[data-ui] #app #gv .tr .who{height:auto;max-height:none;min-height:0}}
