@@ -11,7 +11,8 @@ def game_files():
                  'assets/concepts/BIOME-PROMPTS.md'):
         yield ROOT / name
     for name in ('ui', 'assets/audio', 'assets/biomes', 'assets/icons', 'assets/ui'):
-        yield from (p for p in sorted((ROOT / name).rglob('*')) if p.is_file())
+        # The two PNGs were replaced by pixel-identical lossless WebP (1 Dec 2026) and are no longer referenced.
+        yield from (p for p in sorted((ROOT / name).rglob('*')) if p.is_file() and p.name not in ('quest-map.png', 'painted-resources-v1.png'))
 
 if __name__ == '__main__':
     files = list(game_files())
