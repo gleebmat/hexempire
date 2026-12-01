@@ -29,3 +29,5 @@ const portraitFullscreen=A.full;
 A.full=()=>{if(window.parent!==window){try{const doc=window.parent.document;if(doc.fullscreenElement)return doc.exitFullscreen?.();return doc.documentElement.requestFullscreen?.().catch(()=>{})}catch{}}return portraitFullscreen()};
 // Portal builds: the host page provides fullscreen (CrazyGames prohibits custom in-game fullscreen buttons).
 if(portalBuild){document.documentElement.classList.add('portal-build');A.full=()=>{}}
+// Portal builds offer only fully translated languages (CrazyGames requires accurate translations); Beta packs stay on the own website.
+if(portalBuild&&typeof extraLanguageNames==='object'){for(const id of Object.keys(extraLanguageNames))delete gameLanguages[id];if(!Object.hasOwn(gameLanguages,gameLanguage))useLanguage('en')}

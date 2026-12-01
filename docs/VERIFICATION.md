@@ -29,3 +29,13 @@ Headless Playwright play-through of the packaged builds (served over HTTP, not f
 - `tests/quest-cards.cjs` now waits for the card entrance animation before measuring heights (the failure was a timing race in the test, not unequal cards).
 
 Results: `npm test` suites pass, plus `layout-audit`. `festival.cjs` failed intermittently (two of five runs) on the simultaneous two-tab guest gift claim; a focused 40-trial reproduction did not reproduce a double claim, so the cause is not yet confirmed. Initial download to the main menu is about 10 MB (CrazyGames limits: 50 MB, 20 MB for the mobile homepage).
+
+## Publishing preparation — 1 December 2026 (third pass)
+
+- CrazyGames build lists only the 11 complete languages; a stored Beta language falls back to English. The website keeps all 30.
+- Credits now name **David Baumgart** with a link to dgbaumgart.com, as his sample-set terms require (Settings and Credits screen, CREDITS.md).
+- `privacy.html` names the operator (Gleb Matyushev, Klagenfurt am Wörthersee, Austria), legal bases, the services that receive request data (Firebase, Google Fonts, script CDNs, hosting portals), user rights and the Austrian Data Protection Authority. It takes effect on the website only after the next Hosting deploy.
+- `tests/festival.cjs` now serves the game over HTTP. Under file:// a reloaded headless tab could receive separate localStorage (the two tabs held different guest keys), which produced false "double gift claim" failures. Over HTTP, three of three focused runs and six of six full runs show exactly one successful claim; no game change was needed.
+- itch.io embedding was simulated with a cross-origin iframe using itch.io's sandbox attributes at 450×800: tutorial skip, full match and guest save after reload all worked, with no console errors.
+- Store kit in `marketing/store-kit/`: covers, two silent preview videos (cover as first frame), 16 real gameplay screenshots and `LISTINGS.md` with all texts and steps.
+- Full `npm test`: all 24 suites passed.

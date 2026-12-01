@@ -14,7 +14,7 @@ Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100297
 
 These are unmodified recordings, used for menu and match music respectively. They are licensed third-party music, not recovered recordings from the original Hexdomin.io game. Credits are also available in Settings → Credits & licenses.
 
-The original terrain and kingdom images are from the user-supplied D. Baumgart Hex and Tile Samples pack. Original artwork is used at its native resolution; cosmetic designs select different source artwork without changing scoring. Existing Craftpix portraits remain in use. Bonus chimes and particle effects are implemented in code.
+The original terrain and kingdom images are from the **Hex and Tile Terrain Sample Set** by **David Baumgart** (https://dgbaumgart.itch.io/hex-and-tile-terrain-sample-set; credit "David Baumgart", link to dgbaumgart.com appreciated). Its terms allow free and commercial games and modification, forbid redistributing the tiles on their own, and forbid using them to train image-generation datasets. Original artwork is used at its native resolution; cosmetic designs select different source artwork without changing scoring. Existing Craftpix portraits remain in use. Bonus chimes and particle effects are implemented in code.
 
 The Kenney Fantasy UI Borders pack was researched, but its download returned an HTML page, so no Kenney artwork is included. Menu and shop frames are scalable CSS.
 

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
 const {chromium}=require('playwright');
 const F=require('../ui/fortune-rules.js'),Cup=require('../server/functions/cup.cjs');
-const stamp=Date.UTC(2026,10,14,10),root=path.resolve(__dirname,'..'),out=path.join(root,'output');
+let festivalServer=null;const stamp=Date.UTC(2026,10,14,10),root=path.resolve(__dirname,'..'),out=path.join(root,'output');
 function rules(){
   assert.equal(Cup.weekStart(stamp),stamp);assert.equal(Cup.weekStart(stamp-1),stamp-Cup.week);
   assert.equal(Cup.clock(stamp+599999).stage,'registration');assert.equal(Cup.clock(stamp+600000).heat,1);
@@ -35,7 +35,10 @@ function rules(){
 async function run(){
   rules();const browser=await chromium.launch(),ctx=await browser.newContext({viewport:{width:1280,height:760},reducedMotion:'reduce'}),errors=[];
   try{
-    const url=pathToFileURL(path.join(root,'index.html')).href;await ctx.route('https://**/*',r=>r.abort());
+    // Serve over HTTP: under file:// a reloaded tab can get separate localStorage in headless Chromium, which made the two-tab claim race report false double claims.
+    const server=require('node:http').createServer((q,r)=>{const f=path.join(root,decodeURIComponent(new URL(q.url,'http://x').pathname));if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}const t={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.mp3':'audio/mpeg','.json':'application/json'}[path.extname(f)]||'application/octet-stream';r.writeHead(200,{'Content-Type':t});fs.createReadStream(f).pipe(r)});
+    await new Promise(r=>server.listen(0,'127.0.0.1',r));festivalServer=server;
+    const url='http://127.0.0.1:'+server.address().port+'/index.html';await ctx.route('https://**/*',r=>r.abort());
     await ctx.addInitScript(()=>{if(localStorage.getItem('festival-seed'))return;localStorage.setItem('festival-seed','1');localStorage.setItem('hx',JSON.stringify({n:'Isolde',a:'p07'}));localStorage.setItem('hxg',JSON.stringify({d:4800,rp:300,t:2,o:{},guide:{offered:true,tips:{shop:true,quests:true,glory:true}},treasury:{chests:{0:4,1:1,2:1,3:1,4:1},keys:{0:3,1:2,2:1,3:1,4:1}}}));localStorage.setItem('hxui','"classic"');localStorage.setItem('hxm','"off"')});
     const page=await ctx.newPage(),second=await ctx.newPage();
     for(const p of [page,second]){p.on('pageerror',e=>errors.push(e.message));await p.addInitScript(()=>{window.HEX_TEST_NO_INVITE=true});await p.goto(url+'?ui=classic');await p.locator('[data-a=play]').click()}
@@ -73,6 +76,6 @@ async function run(){
     }
     await page.evaluate(()=>A.hof());await page.locator('[data-show-ruler]').first().click();assert.equal(await page.locator('[data-showcase]').count(),1);assert.equal(await page.locator('[data-showcase] .royal-wallet').count(),0);
     assert.deepEqual(errors,[]);console.log('Passed treasury, five chest tiers, simultaneous claims, daily determinism, sound, German, mobile views and five-heat tournaments for 2–100 rulers.');
-  }finally{await browser.close()}
+  }finally{await browser.close();festivalServer?.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});
