@@ -11,7 +11,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  for(const [w,h] of [[1440,900],[390,844],[320,568],[667,375]]){
   await page.setViewportSize({width:w,height:h});
   for(const mode of ['hall','selection']){
-   await page.evaluate(mode=>{NET=null;menu();if(mode==='hall')questsScreen();else{MATCH_OPTIONS.quests=true;start();stop()}},mode);await page.waitForTimeout(850);
+   await page.evaluate(mode=>{NET=null;menu();if(mode==='hall')questsScreen();else{MATCH_OPTIONS.quests=true;start();stop()}},mode);await page.waitForTimeout(850);await page.waitForFunction(()=>!document.getAnimations().some(a=>a.playState==='running'&&a.effect?.target?.closest?.('.daily-quest,.quest-option')));
    assert.equal(await page.locator('.daily-quest,.quest-option').count(),5);
    const issues=await page.evaluate(()=>{
     const heights=[...document.querySelectorAll('.daily-quest,.quest-option')].map(e=>e.getBoundingClientRect().height);

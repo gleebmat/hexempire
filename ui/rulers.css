@@ -147,3 +147,12 @@
  #gv .realm-preview .opp>.player-quest span b{display:none}
  #gv .realm-preview .opp>.player-quest small{font-size:13px}
 }
+/* Desktop portrait frames (e.g. 1080p monitors give a ~608px-wide game) are too narrow for the one-row match header: the phase icons overlapped the round label and timer. Use the two-row phone header up to 760px. */
+@media(min-width:601px) and (max-width:760px) and (orientation:portrait){
+ :root[data-ui] #gv>.hd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"round phases time" "wallet wallet wallet";height:auto;min-height:0;padding:5px 8px;gap:4px;flex:none}
+ #gv>.hd>.rd{grid-area:round;white-space:nowrap}
+ #gv>.hd>.tabs{grid-area:phases;position:static;justify-self:center;transform:none;margin:0;min-width:0}
+ #gv>.hd>.tmx{grid-area:time;position:static;justify-self:end;transform:none;margin:0}
+ #gv>.hd>.hr{grid-area:wallet;margin:0;justify-content:center;flex-wrap:wrap;gap:6px}
+ #gv>.hd>.lc{display:none}
+}

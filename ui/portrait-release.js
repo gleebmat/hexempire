@@ -27,3 +27,5 @@ settingsScreen=function(...args){accountSettings(...args);if(window.Capacitor?.i
 // Fullscreen keeps the portrait host rather than stretching the inner game.
 const portraitFullscreen=A.full;
 A.full=()=>{if(window.parent!==window){try{const doc=window.parent.document;if(doc.fullscreenElement)return doc.exitFullscreen?.();return doc.documentElement.requestFullscreen?.().catch(()=>{})}catch{}}return portraitFullscreen()};
+// Portal builds: the host page provides fullscreen (CrazyGames prohibits custom in-game fullscreen buttons).
+if(portalBuild){document.documentElement.classList.add('portal-build');A.full=()=>{}}

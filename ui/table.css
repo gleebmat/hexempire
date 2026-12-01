@@ -96,7 +96,7 @@
 .rarity-tabs select{max-width:160px}
 .collection a.art-book{display:inline-flex;align-items:center;gap:4px;margin-left:14px;font-size:16px;color:inherit;text-underline-offset:3px}
 .collection .item-card>small{display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
-.quest-ledger>header:before{content:'';flex:0 0 44px;height:44px;background:url('../assets/ui/quest-map.png') center/contain no-repeat}
+.quest-ledger>header:before{content:'';flex:0 0 44px;height:44px;background:url('../assets/ui/quest-map.webp') center/contain no-repeat}
 .quest-ledger>header>div:first-of-type{flex:1}
 .item-art.hexes img,.detail-art.hexes img{clip-path:polygon(50% 0,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%)}
 .item-art.hexes img,.detail-art.hexes img,.painted-keep img{height:100%;width:auto;max-width:100%;object-fit:contain}

@@ -41,7 +41,7 @@ Signed-in players share Firebase; guest saves remain specific to each website/br
 ## 3. CrazyGames
 
 1. Register at https://developer.crazygames.com.
-2. Submit `HexEmpire-crazygames-basic.zip` for **Basic Launch**. Describe it as the bot-practice version, set portrait support, and supply the requested artwork.
+2. Submit `HexEmpire-crazygames-basic.zip` for **Basic Launch**. Since 1 December its `index.html` is the responsive game itself, not the portrait shell: CrazyGames embeds 16:9 iframes (800×450 and larger), where the shell left a ~250 px column. The package also hides the in-game fullscreen buttons and the F shortcut, because CrazyGames provides fullscreen and prohibits custom buttons. Describe it as the bot-practice version, set portrait support, and supply the requested artwork.
 3. Test their preview on desktop and phone. Measure actual initial loading there; ZIP size is not the same as first-play download. Verify pause/mute and guest progress.
 4. Choose a **non-exclusive** arrangement. The published terms allow one; read the actual agreement and decline any separate exclusivity deal that conflicts with this distribution plan.
 5. For the full online version, integrate CrazyGames identity with a verified backend bridge. Standalone Google/email login must not appear there. Enable only approved SDK ads after acceptance and test successful, skipped and unavailable ads before granting rewards.

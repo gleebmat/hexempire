@@ -17,3 +17,15 @@ The complete 48.55-second export decodes successfully: H.264, 1920×1080, 30 fps
 The publication preserves existing Git history and Android wrapper files. Root game sources, shared/server rules, assets, tests, scripts, documentation, trailer and editorial inputs are included. Dependencies, caches, downloaded voice model weights, player data, signing keys and credential files are excluded. The scan found Firebase browser configuration in index.html, which is intentionally public, and no private key/token patterns in the source files inspected.
 
 Live deployment facts in LAUNCH.md are historical records from November 24, not a fresh cloud audit. External publishing requirements in PUBLISHING.md should be reconfirmed at submission time.
+
+## Polish pass — 1 December 2026 (second check)
+
+Headless Playwright play-through of the packaged builds (served over HTTP, not file://): full nine-round matches completed on a 390×844 touch phone, a 1920×1080 desktop and a phone with every Google/Firebase/CDN request blocked (portal sandbox case). No page errors. Changes:
+
+- **Match header overlap fixed.** At portrait frame widths of roughly 601–675 px — exactly the ~608 px frame a 1080p monitor gives the portrait shell — the phase icons covered the round label and the timer. The two-row phone header now applies up to 760 px (`ui/rulers.css`). New regression `tests/header-layout.cjs` (11 viewports) fails on the old CSS and passes now.
+- **CrazyGames package.** `index.html` is now the responsive game, so CrazyGames' 16:9 iframes (800×450, 1080×607) are filled instead of showing a ~250 px portrait column with a broken tutorial card. Fullscreen buttons and the F shortcut are hidden in the portal build.
+- **Lighter first load.** `quest-map` and `painted-resources-v1` are served as pixel-identical lossless WebP (verified byte-for-byte RGBA equality); about 1.5 MB less before the menu. Original PNGs stay in the repository for reference.
+- **Exit button** shows only inside the Android app; in a browser it only led to "you can close this tab".
+- `tests/quest-cards.cjs` now waits for the card entrance animation before measuring heights (the failure was a timing race in the test, not unequal cards).
+
+Results: `npm test` suites pass, plus `layout-audit`. `festival.cjs` failed intermittently (two of five runs) on the simultaneous two-tab guest gift claim; a focused 40-trial reproduction did not reproduce a double claim, so the cause is not yet confirmed. Initial download to the main menu is about 10 MB (CrazyGames limits: 50 MB, 20 MB for the mobile homepage).
