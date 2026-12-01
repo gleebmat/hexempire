@@ -1,0 +1,14 @@
+// Workshop objectives use the same placeholders as the original resource quests.
+const workshopObjectives={
+ zh:['将一座工坊放在 {n} 种不同资源旁。','连接 {n} 座工坊。','连接 {n} 个{r}或工坊六边格，至少包含一座工坊和一个资源格。','为 {n} 种资源各建至少三个格的连通组。工坊计入。'],
+ hi:['एक कार्यशाला को {n} अलग संसाधन प्रकारों के पास रखें।','{n} कार्यशालाएँ जोड़ें।','{n} {r} या कार्यशाला खाने जोड़ें, जिनमें कम से कम एक कार्यशाला और एक संसाधन खाना हो।','{n} संसाधनों के लिए कम से कम तीन खानों के समूह बनाएँ। कार्यशालाएँ गिनी जाती हैं।'],
+ es:['Coloca un taller junto a {n} tipos de recursos distintos.','Conecta {n} talleres.','Conecta {n} casillas de {r} o taller, con al menos un taller y una casilla del recurso.','Forma grupos de al menos tres para {n} recursos distintos. Los talleres cuentan.'],
+ ar:['ضع ورشة بجوار {n} أنواع مختلفة من الموارد.','اربط {n} ورش معًا.','اربط {n} خلايا من {r} أو الورش، مع ورشة واحدة وخلية مورد واحدة على الأقل.','كوّن مجموعات من ثلاث خلايا على الأقل لكل من {n} موارد مختلفة. تُحتسب الورش.'],
+ fr:['Placez un atelier près de {n} types de ressources différents.','Reliez {n} ateliers.','Reliez {n} cases de {r} ou d’atelier, avec au moins un atelier et une case de ressource.','Formez des groupes d’au moins trois cases pour {n} ressources différentes. Les ateliers comptent.'],
+ bn:['একটি কর্মশালা {n} ধরনের সম্পদের পাশে রাখুন।','{n}টি কর্মশালা যুক্ত করুন।','{n}টি {r} বা কর্মশালার ঘর যুক্ত করুন, অন্তত একটি কর্মশালা ও একটি সম্পদের ঘরসহ।','{n} ধরনের সম্পদের জন্য অন্তত তিন ঘরের দল বানান। কর্মশালা গণনা করা হয়।'],
+ pt:['Coloque uma oficina junto de {n} tipos de recursos diferentes.','Ligue {n} oficinas.','Ligue {n} casas de {r} ou oficina, incluindo pelo menos uma oficina e uma casa do recurso.','Forme grupos de pelo menos três para {n} recursos diferentes. As oficinas contam.'],
+ ru:['Поставьте мастерскую рядом с {n} разными видами ресурсов.','Соедините {n} мастерские.','Соедините {n} гексов ресурса «{r}» или мастерских. В группе должны быть и мастерская, и ресурс.','Создайте группы минимум из трёх гексов для {n} разных ресурсов. Мастерские учитываются.'],
+ id:['Letakkan satu bengkel di samping {n} jenis sumber daya berbeda.','Hubungkan {n} bengkel.','Hubungkan {n} petak {r} atau bengkel, termasuk setidaknya satu bengkel dan satu petak sumber daya.','Buat kelompok berisi minimal tiga petak untuk {n} sumber daya berbeda. Bengkel ikut dihitung.'],
+ de:['Platziere eine Werkstatt neben {n} verschiedenen Rohstoffarten.','Verbinde {n} Werkstätten miteinander.','Verbinde {n} Felder mit {r} oder Werkstätten. Mindestens eine Werkstatt und ein Rohstofffeld müssen dabei sein.','Bilde für {n} verschiedene Rohstoffe Gruppen aus mindestens drei Feldern. Werkstätten zählen mit.']
+};
+for(const [lang,values]of Object.entries(workshopObjectives))['workshopTrades','workshopChain','forgeGroup','linkedTrades'].forEach((type,i)=>extraPhrase('objective.'+type,lang,values[i]));

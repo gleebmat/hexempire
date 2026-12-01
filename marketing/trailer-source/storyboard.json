@@ -1,0 +1,10 @@
+[
+ {"id":"dawn","seconds":5.5,"title":"A KINGDOM OF POSSIBILITIES","voice":"Every great kingdom starts with one bold choice."},
+ {"id":"auction","seconds":6.5,"title":"OUTBID YOUR RIVALS","voice":"Claim the tiles you need. Outbid your rivals. Your next move starts here."},
+ {"id":"build","seconds":7.5,"title":"MAKE EVERY CONNECTION COUNT","voice":"Connect forests, fields, and rivers. Turn a clever placement into a powerful kingdom."},
+ {"id":"workshop","seconds":5.5,"title":"ONE WORKSHOP. NEW POSSIBILITIES.","voice":"Add a workshop, and bring your resources together."},
+ {"id":"collections","seconds":7,"title":"YOUR KINGDOM. YOUR STYLE.","voice":"Seven painted worlds. Hundreds of designs. Build a kingdom that's yours."},
+ {"id":"quests","seconds":6,"title":"CHOOSE YOUR PATH","voice":"Choose your quest. Plan your combinations. Make every round count."},
+ {"id":"cup","seconds":7,"title":"FIVE MATCHES. ONE ROYAL CUP.","voice":"Five matches. New opponents. One Royal Cup. Will your kingdom take the crown?"},
+ {"id":"finale","seconds":6,"title":"HEXEMPIRE","voice":"Hex Empire. Bid. Build. Rule. Play free in your browser."}
+]

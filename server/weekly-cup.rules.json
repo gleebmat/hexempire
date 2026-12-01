@@ -1,5 +1,13 @@
 {
   "rules": {
+    "cupCalendar": {
+      ".read": true,
+      ".write": false
+    },
+    "cupResults": {
+      ".read": "auth != null",
+      ".write": false
+    },
     "weeklyCups": {
       "$cup": {
         ".read": "auth != null",
@@ -8,7 +16,7 @@
             ".write": "auth != null && auth.uid == $uid && !data.exists() && newData.exists()",
             ".validate": "newData.hasChildren(['start','at','name'])",
             "start": {
-              ".validate": "newData.isNumber() && $cup == newData.val()+'' && (newData.val()-208800000)%604800000 == 0 && now >= newData.val()-900000 && now < newData.val()+600000"
+              ".validate": "newData.isNumber() && $cup == newData.val()+'' && root.child('cupCalendar').child($cup).val() == true && now >= newData.val()-900000 && now < newData.val()+600000"
             },
             "at": {
               ".validate": "newData.val() == now"

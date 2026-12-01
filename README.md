@@ -4,6 +4,9 @@ A portrait kingdom-building game for browsers, with an Android test build.
 
 Play: https://hexempire-game.web.app
 
+- [Agent handover and architecture](docs/AGENT-HANDOVER.md)
+- [Desktop trailer and credits](docs/TRAILER.md)
+- [Publication verification](docs/VERIFICATION.md)
 - [Current release and verification](LAUNCH.md)
 - [Publishing instructions and release gates](PUBLISHING.md)
 - [Economy and reward tables](ECONOMY.md)

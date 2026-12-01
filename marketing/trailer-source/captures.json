@@ -1,0 +1,22 @@
+[
+  {
+    "id": "auction",
+    "start": 3.511,
+    "duration": 10.456
+  },
+  {
+    "id": "build",
+    "start": 2.694,
+    "duration": 11.582999999999998
+  },
+  {
+    "id": "workshop",
+    "start": 3.007,
+    "duration": 9.598
+  },
+  {
+    "id": "quests",
+    "start": 2.355,
+    "duration": 12.346
+  }
+]

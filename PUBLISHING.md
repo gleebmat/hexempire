@@ -12,9 +12,11 @@ Updated 24 November 2026. Recommended order: **own-site beta → itch.io → Cra
 | HexEmpire-portrait-test.apk | Installable Android test build, debug signed |
 | HexEmpire-unsigned.aab | Android bundle awaiting release signing |
 | HexEmpire-trailer-portrait.mp4 | Approximately one-minute advertisement |
-| HexEmpire-trailer-landscape.mp4 | Landscape version for YouTube/store pages |
-| HexEmpire-trailer-en.srt | English narration captions |
+| HexEmpire-desktop-trailer-v2.mp4 | New desktop edit: 48.55 seconds, 1080p 16:9 |
+| HexEmpire-desktop-trailer-v2.srt | English narration captions |
 | TRAILER-CREDITS.txt | Music attribution and narration details |
+| store-art/HexEmpire-icon-512.png | 512 × 512 Android store icon |
+| store-art/HexEmpire-feature-1024x500.png | 1024 × 500 store feature graphic |
 
 ## 1. Own website
 
@@ -54,7 +56,7 @@ Web and Android distribution can coexist. Google Play requires a signed Android 
 2. Install `HexEmpire-portrait-test.apk` on your phone. Test tutorial, login keyboard, background/resume, mute, shop/equipped skins, full matches and reconnection. This is debug signed. An older debug build signed differently may need uninstalling first; that removes local guest saves, so preserve signed-in progress first.
 3. Create the free game **HexEmpire**, retaining package ID `com.hexdomino.game`. The build uses Capacitor 8 and targets API 36. Check current target/API and device requirements during submission.
 4. Configure your upload key and Play App Signing, then build a signed release AAB. `HexEmpire-unsigned.aab` is **not upload-ready**. Keep keys/passwords outside the repository and never send them in chat.
-5. Prepare a 512 × 512 icon, 1024 × 500 feature graphic, phone screenshots and store description. Complete content rating, target audience, app access, ads and Data safety truthfully. No ads are enabled in this build. Guest practice is available; provide a review account for online features if requested.
+5. Use the supplied icon and feature graphic from `output/store-art/`; capture real phone screenshots and add your store description. Complete content rating, target audience, app access, ads and Data safety truthfully. No ads are enabled in this build. Guest practice is available; provide a review account for online features if requested.
 6. Use https://hexempire-game.web.app/privacy.html after completing operator disclosures, and https://hexempire-game.web.app/account-deletion.html for deletion requests. Signed-in Settings links there. Requests are manual: verify ownership and actually remove the requested account/data. [Deletion requirements](https://support.google.com/googleplay/android-developer/answer/13327111)
 7. Begin internal testing, then the required closed test. New personal accounts normally need **12 opted-in testers continuously for at least 14 days** before applying for production access. Gather real feedback; elapsed time alone is not approval. [Testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465)
 8. Resolve the pre-launch report and apply for production review. Native Google login remains unimplemented; Android currently offers email and guest access.
