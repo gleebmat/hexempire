@@ -17,6 +17,9 @@ for platform in ['web','itch','crazygames-basic']:
             rel=file.relative_to(root).as_posix()
             if rel=='ui/portal-config.js' and platform=='crazygames-basic':
                 z.writestr(rel,"window.HEXDOMINO_PORTAL=Object.freeze({provider:'crazygames',ads:false});")
+            elif rel=='index.html' and platform=='crazygames-basic':
+                # CrazyGames embeds games in 16:9 iframes (800x450 and up); the responsive game fills them, the portrait shell would leave a ~250px column.
+                z.write(file,'index.html')
             elif rel=='index.html':
                 z.write(file,'game.html');z.write(root/'portrait.html','index.html')
             else:z.write(file,rel)

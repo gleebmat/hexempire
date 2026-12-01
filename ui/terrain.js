@@ -148,7 +148,7 @@ for (const [key,id] of Object.entries(paintedTableIcons)) {
   MEDIEVAL_ICONS[key] = emblemIcon(id);
   BASE_INTERFACE_ICONS[key] = emblemIcon(id);
 }
-const questMapIcon = '<image href="assets/ui/quest-map.png" width="32" height="32"/>';
+const questMapIcon = '<image href="assets/ui/quest-map.webp" width="32" height="32"/>';
 MEDIEVAL_ICONS.quest = questMapIcon;
 BASE_INTERFACE_ICONS.quest = questMapIcon;
 setInterface(UI_MODE,false);

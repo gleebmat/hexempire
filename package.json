@@ -12,7 +12,7 @@
     "playwright": "1.62.1"
   },
   "scripts": {
-    "test": "node tests/economy.cjs && node tests/smoke.cjs && node tests/features.cjs && node tests/quest-modes.cjs && node tests/quest-cards.cjs && node tests/interface.cjs && node tests/workshops.cjs && node tests/court.cjs && node tests/network.cjs && node tests/festival.cjs && node tests/festival-service.cjs && node tests/reward-motion.cjs && node tests/royal-court.cjs && node tests/particles.cjs && node tests/treasury-polish.cjs && node tests/web-release.cjs && node tests/daily-cup.cjs && node tests/launch.cjs && node tests/account-link.cjs && node tests/reward-validation.cjs && node tests/android-web.cjs && node tests/portrait-release.cjs && node tests/native-account-ui.cjs"
+    "test": "node tests/economy.cjs && node tests/smoke.cjs && node tests/features.cjs && node tests/quest-modes.cjs && node tests/quest-cards.cjs && node tests/interface.cjs && node tests/workshops.cjs && node tests/court.cjs && node tests/network.cjs && node tests/festival.cjs && node tests/festival-service.cjs && node tests/reward-motion.cjs && node tests/royal-court.cjs && node tests/particles.cjs && node tests/treasury-polish.cjs && node tests/web-release.cjs && node tests/daily-cup.cjs && node tests/launch.cjs && node tests/account-link.cjs && node tests/reward-validation.cjs && node tests/android-web.cjs && node tests/header-layout.cjs && node tests/portrait-release.cjs && node tests/native-account-ui.cjs"
   },
   "description": "HexEmpire game source, web releases, Android shell and agent documentation"
 }
