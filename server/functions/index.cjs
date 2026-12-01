@@ -6,8 +6,10 @@ const {getDatabase}=require('firebase-admin/database');
 const {createHash}=require('node:crypto');
 const Cup=require('./cup.cjs');
 const config=JSON.parse(process.env.FIREBASE_CONFIG||'{}');
-initializeApp({databaseURL:process.env.FESTIVAL_DATABASE_URL||config.databaseURL||'https://hexdomino-6eea1-default-rtdb.europe-west1.firebasedatabase.app'});
+initializeApp({databaseURL:process.env.FESTIVAL_DATABASE_URL||config.databaseURL||'https://hexempire-game-default-rtdb.europe-west1.firebasedatabase.app'});
 const db=getDatabase(), eventRef=start=>db.ref('festivalPrivate/cups/'+start);
+const DailyCup=require('./daily-cup.cjs')({db,Cup:require('./shared/weekly-cup.js'),Fortune:require('./shared/fortune-rules.js')});
+exports.settleDailyRoyalCup=onSchedule({schedule:'*/5 19-23 * * *',timeZone:'Europe/Vienna',region:'us-central1',maxInstances:1,minInstances:0,memory:'256MiB',cpu:'gcf_gen1',timeoutSeconds:120},()=>DailyCup.tick());
 const fail=(code,message)=>{throw new HttpsError(code,message)};
 const validId=id=>typeof id==='string'&&/^[\w-]{1,128}$/.test(id);
 const objectValues=x=>Object.values(x||{});
@@ -55,7 +57,7 @@ async function pay(s,now){
   for(let i=0;i<tasks.length;i+=12)await Promise.all(tasks.slice(i,i+12).map(task=>task()));
   if(now>=Cup.clock(now,s.start).end+Cup.minute&&!s.closed)await eventRef(s.start).child('closed').set(true);
 }
-exports.royalFestival=onCall({region:'us-central1',maxInstances:12},async request=>{
+exports.royalFestival=onCall({region:'us-central1',maxInstances:2,minInstances:0,memory:'256MiB',cpu:'gcf_gen1',timeoutSeconds:60},async request=>{
   const uid=request.auth?.uid;if(!validId(uid))fail('unauthenticated','Sign in to enter the festival.');
   const a=request.data||{},now=Date.now(),start=Cup.weekStart(now),h=a.heat;
   if(a.action==='hall'){

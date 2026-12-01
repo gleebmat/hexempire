@@ -1,0 +1,16 @@
+tmp/
+output/
+node_modules/
+firebase-debug.log*
+.firebase/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*service-account*.json
+*serviceAccount*.json
+*.jks
+*.keystore
+web-site/dist/
+android/
