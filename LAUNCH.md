@@ -41,4 +41,4 @@ These checks do not replace physical-phone tests, real OAuth consent, hosted por
 3. Verify the root page and `game.html` frame, returning saves and a full match. Keep a previous archive for rollback.
 4. For shared economy/Cup changes, run `node scripts/prepare-server.cjs`, test, then deploy the two named functions using `server/firebase.json`. Do not deploy the retired weekly function.
 
-Android source is on `codex/portrait-publication` in the existing repository. Keep package ID `com.hexdomino.game`. Release signing is separate; a debug APK or unsigned AAB is not a production submission.
+Android source is on `main` in the existing repository. Keep package ID `com.hexdomino.game`. Release signing is separate; a debug APK or unsigned AAB is not a production submission.

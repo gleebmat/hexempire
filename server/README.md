@@ -1,6 +1,6 @@
 # Current daily Cup status
 
-Current code: daily 20:00 Europe/Vienna, registration 19:45–20:10. LAUNCH.md records the successful Blaze deployment on 24 November 2026; this handover is not a new live-console verification. See ../docs/AGENT-HANDOVER.md. Prepare shared rules before targeted deployment.
+Current code: daily 20:00 Europe/Vienna, registration 19:45–20:10. LAUNCH.md records the successful Blaze deployment on 24 November 2026; this document is not a new live-console verification. See ../docs/DEVELOPER-GUIDE.md. Prepare shared rules before targeted deployment.
 
 # Royal festival service
 

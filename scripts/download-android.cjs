@@ -7,7 +7,7 @@ const {Readable,Transform}=require('stream'),{pipeline}=require('stream/promises
  const headers={Authorization:'Bearer '+c.password,Accept:'application/vnd.github+json','User-Agent':'HexEmpire-build'};
  const api='https://api.github.com/repos/gleebmat/hexdominio';
  async function json(url){const r=await fetch(url,{headers,signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error('GitHub request failed: '+r.status);return r.json()}
- const v=await json(api+'/actions/runs?branch=codex%2Fportrait-publication&per_page=1'),run=v.workflow_runs[0];
+ const v=await json(api+'/actions/runs?branch=main&per_page=1'),run=v.workflow_runs[0];
  console.log(JSON.stringify({id:run.id,status:run.status,conclusion:run.conclusion,url:run.html_url}));
  if(run.conclusion!=='success')return;
  const items=await json(api+'/actions/runs/'+run.id+'/artifacts');

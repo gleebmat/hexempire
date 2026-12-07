@@ -25,7 +25,7 @@ package=json.loads((dest/'package.json').read_text())
 source=json.loads((root/'package.json').read_text())
 package.setdefault('scripts',{}).update(source['scripts'])
 package.setdefault('devDependencies',{}).update(source['devDependencies'])
-package['description']='HexEmpire game source, web releases, Android shell and agent documentation'
+package['description']='HexEmpire game source, web releases, Android shell and developer documentation'
 (dest/'package.json').write_text(json.dumps(package,indent=2)+'\n')
 marketing=dest/'marketing'
 for name in ['HexEmpire-desktop-trailer-v2.mp4','HexEmpire-desktop-trailer-v2.srt']:
@@ -34,4 +34,4 @@ for path in (root/'output/trailer-desktop').iterdir():
     if path.suffix in ('.webm','.wav') and not path.name.startswith(('narration','effects')) or path.name in ['hero.png','heroic-age.mp3','timing.json','storyboard.json','captures.json','motion-captures.json','music-license.json']:
         copy(path,marketing/'trailer-source'/path.name)
 copy(root/'docs/TRAILER.md',marketing/'README.md')
-print('Prepared source, agent docs and desktop trailer; existing Android project retained.')
+print('Prepared source, developer docs and desktop trailer; existing Android project retained.')
