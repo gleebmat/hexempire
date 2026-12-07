@@ -1,7 +1,7 @@
 name: Portrait Android build
 on:
   push:
-    branches: [main, 'codex/portrait-publication']
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

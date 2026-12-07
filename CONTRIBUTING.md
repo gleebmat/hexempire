@@ -1,10 +1,10 @@
 # Working on HexEmpire
 
-Read `docs/AGENT-HANDOVER.md`, `README.md`, and `LAUNCH.md` before changing the game. The handover distinguishes current code from historical release evidence and unfinished release gates.
+Read `docs/DEVELOPER-GUIDE.md`, `README.md`, and `LAUNCH.md` before changing the game. The guide distinguishes current code from historical release evidence and unfinished release gates.
 
 - Root `index.html` plus `ui/` and `assets/` are the editable game source. Do not edit generated `web-site/dist/` or Android `www/` as the only copy of a fix.
 - Preserve account UIDs, storage keys, cosmetic IDs and the `hexempire-game` Firebase project. Never run the one-time migration script as a normal release step.
-- The published shell remains portrait. The new marketing trailer is desktop-only, 1920×1080; that request did not change the game's orientation policy.
+- The published shell remains portrait. The new marketing trailer is desktop-only, 1920×1080; it does not change the game's orientation policy.
 - Keep the medieval visual style and actual resource meaning. Test touch targets, text wrapping and image alignment at small widths after UI changes.
 - Daily Cup rules live in `ui/weekly-cup.js` despite the historical filename. Run `node scripts/prepare-server.cjs` after shared Cup/economy changes.
 - Run relevant tests and report actual results. Do not claim physical-device, live multiplayer or security certification from browser emulation.

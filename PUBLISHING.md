@@ -61,7 +61,7 @@ Web and Android distribution can coexist. Google Play requires a signed Android 
 7. Begin internal testing, then the required closed test. New personal accounts normally need **12 opted-in testers continuously for at least 14 days** before applying for production access. Gather real feedback; elapsed time alone is not approval. [Testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465)
 8. Resolve the pre-launch report and apply for production review. Native Google login remains unimplemented; Android currently offers email and guest access.
 
-Builds: https://github.com/gleebmat/hexdominio/actions, branch `codex/portrait-publication`. The workflow produces a test APK and unsigned bundle. No Play listing has been submitted.
+Builds: https://github.com/gleebmat/hexdominio/actions, branch `main`. The workflow produces a test APK and unsigned bundle. No Play listing has been submitted.
 
 ## Release limits and monetization
 

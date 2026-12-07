@@ -1,6 +1,6 @@
-# HexEmpire agent handover
+# HexEmpire developer guide
 
-Updated 1 December 2026. Start here rather than reconstructing the project from the long original conversation.
+Updated 1 December 2026. Start here before changing the project.
 
 ## Product and priorities
 
@@ -47,7 +47,7 @@ Realtime Database includes private user profiles under users, public profile dis
 
 Current code: daily 20:00 Europe/Vienna, registration 19:45–20:10, daylight-saving aware, displayed in the player's time zone. Five matches reshuffle entrants; Master bots fill missing seats. Sum of crowns determines standings, with ties and medal/reward receipts handled in the rules. Human scorecards use majority confirmation; this is not trusted move replay or protection from collusion.
 
-`settleDailyRoyalCup` checks every five minutes during hours 19–23 Vienna time, minimum zero instances and maximum one. `royalFestival` is the retained callable, maximum two instances. The legacy weekly `settleRoyalCup` export remains for compatibility; do not deploy it casually. `LAUNCH.md` records successful deployment on 24 November; this handover is not a new live-console verification.
+`settleDailyRoyalCup` checks every five minutes during hours 19–23 Vienna time, minimum zero instances and maximum one. `royalFestival` is the retained callable, maximum two instances. The legacy weekly `settleRoyalCup` export remains for compatibility; do not deploy it casually. `LAUNCH.md` records successful deployment on 24 November; this guide is not a new live-console verification.
 
 Blaze was enabled by the owner after the earlier free-beta decision. Budget alerts are not hard spending caps. Do not promise zero cost. See `server/README.md` and `LAUNCH.md` for deployment and remaining security gates.
 
@@ -69,7 +69,7 @@ Open `/index.html` for the editable wide-capable source. Published output uses `
 
 The GitHub repository also preserves Capacitor configuration, `www/`, and its Android workflow. Android builds consume www, so synchronize only from a freshly prepared web build when deliberately releasing Android. Package ID remains com.hexdomino.game. Signing keys must stay outside the repository. No Android changes were needed for the desktop trailer.
 
-## Deployment and next-agent checklist
+## Deployment checklist
 
 1. Read `LAUNCH.md`, `PUBLISHING.md`, `ECONOMY.md`, `CREDITS.md` and `server/README.md` for detailed responsibilities.
 2. Verify branch, diff and tests before editing; publication branch contains the source tree as well as existing Android files.
@@ -80,4 +80,4 @@ The GitHub repository also preserves Capacitor configuration, `www/`, and its An
 7. Test actual phones, OAuth and portal-hosted iframes. Thirty languages are selectable, but nineteen remain Beta with English fallbacks. Do not advertise complete translations.
 8. Native Google login, release signing, Play testing, portal acceptance/identity integration, enabled ads and full anti-cheat validation remain open. No store acceptance or publication is implied by a GitHub push.
 
-See `docs/TRAILER.md` for the new desktop trailer, provenance and reproduction steps. `docs/VERIFICATION.md` records the checks performed for this handover.
+See `docs/TRAILER.md` for the new desktop trailer, provenance and reproduction steps. `docs/VERIFICATION.md` records the checks performed for this release.

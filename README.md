@@ -4,7 +4,7 @@ A portrait kingdom-building game for browsers, with an Android test build.
 
 Play: https://hexempire-game.web.app
 
-- [Agent handover and architecture](docs/AGENT-HANDOVER.md)
+- [Developer guide and architecture](docs/DEVELOPER-GUIDE.md)
 - [Desktop trailer and credits](docs/TRAILER.md)
 - [Publication verification](docs/VERIFICATION.md)
 - [Current release and verification](LAUNCH.md)
@@ -29,7 +29,7 @@ Source `index.html` is the game. `portrait.html` is the publishing shell. Run `p
 
 Run `npm test` for game/regression checks, then the portrait shell test against the prepared distribution. Browser tests use Playwright. The game source can also be served directly for development.
 
-The Android branch `codex/portrait-publication` in https://github.com/gleebmat/hexdominio uses Capacitor 8, package ID `com.hexdomino.game`, and the same web assets. Its workflow creates a debug test APK and unsigned release bundle. Google Play needs separate release signing and device/closed testing. Android currently supports email and guest login; the website also supports Google.
+The Android project on `main` in https://github.com/gleebmat/hexdominio uses Capacitor 8, package ID `com.hexdomino.game`, and the same web assets. Its workflow creates a debug test APK and unsigned release bundle. Google Play needs separate release signing and device/closed testing. Android currently supports email and guest login; the website also supports Google.
 
 Frontend updates preserve database records and stable item/account IDs. Guest saves are origin-specific. Never rerun account migration as part of ordinary deployment. Thirty languages are selectable; nineteen remain Beta with some English fallbacks.
 

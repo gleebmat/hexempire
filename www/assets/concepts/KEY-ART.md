@@ -10,4 +10,4 @@ Each key was edited separately with the built-in image-generation tool, referenc
 | Epic | Silver, purple fleur-de-lis and amethyst | exec-22f996be-9382-4f5b-b139-ebe07097477c.png |
 | Legendary | Gold ruby crown | exec-effc3d7b-c101-410c-935f-308cf5b88f04.png |
 
-Original outputs are in `C:/Users/glebs/.codex/generated_images/01a1a8ed-d87b-7ba1-a5d7-b84a05b277f2/`. Production copies are `assets/ui/treasury/key-0.webp` through `key-4.webp`. Conversion changed the file format only.
+Production copies are `assets/ui/treasury/key-0.webp` through `key-4.webp`. Conversion changed the file format only.
