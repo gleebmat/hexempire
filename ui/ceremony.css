@@ -1,0 +1,99 @@
+/* Chest-opening ceremony (ui/ceremony.js). */
+#treasure-dialog .reveal-scroll.chest-ceremony{width:min(560px,94vw);max-width:none;padding:18px 18px 16px;text-align:center;overflow:hidden}
+.chest-ceremony .ceremony-stage{--tint:#d8c9a3;position:relative;display:grid;place-items:center;height:min(230px,34vh);margin:2px auto 6px;cursor:pointer;isolation:isolate}
+.chest-ceremony .ceremony-stage::before{content:"";position:absolute;inset:8% 14%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--tint) 55%,transparent),transparent);opacity:.35;transition:opacity .5s,transform .5s;z-index:-1}
+.ceremony-rays{position:absolute;width:min(420px,88vw);aspect-ratio:1;border-radius:50%;z-index:-2;opacity:0;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--tint) 70%,transparent) 0 6deg,transparent 6deg 22deg);
+  -webkit-mask:radial-gradient(closest-side,#000 18%,transparent 72%);mask:radial-gradient(closest-side,#000 18%,transparent 72%)}
+.ceremony-chest{grid-area:1/1;width:auto;height:min(180px,27vh);max-width:72%;object-fit:contain;filter:drop-shadow(0 12px 14px #0009)}
+.ceremony-chest.open-art{opacity:0;transform:scale(.9)}
+.ceremony-burst{grid-area:1/1;position:relative;width:0;height:0;pointer-events:none}
+.ceremony-burst i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--tint);box-shadow:0 0 10px var(--tint);opacity:0}
+
+/* Prize cards */
+.ceremony-prizes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:118px;margin:4px 0 12px}
+.ceremony-card{--edge:#c9b07a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:118px;min-height:112px;padding:10px 6px;box-sizing:border-box;
+  border:1px solid var(--edge);border-radius:14px 4px;background:linear-gradient(180deg,#2c3a2f,#1b241d);box-shadow:inset 0 0 0 1px #ffffff10,0 6px 16px #0007;opacity:0;transform:translateY(34px) scale(.7)}
+.ceremony-card.r1{--edge:#8fcf9c}.ceremony-card.r2{--edge:#6fb8ee}.ceremony-card.r3{--edge:#d79cf0}.ceremony-card.r4{--edge:#f4c25a}
+.ceremony-card.k-gems{--edge:#e48a7a}.ceremony-card.k-particles{--edge:#8fdcec}
+.ceremony-art .prize-mark{display:flex;flex-direction:column;align-items:center;gap:3px;transform:none}
+.ceremony-art .prize-mark :is(img,svg){width:52px!important;height:52px!important;object-fit:contain}
+.ceremony-art .prize-mark b{font:700 22px/1 Cinzel,Georgia,serif;color:#fff3c4;text-shadow:0 2px 2px #000a}
+.ceremony-card>span{font-size:12px;line-height:1.2;color:#e9dcb8;max-width:100%;overflow-wrap:anywhere}
+
+.ceremony-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.ceremony-actions button{min-width:150px}
+.ceremony-again{background:linear-gradient(180deg,#4b3a1c,#2f2412);border:1px solid #d9b36a;color:#ffe9b8}
+.ceremony-again small{opacity:.8;margin-left:4px}
+.chest-ceremony .ceremony-actions{opacity:0}
+
+/* Charging: the chest trembles and the glow gathers. */
+.chest-ceremony.charging .sealed-art{animation:chest-tremble 1.05s cubic-bezier(.36,.07,.19,.97) both}
+.chest-ceremony.charging .ceremony-stage::before{animation:glow-gather 1.05s ease-in both}
+@keyframes chest-tremble{0%{transform:scale(.6) translateY(30px);opacity:0}18%{transform:scale(1);opacity:1}30%,50%,70%,90%{transform:rotate(-3deg) scale(1.02)}40%,60%,80%{transform:rotate(3deg) scale(1.04)}100%{transform:scale(1.08)}}
+@keyframes glow-gather{from{opacity:.2;transform:scale(.6)}to{opacity:.95;transform:scale(1.15)}}
+
+/* Opened: flash, rays, lid up, motes fly, cards rise one after another. */
+.chest-ceremony.opened .sealed-art{animation:none;opacity:0}
+.chest-ceremony.opened .open-art{opacity:1;transform:none;animation:lid-pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.chest-ceremony.opened .ceremony-stage::before{opacity:.9;transform:scale(1.2);animation:none}
+.chest-ceremony.opened .ceremony-rays{opacity:.7;animation:rays-in .6s ease-out both,rays-turn 14s linear infinite}
+.chest-ceremony.opened .ceremony-burst i{animation:mote 1s var(--t) cubic-bezier(.15,.7,.3,1) both}
+.chest-ceremony.opened .ceremony-card{animation:card-rise .55s calc(.28s + var(--n)*.16s) cubic-bezier(.2,1.3,.4,1) both}
+.chest-ceremony.opened .ceremony-actions{opacity:1;transition:opacity .4s .9s}
+.chest-ceremony.opened.legendary .ceremony-card.r4,.chest-ceremony.opened.epic .ceremony-card.r3{box-shadow:0 0 0 1px var(--edge),0 0 18px color-mix(in srgb,var(--edge) 60%,transparent),0 6px 16px #0007}
+@keyframes lid-pop{0%{transform:scale(.88)}100%{transform:scale(1)}}
+@keyframes rays-in{from{opacity:0;transform:scale(.4)}to{opacity:.7;transform:scale(1)}}
+@keyframes rays-turn{to{rotate:360deg}}
+@keyframes mote{0%{opacity:1;transform:rotate(var(--a)) translateX(0) scale(1.2)}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d)) scale(.3)}}
+@keyframes card-rise{0%{opacity:0;transform:translateY(34px) scale(.7)}100%{opacity:1;transform:none}}
+
+/* Calm mode: final state, no motion. */
+.chest-ceremony.calm *{animation:none!important;transition:none!important}
+.chest-ceremony.calm .ceremony-card,.chest-ceremony.calm .ceremony-actions{opacity:1;transform:none}
+.chest-ceremony.calm .ceremony-rays{opacity:.45}
+
+@media (max-width:420px){
+  .ceremony-card{width:96px;min-height:98px}
+  .ceremony-art .prize-mark :is(img,svg){width:42px!important;height:42px!important}
+  .ceremony-art .prize-mark b{font-size:19px}
+  .ceremony-actions button{min-width:0;flex:1}
+}
+@media (max-height:480px){
+  .chest-ceremony .ceremony-stage{height:120px}
+  .ceremony-chest{height:110px}
+  .ceremony-prizes{min-height:0;margin:2px 0 8px}
+  .ceremony-card{min-height:84px;padding:6px}
+}
+
+/* Gift, wheel and road rewards: items lift in one by one. */
+.reward-ceremony .reward-item{animation:card-rise .5s calc(.15s + var(--order,0)*.14s) cubic-bezier(.2,1.3,.4,1) both}
+@media (prefers-reduced-motion:reduce){.reward-ceremony .reward-item{animation:none}}
+#treasure-dialog .chest-ceremony img.ceremony-chest{width:auto;height:min(190px,28vh);max-width:80%;max-height:none}
+@media (max-height:480px){#treasure-dialog .chest-ceremony img.ceremony-chest{height:110px}}
+@media (max-height:480px) and (orientation:landscape){
+  #treasure-dialog .reveal-scroll.chest-ceremony{width:min(680px,94vw);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto 1fr auto;column-gap:14px;align-items:center;padding:12px 14px}
+  .chest-ceremony>h2{grid-column:1/-1;margin:0 0 4px}
+  .chest-ceremony .ceremony-stage{grid-column:1;grid-row:2/4;height:170px;margin:0}
+  #treasure-dialog .chest-ceremony img.ceremony-chest{height:130px}
+  .chest-ceremony .ceremony-prizes{grid-column:2;grid-row:2;margin:0}
+  .chest-ceremony .ceremony-actions{grid-column:2;grid-row:3;margin-top:8px}
+  .ceremony-card{width:100px;min-height:92px}
+}
+
+/* Crown Road claim: a wax seal with the tier reached, then the cards. */
+.road-ceremony{text-align:center}
+.road-seal{display:grid;place-items:center;align-content:center;width:86px;height:86px;margin:4px auto 10px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#c4473a,#7c1f18 70%);box-shadow:inset 0 -4px 8px #0006,inset 0 3px 6px #ffffff30,0 6px 14px #0008;color:#ffe9b8;animation:seal-stamp .5s cubic-bezier(.2,1.5,.4,1) both}
+.road-seal b{font:700 30px/1 Cinzel,Georgia,serif;text-shadow:0 2px 2px #0008}
+.road-seal small{font:600 11px/1.2 Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase}
+.road-ceremony .ceremony-card{animation:card-rise .5s calc(.35s + var(--n)*.14s) cubic-bezier(.2,1.3,.4,1) both}
+.road-design-card{width:150px}
+.road-design-card .road-design img{max-width:100%;height:70px;object-fit:contain}
+@keyframes seal-stamp{0%{opacity:0;transform:scale(1.8) rotate(-12deg)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.road-seal,.road-ceremony .ceremony-card{animation:none;opacity:1;transform:none}}
+#treasure-dialog .reveal-scroll.road-ceremony{width:min(620px,94vw);max-width:none}
+/* The stage keeps the older .opening/.unsealed/.opened-prizes hooks; switch their old motion off here. */
+.chest-ceremony .ceremony-chest.unsealed,.chest-ceremony .ceremony-prizes.opened-prizes,.chest-ceremony .opened-prizes .prize-mark{animation:none}
+.chest-ceremony.opened .ceremony-chest.open-art{animation:lid-pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.chest-ceremony .opening>img{filter:drop-shadow(0 12px 14px #0009)}

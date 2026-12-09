@@ -5,9 +5,14 @@ function charterQuest(d){
 }
 function soundFinalStandings(game){
   if(game.finaleHeard)return;game.finaleHeard=true;
-  if(game.cup?.live)setTimeout(()=>{
-    if(G===game&&game.phase==='end'&&!document.hidden&&!$('#treasure-dialog'))A.cupReturn();
-  },14000);
+  // The next Cup draw opens as soon as every table reports, with a 90-second check-in.
+  // Keep trying to return; after 40 seconds return even over a reward dialog or a hidden tab.
+  if(game.cup?.live){const began=Date.now();(function back(){
+    if(G!==game||game.phase!=='end')return;
+    const waited=Date.now()-began;
+    if(waited>=14000&&(waited>=40000||!document.hidden&&!$('#treasure-dialog'))){$('#treasure-dialog')?.remove();A.cupReturn();return}
+    setTimeout(back,2000);
+  })()}
   if(!SOUND_ON||!SFXON||!VOL)return;
   const win=me().score===Math.max(...game.P.map(p=>p.score));
   const melody=win?[392,523.25,659.25,783.99,1046.5]:[293.66,392,493.88,587.33,783.99];

@@ -13,7 +13,7 @@ new vm.Script(source.match(/<script>([\s\S]*?)<\/script>/)[1]);
 assert(!source.includes('function potential('), 'Tile gain calculator should be removed');
 
 async function settle(page) {
-  await page.waitForFunction(() => !document.querySelector('#gv')?.getAnimations({subtree:true}).some(a=>a.playState==='running'));
+  await page.waitForFunction(() => !document.querySelector('#gv')?.getAnimations({subtree:true}).some(a=>a.playState==='running'&&a.effect?.getTiming().iterations!==Infinity));
 }
 async function geometry(page, label) {
   await settle(page);

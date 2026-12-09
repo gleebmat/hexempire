@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
 (async()=>{const b=await chromium.launch(),report={screens:[],errors:[]};try{
  const p=await b.newPage({reducedMotion:'reduce'});p.on('pageerror',e=>report.errors.push(e.message));await p.route('https://**/*',r=>r.abort());await p.addInitScript(()=>{window.HEX_TEST_NO_INVITE=true});await p.goto(pathToFileURL(path.resolve('index.html')).href);
  await p.evaluate(()=>{S.set('hx',{n:'AlexandertheGreatKing',a:'p01'});S.set('hxg',{d:1234567,rp:99999,t:5,guide:{offered:true,tips:{quests:true,shop:true,glory:true}},treasury:{particles:1234,keys:{0:125,4:15},chests:{0:30,4:10}}})});await p.reload();await p.locator('[data-a=play]').click();
- const screens=['title','choice','auth','register','menu','settings','feedback','quests','go','qm','mp','jnm','shop','avatars','hexes','kingdoms','supplies','inventory','gifts','spin','particles','deal','cup','glory','hof','myRuler','bid','res','place','sum','end'];
+ const screens=['title','choice','auth','register','menu','settings','feedback','quests','go','qm','mp','jnm','shop','avatars','hexes','kingdoms','supplies','inventory','gifts','spin','particles','deal','cup','road','tribute','glory','hof','myRuler','bid','res','place','sum','end'];
  for(const [w,h]of [[1366,768],[360,800],[800,360],[320,568]]){
   await p.setViewportSize({width:w,height:h});
   for(const screen of screens){
@@ -18,7 +18,25 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
      const label=(el.dataset.a||el.className||el.tagName)+': '+el.textContent.trim().slice(0,35);
      if(r.left<-2||r.top<-2||r.right>innerWidth+2||r.bottom>innerHeight+2)out.push('Outside '+label);
      for(const n of el.childNodes)if(n.nodeType===3&&n.textContent.trim()){const range=document.createRange();range.selectNodeContents(n);for(const t of range.getClientRects())if(t.width&& (t.left<r.left-2||t.right>r.right+2||t.top<r.top-2||t.bottom>r.bottom+2))out.push('Text exceeds '+label)}
-    }return [...new Set(out)];
+    }
+    // Text drawn over other text: compare line boxes of text nodes from different elements.
+    const lines=[];const walk=document.createTreeWalker(document.querySelector('#app'),NodeFilter.SHOW_TEXT);
+    for(let n=walk.nextNode();n;n=walk.nextNode()){
+     const host=n.parentElement;if(!n.textContent.trim()||!host||host.closest('[inert],[aria-hidden=true],svg,details[open]>p'))continue;
+     const st=getComputedStyle(host);if(st.visibility==='hidden'||+st.opacity===0)continue;
+     const range=document.createRange();range.selectNodeContents(n);
+     for(const t of range.getClientRects())if(t.width>2&&t.height>2&&t.bottom>0&&t.top<innerHeight)lines.push({host,t,text:n.textContent.trim().slice(0,24)});
+    }
+    const clipped=(host,t)=>{for(let a=host;a&&a.id!=='app';a=a.parentElement){const st=getComputedStyle(a);if(/auto|scroll|hidden|clip/.test(st.overflow+st.overflowX+st.overflowY)){const r=a.getBoundingClientRect();if(t.bottom<r.top+2||t.top>r.bottom-2||t.right<r.left+2||t.left>r.right-2)return true}}return false};
+    const shown=lines.filter(l=>!clipped(l.host,l.t));
+    for(let i=0;i<shown.length;i++)for(let j=i+1;j<shown.length;j++){
+     const A=shown[i],B=shown[j];if(A.host===B.host)continue;
+     const vis=l=>{let r={left:l.t.left,right:l.t.right,top:l.t.top,bottom:l.t.bottom};for(let a=l.host;a&&a.id!=='app';a=a.parentElement){const st=getComputedStyle(a);if(/hidden|clip|auto|scroll/.test(st.overflow+st.overflowX)){const b=a.getBoundingClientRect();r={left:Math.max(r.left,b.left),right:Math.min(r.right,b.right),top:Math.max(r.top,b.top),bottom:Math.min(r.bottom,b.bottom)}}}return r};
+     const a1=vis(A),b1=vis(B);A.t=a1;B.t=b1;
+     const x=Math.min(A.t.right,B.t.right)-Math.max(A.t.left,B.t.left),y=Math.min(A.t.bottom,B.t.bottom)-Math.max(A.t.top,B.t.top);
+     if(x>3&&y>Math.min(A.t.height,B.t.height)*.35)out.push('Text overlaps: "'+A.text+'" / "'+B.text+'"');
+    }
+    return [...new Set(out)];
    });report.screens.push({w,h,screen,issues});
    await p.screenshot({path:`output/audit-${w}-${screen}.png`});
   }

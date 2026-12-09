@@ -81,7 +81,7 @@ async function screens(){
    for(let i=1;i<=5;i++){
     const {assigned:t}=await festivalCall('table',{start:stamp});
     if(t.heat!==i||t.seats.length!==1)throw Error('Wrong solo table');
-    await festivalCall('start',{start:stamp,heat:i});
+    await festivalCall('start',{start:stamp,heat:i,code:t.code});
     const id=['cup',stamp,i,t.tid].join('-');await ref('users/Elin/pr/results/'+id).set({d:100,pl:2});
     acc.pr=(await ref('users/Elin/pr').once()).val();now+=100000;
     await festivalCall('report',{start:stamp,heat:i,scores:[500]});

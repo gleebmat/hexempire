@@ -1151,7 +1151,7 @@ Object.assign(A,{
  addbot:()=>{if(LB.length<4){const u=LB.map(x=>x.a);LB.push({n:shuf([...NM]).find(n=>!LB.some(x=>x.n===n))||'Bot',a:AV.find(a=>!u.includes(a))||AV[rnd(8)],bot:1,botLevel:'medium',id:'bot'+Date.now()+'-'+Math.random().toString(36).slice(2,8)});lobbyBC()}},
  rmbot:()=>{const i=LB.map(x=>x.bot).lastIndexOf(1);if(i>=0){LB.splice(i,1);lobbyBC()}},
  begin:()=>{if(!NET?.host||G||LB.length<(NET.cup?1:2))return;
- if(NET.cup&&(!NET.cup.authorized||LB.length!==NET.cup.seats.length))return;
+ if(NET.cup&&(!NET.cup.authorized||LB.length!==NET.cup.seats.length&&!NET.cup.lateStart))return;
  while(LB.length<4){const used=LB.map(p=>p.a);LB.push({n:NM.find(n=>!LB.some(p=>p.n===n))||'Bot',a:AV.find(a=>!used.includes(a))||'p01',bot:1,botLevel:NET.cup?'master':'medium',id:'fill-'+LB.length})}
  const L=LB.map(x=>({n:x.n+(x.bot?' (bot)':''),a:x.a,t:x.t||0,me:x.id==='host'?1:0,h:x.bot?0:1,bot:!!x.bot,botLevel:validBotLevel(x.botLevel),pid:x.id,skins:x.id==='host'?mySkins():knownSkins(x.skins)}));start(L)},
  leave:()=>{const n=NET;NET=null;netClose(n);G=null;LB=[];stop();menu()},
@@ -1473,5 +1473,9 @@ shopItems=function(){
 <link rel="stylesheet" href="ui/quest-cards.css">
 <link rel="stylesheet" href="ui/audit-polish.css">
 <link rel="stylesheet" href="ui/portrait-release.css">
+<link rel="stylesheet" href="ui/live.css">
+<link rel="stylesheet" href="ui/ceremony.css">
 <script src="ui/portrait-release.js"></script>
+<script src="ui/royal-road.js"></script>
+<script src="ui/ceremony.js"></script>
 <script>boot();</script></body></html>

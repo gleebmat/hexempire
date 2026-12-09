@@ -61,6 +61,35 @@ const Fortune = (() => {
     if(rng()<.60)drops.push({kind:'particles',n:3+Math.floor(rng()*4)});
     return drops;
   }
+  /* Crown Road: a free monthly track. Every finished match earns Glory; each 80 Glory
+     unlocks a tier. Tier 30 grants the season's legendary keep design. */
+  const passTiers=30,passStep=80;
+  const season=t=>{const d=new Date(t);return d.getUTCFullYear()*100+d.getUTCMonth()+1};
+  const seasonEnds=t=>{const d=new Date(t);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1)};
+  function passState(p,now){
+    const s=season(now);if(!p.pass||p.pass.s!==s)p.pass={s,g:0,claimed:{}};
+    p.pass.claimed||={};return p.pass;
+  }
+  const passTier=g=>Math.min(passTiers,Math.floor((g||0)/passStep));
+  function passReward(tier){
+    if(tier===passTiers)return [{kind:'design'}];
+    if(tier%5===0)return [item('chests',tier/5-1),item('keys',tier/5-1)];
+    if(tier%3===0)return [{kind:'particles',n:8}];
+    return [gems(30+tier*5)];
+  }
+  // A win streak adds 10 Glory per consecutive victory after the first, up to +30.
+  const streakGlory=streak=>Math.min(3,Math.max(0,(streak||0)-1))*10;
+  function matchGlory(pl,quest,firstWin,cup,streak){
+    return ((25+[45,30,20,12][Math.max(0,Math.min(3,pl-1))]+(quest?20:0))*(cup?2:1))+(firstWin?40:0)+(pl===1?streakGlory(streak):0);
+  }
+  /* Royal Tribute: the kingdom collects Gems while the ruler is away, up to eight hours.
+     Higher arenas collect faster: 6, 10, 14, 18, 22 and 26 Gems per hour. */
+  const tributeHours=8,tributeRate=tier=>6+4*Math.max(0,Math.min(5,tier||0));
+  function tributeDue(p,now){
+    const t=treasury(p);if(!t.tributeAt||now<=t.tributeAt)return 0;
+    return Math.floor(Math.min(tributeHours,(now-t.tributeAt)/3600000)*tributeRate(p.t));
+  }
+  const clock=()=>typeof treasureTime==='function'?treasureTime():Date.now();
   function giftIndex(t,today){return t.giftDay===today?t.giftIndex:t.giftDay===today-1?((t.giftIndex||0)+1)%7:0}
   function apply(p,c){
     // Reject damaged/replayed command payloads before touching a saved balance.
@@ -71,6 +100,27 @@ const Fortune = (() => {
     if(c.kind==='finish'&&(!identifier(c.id)||![c.sc,c.d,c.rp,c.questGems??0,c.questCrowns??0].every(amount)||!Number.isInteger(c.pl)||c.pl<1||c.pl>4||!Array.isArray(c.thresholds)||!c.thresholds.length||c.thresholds.some((n,i)=>!amount(n)||(i>0&&n<=c.thresholds[i-1]))||c.daily&&!amount(c.daily.day)))return null;
     if(['cupMatch','cupPrize'].includes(c.kind)&&(!Array.isArray(c.prizes)||c.prizes.some(v=>!v||!amount(v.n)||!['gems','particles','keys','chests'].includes(v.kind)||['keys','chests'].includes(v.kind)&&(!Number.isInteger(v.r)||!rarities[v.r]))))return null;
     const t=treasury(p),d=c.day;
+    if(c.kind==='tribute'){
+      const now=clock();
+      if(!Number.isSafeInteger(c.at)||c.at>now+60000)return null;
+      if(!t.tributeAt){t.tributeAt=c.at;return {prizes:[],started:true}}
+      if(c.at<=t.tributeAt)return {existing:true,prizes:[]};
+      const n=tributeDue(p,c.at);if(n<1)return null;
+      p.d=(p.d||0)+n;t.tributeAt=c.at;return {prizes:[gems(n)]};
+    }
+    if(c.kind==='passClaim'){
+      const tier=c.tier,pass=passState(p,clock());
+      if(!Number.isInteger(tier)||tier<1||tier>passTiers||c.season!==pass.s||pass.claimed[tier]||passTier(pass.g)<tier)return null;
+      let prizes=passReward(tier);
+      if(prizes[0].kind==='design'){
+        if(!identifier(c.design))return null;
+        const owned=(p.cosmetics||={}).owned||={};
+        if(owned[c.design])prizes=[gems(2000)];
+        else{owned[c.design]=1;prizes=[{kind:'design',id:c.design}]}
+      }
+      pass.claimed[tier]=true;credit(p,prizes.filter(v=>v.kind!=='design'));
+      return {prizes,tier};
+    }
     if(c.kind==='adChest'){
       if(typeof c.id!=='string'||!/^[a-zA-Z0-9-]{8,100}$/.test(c.id)||!Number.isSafeInteger(d)||!Number.isSafeInteger(c.at)||day(c.at)!==d)return null;
       const ads=t.ads||={receipts:{}};ads.receipts||={};
@@ -144,6 +194,12 @@ const Fortune = (() => {
         daily[c.daily.day]={score:c.sc,place:c.pl,id:c.id};
       }
       const drops=loot(c.id+'/'+c.owner),previous=p.t||0,reward={d:c.d+(c.questGems??0),rp:c.rp,pl:c.pl,t0:previous,sc:c.sc,real:!!c.real,questGems:c.questGems??0,questCrowns:c.questCrowns??0,drops};
+      // First victory of the day doubles the match Gems (at least 50) and adds Glory.
+      const now=clock(),today=day(now),firstWin=c.pl===1&&t.winDay!==today;
+      if(firstWin){reward.firstWin=Math.max(50,c.d);reward.d+=reward.firstWin;t.winDay=today}
+      t.streak=c.pl===1?(t.streak||0)+1:0;if(t.streak>1){reward.streak=t.streak;reward.streakGlory=streakGlory(t.streak)}
+      const pass=passState(p,now);reward.passFrom=pass.g;
+      pass.g+=matchGlory(c.pl,(c.questGems??0)>0,firstWin,c.id.startsWith('cup-'),t.streak);reward.glory=pass.g-reward.passFrom;
       p.d=(p.d||0)+reward.d;p.rp=Math.max(c.thresholds[previous]||0,p.rp||0)+c.rp;
       while(c.thresholds[(p.t||0)+1]!=null&&p.rp>=c.thresholds[(p.t||0)+1])p.t=(p.t||0)+1;
       reward.t1=p.t||0;reward.up=reward.t1>previous;credit(p,drops);receipts[c.id]=reward;
@@ -167,6 +223,7 @@ const Fortune = (() => {
     const d=day(t),i=((d*7)%30+30)%30,row=Math.floor(i/5),col=i%5;
     return {day:d,id:i,name:scenarios[row][col],resource:resources[col],purse:purses[row],target:targets[row],bounty:bounties[row],rivals:rivals[row],seed:'royal-deal-v1/'+d};
   }
-  return {dayMs,day,rarities,random,gems,item,spin,spinForDay,gifts,contents,resale,supplyPrice,designPrices,matchGems,particleDrops,chestLoot,treasury,credit,loot,giftIndex,apply,deal};
+  return {dayMs,day,rarities,random,gems,item,spin,spinForDay,gifts,contents,resale,supplyPrice,designPrices,matchGems,particleDrops,chestLoot,treasury,credit,loot,giftIndex,apply,deal,
+    passTiers,passStep,season,seasonEnds,passState,passTier,passReward,matchGlory,tributeHours,tributeRate,tributeDue};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Fortune;
