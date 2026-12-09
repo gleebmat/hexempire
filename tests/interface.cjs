@@ -31,7 +31,7 @@ for(const file of ['ui/polish.js','ui/medieval.js'])new vm.Script(fs.readFileSyn
   await page.locator('[data-a=begin]').click();await page.evaluate(()=>stop());
   assert(Math.abs(await page.evaluate(()=>G.botReward)-7/12)<.00001);
   assert.deepEqual(await page.evaluate(()=>G.P.filter(p=>p.bot).map(p=>p.botLevel).sort()),[...levels].sort());
-  const lobbyReward=await page.evaluate(async()=>{const m=me();m.score=1000;G.P.filter(p=>!p.me).forEach(p=>p.score=0);G.phase='end';await awardGame();return{gems:G.rew.d,real:G.rew.real,t:prGet().t}});
+  const lobbyReward=await page.evaluate(async()=>{const m=me();m.score=1000;G.P.filter(p=>!p.me).forEach(p=>p.score=0);G.phase='end';await awardGame();return{gems:G.rew.d-(G.rew.firstWin||0),real:G.rew.real,t:prGet().t}});
   // First place: (220 base + 120 score bonus) at the mixed bots' 7/12 rate.
   assert.deepEqual(lobbyReward,{gems:169,real:false,t:2});
   await page.evaluate(()=>{NET=null;menu();MATCH_OPTIONS.quests=false;start();stop();G.bidv=13;render()});

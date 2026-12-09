@@ -35,7 +35,8 @@ async function cupDatabase(action,fields={}){
       const rng=Fortune.random(start+'/'+round.match+'/'+table.tid);
       for(let attempt=0;attempt<8&&!assigned;attempt++){
         const code=Array.from({length:5},()=>String.fromCharCode(65+Math.floor(rng()*26))).join('');
-        const meta=FB.db.ref('rooms/'+code+'/meta'),candidate={start,heat:round.match,tid:table.tid,roster:table.seats,seats:table.active,host:table.active[0],code,live:true};
+        // Whoever opens the room first hosts it, so the host is always a ruler who is here.
+        const meta=FB.db.ref('rooms/'+code+'/meta'),candidate={start,heat:round.match,tid:table.tid,roster:table.seats,seats:table.active,host:uid,code,live:true,at:time};
         const matches=m=>m?.cup?.start===start&&m.cup.heat===round.match&&m.cup.tid===table.tid;
         const tx=await meta.transaction(m=>m?(matches(m)?m:undefined):{host:candidate.host,protocol:3,t:time,questsEnabled:false,cup:candidate});
         if(matches(tx.snapshot.val()))assigned=tx.snapshot.val().cup;
@@ -43,7 +44,11 @@ async function cupDatabase(action,fields={}){
       if(!assigned)throw Error('No free table');
     }
   }
-  if(action==='start'&&(!table||fields.heat!==round.match||table.active[0]!==uid))throw Error('No seat');
+  if(action==='start'){
+    if(!table||fields.heat!==round.match||!table.active.includes(uid)||!/^[A-Z]{5}$/.test(fields.code||''))throw Error('No seat');
+    const host=(await FB.db.ref('rooms/'+fields.code+'/meta').once('value')).val()?.cup;
+    if(host?.start!==start||host.heat!==round.match||host.tid!==table.tid||host.host!==uid)throw Error('No seat');
+  }
   if(action==='report'){
     const played=cup.rounds.find(r=>r.match===fields.heat)?.tables.find(t=>t.active.includes(uid));
     if(!played)throw Error('No seat');

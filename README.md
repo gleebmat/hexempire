@@ -19,6 +19,8 @@ Nine rounds deal four two-hex tiles. Rank your choices and place a secret bid. A
 
 Choose one optional quest per match. Five of fifty objectives rotate daily; a chosen objective can be replayed during that day. Rewards settle at the end of the match. Daily gifts, wheels and deals have separate saved claim receipts. The particle wheel has one empty sector; owned cosmetic duplicates return half the particle entry cost.
 
+Every finished match advances the monthly **Crown Road** (30 tiers, ending in a legendary keep design). The first victory each day doubles its Gems. **Royal Tribute** collects Gems while you are away (up to eight hours, faster in higher arenas), and the **Merchant's Caravan** offers three discounted designs a day. See ECONOMY.md.
+
 The Daily Royal Cup starts at 20:00 Vienna time, with registration from 19:45–20:10. Five matches reshuffle the entrants; Master bots fill spare seats. Total crowns determine standings. The interface displays the schedule in each player's local time.
 
 Escape goes back or opens the match exit menu. Enter advances tutorial messages. R rotates a tile. F toggles fullscreen. Sound controls music and effects together. The published web shell preserves portrait; sideways phones show a rotation prompt. The Android activity is portrait and supports system Back.

@@ -7,7 +7,7 @@ const practiceCard=CARDS.find(c=>c.id==='bots');practiceCard.t='Practice';practi
 // Daily Deal remains available in the shop; the nine main cards have a clear order.
 CARDS.splice(0,CARDS.length,...CARDS.filter(c=>c.id!=='deal'));
 const releaseCards=cardsScreen;
-cardsScreen=function(ns){releaseCards(ns);const top=app.querySelector('.mtop');if(top&&!portalBuild)top.insertAdjacentHTML('beforeend','<button class="rate-game" data-a="feedback">'+iconSVG('scroll',23)+'<span>Rate the game</span></button>')};
+cardsScreen=function(ns){releaseCards(ns);const top=app.querySelector('.mtop');if(top&&!portalBuild)top.insertAdjacentHTML('beforeend','<button class="rate-game" data-a="feedback" title="'+gameText('Rate the game')+'" aria-label="'+gameText('Rate the game')+'">'+iconSVG('scroll',23)+'</button>')};
 function feedbackScreen(message=''){
   scr='feedback';
   const rating=(name,title)=>'<fieldset><legend>'+gameText(title)+'</legend><div class="rating-options">'+[1,2,3,4,5].map(n=>'<label><input required type="radio" name="'+name+'" value="'+n+'"><span>'+n+'</span></label>').join('')+'</div><small>1 · '+gameText(name==='Return'?'Very unlikely':name==='Interest'?'Not interesting':'Poor')+' — 5 · '+gameText(name==='Return'?'Very likely':name==='Interest'?'Very interesting':'Excellent')+'</small></fieldset>';

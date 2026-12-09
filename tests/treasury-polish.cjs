@@ -29,7 +29,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
   assert((await p.locator('.chest-odds').textContent()).includes('24–32 · 100%'));
   await p.locator('[data-open-chest="4"]').click();await p.locator('.opening.ray').waitFor();
   const particles=await p.evaluate(()=>prGet().treasury.particles);assert(particles>=24&&particles<=32);
-  assert.equal(await p.locator('.opened-prizes .particle-mark b').textContent(),'+'+particles);
+  await p.waitForFunction(n=>document.querySelector('.opened-prizes .particle-mark b')?.textContent==='+'+n,particles,{timeout:5000});
   assert(await p.locator('.reveal-scroll>h2').evaluate(e=>{const r=document.createRange();r.selectNodeContents(e);const b=e.parentElement.querySelector('.reveal-close').getBoundingClientRect();return [...r.getClientRects()].every(t=>t.right<=b.left||t.top>=b.bottom||t.bottom<=b.top)}),'Reward heading must not overlap Close');
   await p.screenshot({path:'output/Chest-particles.png'});
   await p.reload();await p.locator('[data-a=play]').click();assert.equal(await p.evaluate(()=>prGet().treasury.particles),particles);

@@ -18,6 +18,8 @@ The latest completed work is a replacement desktop marketing trailer. It uses ac
 | `ui/commissions.js`, `quest-cards.css`, `quest-translations.js` | Quest pool, progress presentation and cards |
 | `ui/fortune-rules.js`, `treasury.js`, `particles.js`, `events.js` | Economy, receipts, chests/keys, particles, daily rewards/deals |
 | `ui/weekly-cup.js`, `cup-online.js` | Daily Cup rules, registration, tables and client coordination |
+| `ui/royal-road.js`, `live.css` | Crown Road season track, Royal Tribute, first-victory display, Cup herald styling, celebration effects |
+| `ui/ceremony.js`, `ceremony.css` | Chest-opening ceremony (charge, burst, prize cards, Open another), reward count-ups, Crown Road claim seal. Keeps the `.opening`, `.unsealed` and `.opened-prizes` hooks the tests use |
 | `server/functions/daily-cup.cjs`, `index.cjs` | Server settlement and callable services |
 | `ui/guide.js`, `languages.js`, `extra-languages.js`, `deutsch.js` | Tutorial and localization |
 | `ui/web-release.*`, `web-ads.js`, `portal-config.js` | Web account/publishing/portal behavior and disabled ad hooks |
@@ -45,7 +47,7 @@ Realtime Database includes private user profiles under users, public profile dis
 
 ## Daily Royal Cup
 
-Current code: daily 20:00 Europe/Vienna, registration 19:45–20:10, daylight-saving aware, displayed in the player's time zone. Five matches reshuffle entrants; Master bots fill missing seats. Sum of crowns determines standings, with ties and medal/reward receipts handled in the rules. Human scorecards use majority confirmation; this is not trusted move replay or protection from collusion.
+Current code: daily 20:00 Europe/Vienna, registration 19:45–20:10, daylight-saving aware, displayed in the player's time zone. Five matches reshuffle entrants; Master bots fill missing seats. Sum of crowns determines standings, with ties and medal/reward receipts handled in the rules. Human scorecards use majority confirmation, with a two-minute fallback to a majority of the rulers who stayed when others leave (see `server/README.md`); this is not trusted move replay or protection from collusion. Matches have a 16-minute deadline. A registered player in a menu is taken to the Cup when it starts; elsewhere a herald banner calls them to their seat.
 
 `settleDailyRoyalCup` checks every five minutes during hours 19–23 Vienna time, minimum zero instances and maximum one. `royalFestival` is the retained callable, maximum two instances. The legacy weekly `settleRoyalCup` export remains for compatibility; do not deploy it casually. `LAUNCH.md` records successful deployment on 24 November; this guide is not a new live-console verification.
 

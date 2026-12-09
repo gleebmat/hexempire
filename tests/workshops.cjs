@@ -125,7 +125,7 @@ const file = name => pathToFileURL(path.join(root,name)).href;
     for(const mode of ['medieval']){
       await page.evaluate(m=>{menu();setInterface(m)},mode);
       const cards=await page.locator('#car>.mcard>b').allTextContents();
-      assert.deepEqual(cards,['Quick Match','Quests','Practice','Royal Cup','Shop','Particle wheel','Hall of Fame','Create Lobby','Join Lobby']);
+      assert.deepEqual(cards,['Quick Match','Quests','Practice','Crown Road','Royal Cup','Shop','Particle wheel','Hall of Fame','Create Lobby','Join Lobby']);
       await page.locator('[data-a=carR]').click();await page.waitForFunction(()=>$('#car').scrollLeft>70);
       await page.locator('#car .mcard').first().focus();await page.keyboard.press('ArrowRight');
       assert.equal(await page.evaluate(()=>document.activeElement.textContent.includes('Quests')),true);
