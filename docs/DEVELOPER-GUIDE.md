@@ -23,7 +23,7 @@ The latest completed work is a replacement desktop marketing trailer. It uses ac
 | `server/functions/daily-cup.cjs`, `index.cjs` | Server settlement and callable services |
 | `ui/guide.js`, `languages.js`, `extra-languages.js`, `deutsch.js` | Tutorial and localization |
 | `ui/web-release.*`, `web-ads.js`, `portal-config.js` | Web account/publishing/portal behavior and disabled ad hooks |
-| `portrait.html`, `ui/portrait-release.*` | Published portrait shell, rotation prompt and compact menus |
+| `portrait.html`, `ui/portrait-release.*` | Published full-window shell (the game adapts to desktop, portrait and landscape) and compact phone menus |
 | `scripts/prepare-web-release.py`, `firebase.web.json` | Website/portal packaging and Hosting deployment config |
 | `tests/` | Node rule checks and Playwright behavior/layout regressions |
 
