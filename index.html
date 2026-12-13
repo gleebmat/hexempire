@@ -772,7 +772,7 @@ function score(grid){return production(grid).total}
 function parts(grid){return production(grid).totals}
 function tileSVG(t,d,s){const[x,y]=px(...D[d],s);return `<svg role="img" aria-label="${t.map(hexName).join(' and ')}" viewBox="${Math.min(0,x)-s*.91} ${Math.min(0,y)-s*1.03} ${Math.abs(x)+s*1.82} ${Math.abs(y)+s*2.06}">${cellSVG(t[0],0,0,s)}${cellSVG(t[1],...D[d],s)}</svg>`}
 /* Impassable crags on Conquest maps. */
-function ruinArt(x,y,s){const k=s/44,at=(a,b)=>(x+a*k).toFixed(1)+','+(y+b*k).toFixed(1);return `<g class="crag"><polygon points="${hx(x,y,s-.6)}" fill="#2b2f2c" stroke="#161a17" stroke-width="1.3"/><polygon points="${at(-27,16)} ${at(-12,-17)} ${at(-3,-2)} ${at(8,-25)} ${at(28,16)}" fill="#6d716b"/><polygon points="${at(8,-25)} ${at(28,16)} ${at(12,16)} ${at(5,-6)}" fill="#474c47"/><polygon points="${at(-12,-17)} ${at(-3,-2)} ${at(-1,16)} ${at(-10,16)} ${at(-14,-3)}" fill="#50554f"/><polygon points="${at(8,-25)} ${at(13,-14)} ${at(7,-10)} ${at(3,-15)}" fill="#dfe3da"/></g>`}
+function ruinArt(x,y,s){const r=s-.6;return `<g class="crag"><image href="assets/ui/crag.webp" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}"/><polygon points="${hx(x,y,r)}" fill="none" stroke="#161a17" stroke-width="1.3"/></g>`}
 function board(p,s,valid,preview,animate) {
   const elapsed = p.lastPlaced ? Date.now() - p.lastPlaced.at : Infinity;
   const fresh = animate && G?.phase === 'place' && elapsed < 950 && p.lastPlaced?.round === G.round ? p.lastPlaced : null;

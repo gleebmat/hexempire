@@ -24,11 +24,11 @@ function particleVisual(p){
   if(p.kind==='empty')return {name:gameText('Empty sector'),art:'<span class="empty-sector" aria-hidden="true">—</span>'};
   const d=particleCatalog.get(p.id);
   const name=d?d.name:gameText(rarityTitle(p.r))+' · '+gameText(p.kind==='keys'?'Keys':'Chests');
-  return {name,art:d&&d.group!=='avatars'?designPreview(DESIGNS.get(d.id)):'<img alt="" src="'+(d?d.art:treasureArt(p.kind==='keys'?'key':'chest',p.r))+'">'};
+  return {name,art:d&&d.group!=='avatars'?designPreview(DESIGNS.get(d.id)):'<img alt="" '+(d?'class="portrait-prize" ':'')+'src="'+(d?d.art:treasureArt(p.kind==='keys'?'key':'chest',p.r))+'">'};
 }
 function particleRewardItem(p,i){
   const {name,art}=particleVisual(p);
-  return '<div class="reward-item" style="--order:'+i+'"><div class="reward-jewel">'+art+'</div><b>+'+p.n+'</b><span>'+esc(name)+'</span></div>';
+  return '<div class="reward-item" style="--order:'+i+'"><div class="reward-jewel">'+art+'</div>'+(p.kind==='cosmetic'?'':'<b>+'+p.n+'</b>')+'<span>'+esc(name)+'</span></div>';
 }
 function showParticleResult(result){
   if(result.prizes.length)return showReward('spin',result);

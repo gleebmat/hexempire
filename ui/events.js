@@ -15,7 +15,7 @@ function caravan(d){
 }
 function offerCard(d,slot=0){
   const {x,discount,price}=dailyOffer(d,slot),p=prGet(),owned=itemOwned(x);
-  return '<article class="market-offer'+(slot===2?' treasure-offer':'')+'"><img src="'+x.art+'" alt=""><div><small>'+gameText(['Merchant’s pick','Caravan ware','Treasure of the day'][slot])+'</small><h3>'+esc(x.name)+'</h3><p><span>'+rarityName[x.rarity]+'</span> · <span>'+TERRAIN_NAMES[x.type]+'</span></p></div><div><b>−'+discount+'%</b><del>'+x.price+'</del><button class="pri" data-deal-buy="'+d.day+':'+slot+'" '+(owned||p.d<price?'disabled':'')+'>'+(owned?'Owned':iconSVG('doubloon',21)+' '+price)+'</button></div></article>';
+  return '<article class="market-offer'+(slot===2?' treasure-offer':'')+'">'+designPreview(x)+'<div><small>'+gameText(['Merchant’s pick','Caravan ware','Treasure of the day'][slot])+'</small><h3>'+esc(x.name)+'</h3><p><span>'+rarityName[x.rarity]+'</span> · <span>'+TERRAIN_NAMES[x.type]+'</span></p></div><div><b>−'+discount+'%</b><del>'+x.price+'</del><button class="pri" data-deal-buy="'+d.day+':'+slot+'" '+(owned||p.d<price?'disabled':'')+'>'+(owned?'Owned':iconSVG('doubloon',21)+' '+price)+'</button></div></article>';
 }
 function dealScreen(){
   stop();G=null;scr='deal';const d=Fortune.deal(treasureTime()),done=Fortune.treasury(prGet()).deals?.[d.day];

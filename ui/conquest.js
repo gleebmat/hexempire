@@ -129,7 +129,7 @@ app.addEventListener('click',e=>{
 Object.assign(A,{conquest:()=>conquestScreen(),battleNext:()=>startBattle(Math.min(Fortune.conquest.length,(G?.conquest?.n||0)+1)),battleRetry:()=>startBattle(G?.conquest?.n),battleMap:()=>conquestScreen(G?.conquest?.n)});
 const againAnyMatch=A.again;A.again=()=>G?.conquest?A.battleRetry():againAnyMatch();
 
-CARDS.unshift({id:'conquest',t:'Conquest',s:'',a:'conquest',art:'../court/capital'});
+CARDS.unshift({id:'conquest',t:'Conquest',s:'',a:'conquest',art:'../conquest-realm'});
 const cardsBeforeConquest=cardsScreen;
 cardsScreen=function(...args){
   battleRules(null);const card=CARDS.find(c=>c.id==='conquest');

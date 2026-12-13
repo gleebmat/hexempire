@@ -262,7 +262,7 @@ settingsScreen=function(){settingsWithoutLanguages();const first=app.querySelect
   if(creditLine&&credits)creditLine.replaceWith(credits);
   app.querySelector('.credit')?.remove();
   first.insertAdjacentHTML('beforebegin','<label class="setr settings-language"><span>Language</span><select id="language">'+Object.entries(gameLanguages).map(([id,name])=>'<option value="'+id+'" '+(gameLanguage===id?'selected':'')+'>'+name+'</option>').join('')+'</select></label>');
-  if(acc)app.querySelector('[data-a=sback]').insertAdjacentHTML('beforebegin','<button data-a="tutorial">'+iconSVG('knight',21)+' Learn again</button>');
+  if(acc)app.querySelector('[data-a=sback]').insertAdjacentHTML('beforebegin','<button data-a="tutorial">'+iconSVG('robot',21)+' Learn again</button>');
   translateScreen(app);
 };
 app.addEventListener('change',e=>{if(e.target.id==='language')useLanguage(e.target.value)});

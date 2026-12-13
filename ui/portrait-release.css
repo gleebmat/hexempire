@@ -6,8 +6,6 @@
 :root[data-ui] #app :is(p,small){line-height:1.45}
 :root[data-ui] #app .vault-shop-link{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px auto;min-width:145px}
 :root[data-ui] #app .tournament-page{border:none;background:linear-gradient(180deg,#152820e8,#101e19f5);border-radius:24px;padding:20px;box-shadow:0 20px 70px #0009}
-:root[data-ui] #app .tournament-page .festival-hero{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 16px;border:1px solid #d3ae6c;border-radius:130px 130px 20px 20px;background:radial-gradient(ellipse at 50% 25%,#c9a75433,transparent 70%);text-align:center;overflow:hidden}
-:root[data-ui] #app .tournament-page .festival-hero>img{width:180px;height:165px;object-fit:contain;filter:drop-shadow(0 8px 20px #eab95566);animation:cupBreathe 4s ease-in-out infinite}
 :root[data-ui] #app .tournament-page h2{font-size:clamp(30px,6vw,44px);color:#ffe5ad;text-shadow:0 3px 10px #000}
 :root[data-ui] #app .tournament-page .festival-hero p{font-size:19px;color:#fff0c9;margin:10px 0}
 :root[data-ui] #app .cup-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
@@ -25,12 +23,9 @@
 #cup-invitation p{font-size:17px;line-height:1.55}
 #cup-invitation button{display:block;width:100%;margin-top:12px;min-height:46px}
 #cup-invitation time{font-weight:750;color:#ffe29a;white-space:normal}
-@keyframes cupBreathe{50%{filter:drop-shadow(0 8px 28px #eab95599);transform:translateY(-3px)}}
 @keyframes cupInvite{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @media(max-width:600px){
  :root[data-ui] #app .tournament-page{padding:14px;width:100%;max-height:96dvh;overflow:auto;box-sizing:border-box}
- :root[data-ui] #app .tournament-page .festival-hero{padding:16px 10px}
- :root[data-ui] #app .tournament-page .festival-hero>img{height:125px;width:145px}
  :root[data-ui] #app .festival-page{max-width:100%;box-sizing:border-box}
  :root[data-ui] #app #mv .mcard>b{font-size:22px}
  :root[data-ui] #app #mv .mcard>small{font-size:15px}
@@ -39,9 +34,7 @@
  :root[data-ui] #app #gv .bidr{padding:8px 0}
  :root[data-ui] #app :is(.court-heading h1,.festival-page h1){font-size:clamp(23px,6vw,32px)}
 }
-@media(prefers-reduced-motion:reduce){#cup-invitation section,:root[data-ui] #app .tournament-page .festival-hero>img{animation:none}}
-:root[data-ui] #app .tournament-page .festival-hero>img{position:static!important;opacity:1!important;inset:auto!important;max-width:100%;flex:none;mix-blend-mode:normal}
-:root[data-ui] #app .tournament-page .festival-hero>div{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){#cup-invitation section{animation:none}}
 @media(max-height:480px){:root[data-ui] #app .realm-road{max-height:96dvh;overflow:auto;display:block}:root[data-ui] #app .realm-road>footer{padding:12px 0;position:static}:root[data-ui] #app .road-track{min-height:210px;height:210px}}
 .native-android body{box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 .native-android #app{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}

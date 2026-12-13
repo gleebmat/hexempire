@@ -259,3 +259,63 @@
   :root[data-ui] #app #gv .bidw .tl,:root[data-ui] #app #gv .bidw .tl>.tf{height:100%;min-height:0;max-height:100%}
   .coach-line{font-size:14px;padding:2px 14px 2px 6px}.coach-line img{width:28px;height:28px}
 }
+/* Pictures sit in shaped frames or fill their panel: no loose rectangles. */
+:root[data-ui] #app .mcard[data-card=conquest] .cart{visibility:visible;align-items:center}
+:root[data-ui] #app .mcard[data-card=conquest] .cart img{max-width:min(78%,230px);max-height:min(100%,230px);filter:drop-shadow(0 10px 12px #0b140fcc)}
+:root[data-ui] #app .shelf-events .festival-link{padding:4px 3px;background:linear-gradient(#3c3220,#261e11)}
+:root[data-ui] #app .shelf-events .festival-link img{object-fit:contain;filter:drop-shadow(0 2px 2px #0008)}
+:root[data-ui] #app .vault-shop-link img{width:34px;height:26px;object-fit:contain}
+.market-offer>.design-preview{width:clamp(48px,7vw,81px);height:64px;filter:drop-shadow(0 3px 4px #0009)}
+:root[data-ui] #app .particle-page .wheel-prize .prize-mark:has(.portrait-prize){background:none;padding:0}
+:root[data-ui] #app .portrait-prize{object-fit:cover;object-position:50% 15%;border:2px solid #d9b46c;border-radius:50%;box-sizing:border-box;box-shadow:0 2px 5px #0009}
+:root[data-ui] #app .particle-page .wheel-prize .portrait-prize{width:88%;height:88%;margin:auto}
+.reward-jewel .portrait-prize{border:3px solid #d9b46c;border-radius:50%;object-fit:cover;object-position:50% 15%}
+:root[data-ui] #app .boutique .category-card>div:nth-child(2){background:none;padding:2px 4px}
+:root[data-ui] #app .boutique .category-card h2{text-shadow:0 1px 2px #0c130e,0 0 8px #0c130e}
+/* Royal Cup: the tournament picture is the banner, and the entry button stays in view. */
+:root[data-ui] #app .tournament-page .festival-hero{border-radius:26px 5px;min-height:clamp(120px,26vh,260px)}
+:root[data-ui] #app .tournament-page .festival-hero>img{object-position:50% 38%}
+:root[data-ui] #app .tournament-page .festival-hero p{margin:4px 0}
+@media(max-height:820px){:root[data-ui] #app .tournament-page .cup-facts{margin:10px 0}:root[data-ui] #app .tournament-page .cup-facts>span{padding:7px 4px;gap:3px}:root[data-ui] #app .tournament-page .cup-rules{margin:6px 0;font-size:15px;line-height:1.45}:root[data-ui] #app .tournament-page .cup-enter{margin:10px 0}}
+/* The chase banner belongs to the parchment it lies on. */
+:root[data-ui] #app .round-herald{width:fit-content;background:linear-gradient(90deg,transparent,#7a2e2614 18%,#7a2e2614 82%,transparent);border-block:1px solid #a9793c;color:#6d2a22;text-shadow:none}
+:root[data-ui] #app .round-herald b{color:#6d2a22}:root[data-ui] #app .round-herald small,:root[data-ui] #app .round-herald small *{color:#5a3a1c;text-shadow:none}
+:root[data-ui] #app a[href*=privacy]{color:#6d2a22}
+/* Narrow phones: tables and bars keep their numbers apart. */
+@media(max-width:480px){
+  .hall-columns{font-size:13px}:root[data-ui] #app :is(.hall-row,.hall-columns){grid-template-columns:38px minmax(60px,1fr) repeat(3,44px)}
+  :root[data-ui] #app .road-summary{flex-wrap:wrap}:root[data-ui] #app .road-summary .hbar{width:100%;margin:0}
+}
+/* On wide screens the tournament page keeps the same column as the other festival pages. */
+@media(min-width:901px){:root[data-ui] #app .tournament-page{padding-inline:max(20px,calc((100% - 1040px)/2))}}
+:root[data-ui] #app .tournament-page .cup-rules{max-width:none;margin-inline:auto}
+:root[data-ui] #app .cup-facts>span{justify-content:center}
+/* Cards fade out at the sides instead of being chopped. */
+@media(min-width:601px){:root[data-ui] #app #mv .carousel{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 60px),transparent);mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 60px),transparent)}}
+:root[data-ui] #app .tournament-page .cup-facts{align-items:stretch}
+/* Upright tablets: the treasury uses the full width in two even rows. */
+@media(min-width:601px) and (max-width:900px) and (orientation:portrait){
+  :root[data-ui] #app #mv .treasure-shelf{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 14px}
+  :root[data-ui] #app #mv .shelf-title{display:none}
+  :root[data-ui] #app #mv .shelf-chests{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}
+  :root[data-ui] #app #mv .shelf-chest b{right:calc(50% - 42px)}
+  :root[data-ui] #app #mv .shelf-events{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}
+  :root[data-ui] #app #mv .shelf-events .festival-link{width:auto;min-width:0}
+  :root[data-ui] #app #mv .mtop .prof{flex:1 1 auto;max-width:none}
+}
+/* Short landscape phones: pictures get the room, ornaments step aside. */
+@media(max-height:480px) and (orientation:landscape){
+  :root[data-ui] #app #mv .carousel .mcard:before,:root[data-ui] #app #mv .carousel .mcard:after{display:none}
+  :root[data-ui] #app .category-arrow{display:none}
+  :root[data-ui] #app .wheel-page .wheel-court{align-items:flex-start}:root[data-ui] #app .wheel-page .fortune-machine{align-self:flex-start;margin-top:14px}
+}
+/* A won design stands whole on the dial, with its name below it. */
+:root[data-ui] .reward-jewel:has(.design-preview,.portrait-prize){height:104px}
+:root[data-ui] .reward-jewel .design-preview{height:100px}
+:root[data-ui] .reward-jewel .portrait-prize{width:94px;height:94px}
+/* Shop headers and filters on phones: whole words, one line. */
+@media(max-width:480px){
+  :root[data-ui] #app .collection-header button{white-space:nowrap;padding-inline:8px}
+  :root[data-ui] #app .collection-header h1{font-size:19px}
+  :root[data-ui] #app .collection .rarity-tabs select{font-size:14px;padding-inline:6px 0;width:auto;min-width:104px}
+}

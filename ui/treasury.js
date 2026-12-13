@@ -1,3 +1,4 @@
+const shelfArt={spin:'assets/ui/treasury/wheel.webp',calendar:'assets/icons/table/harvest.webp',throne:'assets/icons/table/receipt.webp'};
 const treasureArt=(name,r)=>'assets/ui/treasury/'+name+(Number.isInteger(r)?'-'+r:'')+'.webp';
 const rarityTitle=r=>rarityName[Fortune.rarities[r]],treasureTime=()=>Date.now()+treasuryOffset;
 let treasuryOffset=0,treasuryClockOwner='',treasureFocus=null,treasureSerial=0;
@@ -72,7 +73,7 @@ function walletBar(pr){
 }
 function treasureShelf(pr){
   const t=Fortune.treasury(pr),today=Fortune.day(treasureTime());
-  const action=(id,art,label,ready)=>'<button class="festival-link" data-a="'+id+'"><img src="'+treasureArt(art)+'" alt=""><span>'+label+'</span>'+(ready?'<i aria-label="Available"></i>':'')+'</button>';
+  const action=(id,art,label,ready)=>'<button class="festival-link" data-a="'+id+'"><img src="'+(shelfArt[art]||treasureArt(art))+'" alt=""><span>'+label+'</span>'+(ready?'<i aria-label="Available"></i>':'')+'</button>';
   return '<footer class="treasure-shelf"><div class="shelf-title"><span>Royal treasury</span><button data-a="inventory" aria-label="Open inventory">'+iconSVG('arrowright',20)+'</button></div><div class="shelf-chests">'+Fortune.rarities.map((rarity,r)=>'<button class="shelf-chest '+(t.chests[r]?'':'unowned ')+rarity+'" data-chest="'+r+'" title="'+rarityTitle(r)+' · '+(t.chests[r]||0)+'"><img src="'+treasureArt('chest',r)+'" alt=""><span>'+rarityTitle(r)+'</span><b>×'+(t.chests[r]||0)+'</b></button>').join('')+'</div><div class="shelf-events">'+action('spin','spin','Daily spin',t.spinDay!==today)+action('gifts','calendar','Daily gifts',t.giftDay!==today)+'</div></footer>';
 }
 function screenHead(title,back='menu'){return '<header class="court-heading"><button class="court-back" data-a="'+back+'" aria-label="Back">'+iconSVG('back',24)+'</button><h1>'+title+'</h1></header>'}
@@ -82,7 +83,7 @@ function badgeList(badges){
 }
 function inventoryScreen(){
   if(!acc)return;stop();scr='inventory';const p=prGet(),t=Fortune.treasury(p);
-  app.innerHTML='<section class="festival-page treasury-page">'+screenHead('Inventory')+'<button class="vault-shop-link pri" data-a="shop">'+iconSVG('chest',22)+' <span>Shop</span></button><div class="vault-heading">'+iconSVG('doubloon',38)+'<b>'+p.d+'</b><span>Royal Gems</span></div><div class="vault-grid">'+Fortune.rarities.map((_,r)=>'<article class="relic-card '+Fortune.rarities[r]+'"><header>'+rarityTitle(r)+'</header><button class="vault-art '+(t.chests[r]?'':'unowned')+'" data-chest="'+r+'"><img src="'+treasureArt('chest',r)+'" alt="'+rarityTitle(r)+'"><b>×'+(t.chests[r]||0)+'</b></button><button class="vault-key '+(t.keys[r]?'':'unowned')+'" data-key="'+r+'"><img src="'+treasureArt('key',r)+'" alt=""><span>Keys</span><b>×'+(t.keys[r]||0)+'</b></button></article>').join('')+'</div><button class="particle-entry" data-a="particles">'+particleMark(t.particles||0)+' <span>Particle wheel</span></button><section class="insignia-shelf"><h2>Tournament insignia</h2>'+badgeList(t.badges)+'</section></section>';
+  app.innerHTML='<section class="festival-page treasury-page">'+screenHead('Inventory')+'<button class="vault-shop-link pri" data-a="shop">'+'<img src="'+treasureArt('chest',0)+'" alt=""> <span>Shop</span></button><div class="vault-heading">'+iconSVG('doubloon',38)+'<b>'+p.d+'</b><span>Royal Gems</span></div><div class="vault-grid">'+Fortune.rarities.map((_,r)=>'<article class="relic-card '+Fortune.rarities[r]+'"><header>'+rarityTitle(r)+'</header><button class="vault-art '+(t.chests[r]?'':'unowned')+'" data-chest="'+r+'"><img src="'+treasureArt('chest',r)+'" alt="'+rarityTitle(r)+'"><b>×'+(t.chests[r]||0)+'</b></button><button class="vault-key '+(t.keys[r]?'':'unowned')+'" data-key="'+r+'"><img src="'+treasureArt('key',r)+'" alt=""><span>Keys</span><b>×'+(t.keys[r]||0)+'</b></button></article>').join('')+'</div><button class="particle-entry" data-a="particles">'+particleMark(t.particles||0)+' <span>Particle wheel</span></button><section class="insignia-shelf"><h2>Tournament insignia</h2>'+badgeList(t.badges)+'</section></section>';
 }
 A.inventory=inventoryScreen;
 function closeTreasure(){

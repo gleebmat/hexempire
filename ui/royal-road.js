@@ -96,7 +96,7 @@ app.addEventListener('click',async e=>{
 const shelfWithoutRoad=treasureShelf;
 treasureShelf=function(pr){
   const html=shelfWithoutRoad(pr),v=roadState(pr),due=Fortune.tributeDue(pr,treasureTime()),rate=Fortune.tributeRate(pr.t||0),fresh=!Fortune.treasury(pr).tributeAt;
-  const link=(id,art,label,ready,count)=>'<button class="festival-link" data-a="'+id+'"><img src="'+treasureArt(art)+'" alt=""><span>'+gameText(label)+'</span>'+(ready?'<i aria-label="Available">'+(count>1?count:'')+'</i>':'')+'</button>';
+  const link=(id,art,label,ready,count)=>'<button class="festival-link" data-a="'+id+'"><img src="'+(shelfArt[art]||treasureArt(art))+'" alt=""><span>'+gameText(label)+'</span>'+(ready?'<i aria-label="Available">'+(count>1?count:'')+'</i>':'')+'</button>';
   return html.replace('<div class="shelf-events">','<div class="shelf-events">'+link('road','badge-4','Crown Road',v.claimable.length>0,v.claimable.length)+link('tribute','throne','Tribute',fresh||due>=rate));
 };
 CARDS.splice(3,0,{id:'road',t:'Crown Road',s:'Season rewards',a:'road',art:'badge-4'});
