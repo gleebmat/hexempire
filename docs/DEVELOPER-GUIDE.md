@@ -6,7 +6,7 @@ Updated 1 December 2026. Start here before changing the project.
 
 HexEmpire is a medieval, four-player tile-auction and kingdom-building browser game, with bot practice and Firebase multiplayer. The owner is Gleb; support and feedback go to glebsmailbox@gmail.com. Website: https://hexempire-game.web.app. Existing private repository: https://github.com/gleebmat/hexdominio. The old repository/package names are compatibility identifiers, not the player-facing brand.
 
-The latest completed work is a replacement desktop marketing trailer. It uses actual wide development-game captures, original generated key art, synthetic neural narration, animated cosmetic/Cup displays and licensed music. The published game remains portrait. Do not turn the game landscape merely because the trailer is landscape.
+The latest completed work is the logo, the store material and a new trailer made from real gameplay; see `docs/TRAILER.md`.
 
 ## Source map
 

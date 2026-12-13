@@ -5,7 +5,7 @@ A kingdom-building auction game for browsers (desktop, tablet and phone), with a
 Play: https://hexempire-game.web.app
 
 - [Developer guide and architecture](docs/DEVELOPER-GUIDE.md)
-- [Desktop trailer and credits](docs/TRAILER.md)
+- [Trailer, store material and credits](docs/TRAILER.md)
 - [Publication verification](docs/VERIFICATION.md)
 - [Current release and verification](LAUNCH.md)
 - [Publishing instructions and release gates](PUBLISHING.md)
@@ -29,7 +29,7 @@ Escape goes back or opens the match exit menu. Enter advances tutorial messages.
 
 ## Development and publishing
 
-Source `index.html` is the game. `portrait.html` is the publishing shell. Run `python scripts/prepare-web-release.py` to write the shell as `web-site/dist/index.html` and the game as `web-site/dist/game.html`, and to create the three web/portal ZIPs. Do not use the older packaging helper alone for a release. `node scripts/export-store-kit.cjs` refreshes the store screenshots.
+Source `index.html` is the game. `portrait.html` is the publishing shell. Run `python scripts/prepare-web-release.py` to write the shell as `web-site/dist/index.html` and the game as `web-site/dist/game.html`, and to create the three web/portal ZIPs. Do not use the older packaging helper alone for a release. `docs/TRAILER.md` lists the scripts that make the logo, screenshots and trailer.
 
 Run `npm test` for game/regression checks, which include the website shell test against the prepared distribution. Browser tests use Playwright. The game source can also be served directly for development.
 

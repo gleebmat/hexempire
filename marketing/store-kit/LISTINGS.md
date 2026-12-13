@@ -10,12 +10,14 @@ Files in this folder:
 | `crazygames-cover-landscape-1920x1080.jpg` | CrazyGames cover 16:9 (also itch.io banner / YouTube thumbnail) |
 | `crazygames-cover-portrait-800x1200.jpg` | CrazyGames cover 2:3 |
 | `crazygames-cover-square-800x800.jpg` | CrazyGames cover 1:1 |
-| `HexEmpire-preview-landscape-1920x1080.mp4` | CrazyGames preview video, 16:9, 16.8 s, silent, cover as first frame |
-| `HexEmpire-preview-portrait-1080x1620.mp4` | CrazyGames preview video, 2:3, 16.8 s, silent, cover as first frame |
+| `HexEmpire-preview-landscape-1920x1080.mp4` | CrazyGames preview video, 16:9, 19.5 s, silent, cover as first frame |
+| `HexEmpire-preview-portrait-1080x1620.mp4` | CrazyGames preview video, 2:3, 19.5 s, silent, cover as first frame |
+| `captioned/*.jpg` | Store screenshots with headlines, 1920×1080 and 1080×1920 |
+| `wide-cover-1280x720.jpg`, `banner-1024x500.jpg` | YouTube thumbnail and Google Play banner |
 | `screenshots/portrait-*.jpg` | 1080×1920 real gameplay captures (phone), refreshed with `node scripts/export-store-kit.cjs` |
 | `screenshots/landscape-*.jpg` | 1920×1080 real gameplay captures (desktop) |
 
-Recommended screenshot set (5), landscape: `2-conquest`, `3-auction`, `5-placing`, `6-victory`, `7-menu`. Covers contain only the title, as CrazyGames requires; the itch.io cover adds the tagline.
+Recommended screenshot set (5): `captioned/landscape-` 1-hero, 2-build, 3-auction, 4-conquest and 6-designs. Covers contain only the title, as CrazyGames requires. The trailer is `marketing/HexEmpire-trailer-1080p60.mp4`.
 
 ---
 
@@ -32,7 +34,7 @@ Bid for land, connect your kingdom and conquer 24 battles in a medieval auction 
 
 **Genre:** Strategy · **Tags (max 10):** board-game, auction, hex, medieval, kingdom-building, strategy, turn-based, singleplayer, multiplayer, tile-placement
 
-**AI disclosure:** Yes — AI-generated graphics (key art, biome and treasury art, icons). Music and code: not AI-generated audio (Kevin MacLeod music, synthesised chimes).
+**AI disclosure:** Yes — tick Graphics, Text & Dialog and Code. Not Sounds (Kevin MacLeod music, synthesised chimes).
 
 **Inputs:** Mouse, Touchscreen, Keyboard · **Accessibility:** Interactive tutorial, reduced-motion support · **Languages:** English (plus 10 more; 19 Beta)
 
@@ -66,8 +68,8 @@ Bid for land, connect your kingdom and conquer 24 battles in a medieval auction 
 > Privacy: https://hexempire-game.web.app/privacy.html
 
 **Steps**
-1. Sign in at https://itch.io → *Upload new project* (https://itch.io/game/new).
-2. Fill in the title, the project URL (`hexempire`), the classification, the kind, the release status, the pricing, the description, the genre, the tags and the AI disclosure from above. Upload the cover and the five recommended landscape screenshots. Paste the trailer link if you upload `HexEmpire-desktop-trailer-v2.mp4` to YouTube first (itch.io embeds YouTube/Vimeo only).
+1. Sign in at https://itch.io and open the existing **HexEmpire** draft from the dashboard (a second project cannot use the same address).
+2. Fill in the title, the project URL (`hexempire`), the classification, the kind, the release status, the pricing, the description, the genre, the tags and the AI disclosure from above. Upload the cover and the five recommended landscape screenshots. Paste the trailer link if you upload `HexEmpire-trailer-1080p60.mp4` to YouTube first (itch.io embeds YouTube/Vimeo only).
 3. **YOU:** under *Uploads* choose `HexEmpire-itch.zip` and tick *This file will be played in the browser*.
 4. Set the embed options above. Leave *Visibility* on **Draft** and press *Save*.
 5. Open the draft page on your phone and desktop: tutorial, sound after the first tap, one full match, close and reopen (the guest save must still be there), email sign-in.
@@ -78,9 +80,9 @@ Bid for land, connect your kingdom and conquer 24 battles in a medieval auction 
 
 ## CrazyGames (Basic Launch)
 
-**Game name:** HexEmpire: Crown Auction
+**Game name:** HexEmpire
 
-> Important: CrazyGames already hosts a different, well-known 2009 game called **Hex Empire**. Their [gameplay requirements](https://docs.crazygames.com/requirements/gameplay/) ask for an original game name, so plain “HexEmpire” risks a rejection; the subtitle also keeps the game findable in search. The covers show only “HexEmpire”; ask for or export a version with the subtitle if the reviewer requests it.
+> Important: CrazyGames already hosts a different, well-known 2009 game called **Hex Empire**. Their [gameplay requirements](https://docs.crazygames.com/requirements/gameplay/) ask for an original game name, so the name may be questioned. The owner decided on 13 December 2026 to keep **HexEmpire**. If a reviewer asks for a change, offer a subtitle such as “HexEmpire: Crown Auction”.
 
 **Category:** Strategy (secondary: Board / Puzzle) · **Tags:** auction, hex, medieval, kingdom, board game, strategy, tile placement, singleplayer
 
@@ -110,9 +112,9 @@ Bid for land, connect your kingdom and conquer 24 battles in a medieval auction 
 
 ---
 
-## Y8 (third, after CrazyGames has answered)
+## Y8
 
-**Where:** https://developer.y8.com (an account is needed; a studio profile only for ad income). **Package:** `HexEmpire-itch.zip` · **Type:** HTML5 · **Size:** 1280 × 720 · **Controls:** mouse and touch
+**Where:** https://developer.y8.com (an account is needed; create a studio first; logo: `marketing/brand/studio-logo-1000.png`). **Package:** `HexEmpire-itch.zip` · **Type:** HTML5 · **Size:** 1280 × 720 · **Controls:** mouse and touch
 
 **Title:** HexEmpire · **Category:** Strategy · **Tags:** strategy, board, medieval, hex, turn based, 1 player
 

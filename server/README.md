@@ -1,6 +1,6 @@
 # Current daily Cup status
 
-Current code: daily 20:00 Europe/Vienna, registration 19:45–20:10. LAUNCH.md records the successful Blaze deployment on 24 November 2026; this document is not a new live-console verification. See ../docs/DEVELOPER-GUIDE.md. Prepare shared rules before targeted deployment.
+Current code: daily 20:00 Europe/Vienna, registration 19:45–20:10. Both functions were last deployed on 13 December 2026; this document is not a new live-console verification. See ../docs/DEVELOPER-GUIDE.md. Prepare shared rules before targeted deployment.
 
 # Royal festival service
 
@@ -31,4 +31,4 @@ Confirmed games receive an additional match payment. At 20 entrants the top thre
 
 The multiplayer engine runs on the host. Majority confirmation handles conflicting single-client reports. It does not independently replay every move or establish resistance to collusion. The Daily Deal board uses the first score saved to each signed-in game profile. Neither uses real-money stakes.
 
-The earlier free-beta decision was superseded when the owner enabled Blaze. LAUNCH.md records deployment on 24 November. Hosting, account storage and deployed scheduled functions run without the developer PC. Budget alerts do not cap charges. A real five-match rehearsal with disconnects and trusted score/reward validation remain release gates.
+The earlier free-beta decision was superseded when the owner enabled Blaze. The last deployment was on 13 December 2026. Hosting, account storage and deployed scheduled functions run without the developer PC. Budget alerts do not cap charges. A real five-match rehearsal with disconnects and trusted score/reward validation remain release gates.

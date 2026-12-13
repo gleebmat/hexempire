@@ -11,10 +11,7 @@ Updated 13 December 2026. Recommended order: **own-site beta → itch.io → Cra
 | HexEmpire-crazygames-basic.zip | Guest practice for Basic Launch; external accounts and ads disabled |
 | HexEmpire-portrait-test.apk | Installable Android test build, debug signed |
 | HexEmpire-unsigned.aab | Android bundle awaiting release signing |
-| HexEmpire-trailer-portrait.mp4 | Approximately one-minute advertisement |
-| HexEmpire-desktop-trailer-v2.mp4 | New desktop edit: 48.55 seconds, 1080p 16:9 |
-| HexEmpire-desktop-trailer-v2.srt | English narration captions |
-| TRAILER-CREDITS.txt | Music attribution and narration details |
+| marketing/HexEmpire-trailer-1080p60.mp4 | Trailer with sound: 45 seconds, 1080p, 60 fps |
 | store-art/HexEmpire-icon-512.png | 512 × 512 Android store icon |
 | store-art/HexEmpire-feature-1024x500.png | 1024 × 500 store feature graphic |
 
@@ -24,7 +21,7 @@ Use https://hexempire-game.web.app as the canonical address. A purchased domain 
 
 Invite a small first group to finish the tutorial and one match, then rehearse the Cup. It starts at 20:00 Vienna time daily; registration is 19:45–20:10. The game shows local time. Collect feedback in-game or at glebsmailbox@gmail.com. Bring everyone to the same play window instead of separating platform queues.
 
-No advertising is enabled on the own-site beta. Before the online Cup can run, switch the Firebase project to Blaze and deploy the two functions. Then set a budget alert; alerts do not stop spending. Portals can host game assets but do not eliminate Firebase traffic for online play.
+No advertising is enabled on the own-site beta. Firebase is on Blaze and both Cup functions are deployed (13 December 2026). Set a budget alert; alerts do not stop spending. Portals can host game assets but do not eliminate Firebase traffic for online play.
 
 Before broad promotion, test a real Android phone, returning signed-in progress, a five-match Cup with disconnects, and support/deletion requests. Confirm commercial rights for supplied art and complete any required operator information on the privacy page.
 
@@ -71,6 +68,6 @@ Nineteen of the thirty selectable languages still have English fallbacks. Keep a
 
 ## Trailer and community
 
-The trailer shows actual local game demonstrations, not a live public tournament. Narration is synthetic Windows text-to-speech. Use the landscape file on YouTube/store pages and portrait for short-video posts. Include the supplied captions and music credit. A human voiceover can replace the narration without reshooting gameplay.
+The trailer shows the real game, filmed with a practice profile, not a live public tournament. Use it on YouTube and store pages and put the music credit from docs/TRAILER.md in the description. The portrait preview in marketing/store-kit suits short-video posts.
 
 Start with the website and itch.io, seek CrazyGames discovery if accepted, and add Play after signing/testing. Decline incompatible exclusivity offers. Publish concise patch notes and invite everyone to the same Cup time. Extra platforms help after onboarding works; they do not replace an active first group of players.
