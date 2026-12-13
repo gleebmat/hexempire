@@ -6,9 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'output' / 'HexEmpire-web.zip'
 
 def game_files():
-    for name in ('index.html', 'account-deletion.html', 'privacy.html', '_headers', 'tile-gallery.html', 'CREDITS.md', 'ECONOMY.md',
-                 'assets/concepts/PARTICLE-CARD-PROMPT.md', 'assets/concepts/KEY-ART.md',
-                 'assets/concepts/BIOME-PROMPTS.md'):
+    for name in ('index.html', 'account-deletion.html', 'privacy.html', '_headers', 'tile-gallery.html', 'CREDITS.md', 'ECONOMY.md'):
         yield ROOT / name
     for name in ('ui', 'assets/audio', 'assets/biomes', 'assets/icons', 'assets/ui'):
         # The two PNGs were replaced by pixel-identical lossless WebP (1 Dec 2026) and are no longer referenced.

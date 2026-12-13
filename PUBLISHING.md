@@ -1,12 +1,12 @@
 # Publish HexEmpire
 
-Updated 24 November 2026. Recommended order: **own-site beta → itch.io → CrazyGames review → Google Play testing**. Keep one community and one daily play window. More stores can help discovery, but none guarantees players or revenue.
+Updated 13 December 2026. Recommended order: **own-site beta → itch.io → CrazyGames review → Google Play testing**. Keep one community and one daily play window. More stores can help discovery, but none guarantees players or revenue.
 
 ## Prepared files
 
 | File in output/ | Purpose |
 | --- | --- |
-| HexEmpire-web.zip | Full portrait browser game |
+| HexEmpire-web.zip | Full browser game |
 | HexEmpire-itch.zip | itch.io HTML upload |
 | HexEmpire-crazygames-basic.zip | Guest practice for Basic Launch; external accounts and ads disabled |
 | HexEmpire-portrait-test.apk | Installable Android test build, debug signed |
@@ -24,7 +24,7 @@ Use https://hexempire-game.web.app as the canonical address. A purchased domain 
 
 Invite a small first group to finish the tutorial and one match, then rehearse the Cup. It starts at 20:00 Vienna time daily; registration is 19:45–20:10. The game shows local time. Collect feedback in-game or at glebsmailbox@gmail.com. Bring everyone to the same play window instead of separating platform queues.
 
-No advertising is enabled on the own-site beta. Keep Blaze usage monitoring and budget alerts; alerts do not stop spending. Portals can host game assets but do not eliminate Firebase traffic for online play.
+No advertising is enabled on the own-site beta. Before the online Cup can run, switch the Firebase project to Blaze and deploy the two functions. Then set a budget alert; alerts do not stop spending. Portals can host game assets but do not eliminate Firebase traffic for online play.
 
 Before broad promotion, test a real Android phone, returning signed-in progress, a five-match Cup with disconnects, and support/deletion requests. Confirm commercial rights for supplied art and complete any required operator information on the privacy page.
 
@@ -32,7 +32,7 @@ Before broad promotion, test a real Android phone, returning signed-in progress,
 
 1. Open https://itch.io/game/new. Create **HexEmpire**, select **HTML Game**, and choose free browser play.
 2. Upload `HexEmpire-itch.zip` and mark it playable in the browser. Its `index.html` is already at the ZIP root; do not nest it inside another folder.
-3. Start with a **450 × 800** embed and enable mobile/fullscreen playback. The game preserves portrait layout.
+3. Use a **1280 × 720** embed, mobile friendly, with the fullscreen button on. The game adapts to every size and orientation.
 4. Keep the page draft while testing the actual hosted iframe: touch, audio, fullscreen, returning guest saves and email login. Google popups may require the actual iframe hostname in Firebase's authorized domains. Test before advertising that login; the official website is the fallback.
 5. Add screenshots, trailer, gameplay description, credits, support link and the platform's generated-art disclosure. Enable comments/devlogs, then publish after testing.
 
@@ -41,12 +41,12 @@ Signed-in players share Firebase; guest saves remain specific to each website/br
 ## 3. CrazyGames
 
 1. Register at https://developer.crazygames.com.
-2. Submit `HexEmpire-crazygames-basic.zip` for **Basic Launch**. Since 1 December its `index.html` is the responsive game itself, not the portrait shell: CrazyGames embeds 16:9 iframes (800×450 and larger), where the shell left a ~250 px column. The package also hides the in-game fullscreen buttons and the F shortcut, because CrazyGames provides fullscreen and prohibits custom buttons. Describe it as the bot-practice version, set portrait support, and supply the requested artwork.
+2. Submit `HexEmpire-crazygames-basic.zip` for **Basic Launch**. Since 1 December its `index.html` is the responsive game itself, not the portrait shell: CrazyGames embeds 16:9 iframes (800×450 and larger), where the shell left a ~250 px column. The package also hides the in-game fullscreen buttons and the F shortcut, because CrazyGames provides fullscreen and prohibits custom buttons. Describe it as the single-player version (Conquest, quests, practice), support both orientations, and supply the artwork from `marketing/store-kit`.
 3. Test their preview on desktop and phone. Measure actual initial loading there; ZIP size is not the same as first-play download. Verify pause/mute and guest progress.
 4. Choose a **non-exclusive** arrangement. The published terms allow one; read the actual agreement and decline any separate exclusivity deal that conflicts with this distribution plan.
 5. For the full online version, integrate CrazyGames identity with a verified backend bridge. Standalone Google/email login must not appear there. Enable only approved SDK ads after acceptance and test successful, skipped and unavailable ads before granting rewards.
 
-Portrait games are supported. Basic Launch disables advertising, so this package will not immediately produce ad income. It does not include the full online Cup. Acceptance and Full Launch integration remain outstanding; no submission or agreement was made for you. [Technical requirements](https://docs.crazygames.com/requirements/technical/), [accounts](https://docs.crazygames.com/requirements/account-integration/), [ads](https://docs.crazygames.com/requirements/ads/), [terms](https://files.crazygames.com/documents/developer_terms_20250818.pdf)
+Basic Launch disables advertising, so this package will not immediately produce ad income. It does not include the full online Cup. Acceptance and Full Launch integration remain outstanding; no submission or agreement was made for you. [Technical requirements](https://docs.crazygames.com/requirements/technical/), [accounts](https://docs.crazygames.com/requirements/account-integration/), [ads](https://docs.crazygames.com/requirements/ads/), [terms](https://files.crazygames.com/documents/developer_terms_20250818.pdf)
 
 ## 4. Google Play
 

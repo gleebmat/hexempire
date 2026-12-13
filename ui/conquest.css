@@ -1,0 +1,249 @@
+/* Conquest campaign, in-battle goals and the first-battle coach. */
+:root[data-ui] .conquest-page{position:absolute;inset:0;display:flex;flex-direction:column;gap:clamp(6px,1.6vh,16px);box-sizing:border-box;overflow:hidden;
+  padding:max(clamp(8px,1.8vh,20px),env(safe-area-inset-top)) max(calc((100vw - 1240px)/2),clamp(10px,1.8vw,26px)) max(clamp(8px,1.8vh,20px),env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,#10201bd9 0,#10201b33 26%,#10201b26 60%,#10201bb0),var(--land) center/cover}
+.conquest-page .court-heading{flex:none}
+:root[data-ui] #app .conquest-page .court-heading h1{color:#ffe9b7;text-shadow:0 2px 3px #1b120a,0 0 18px #1b120a}
+.conquest-total{display:inline-flex;align-items:center;gap:6px;padding:4px 14px 4px 8px;border-radius:20px;background:#17261fe0;border:1px solid #cda45c;color:#ffe9b7;font:700 17px Georgia,serif;white-space:nowrap}
+.conquest-field{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,31vw,370px);gap:clamp(10px,1.6vw,24px);align-items:stretch}
+.land-map{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column}
+.land-map nav{flex:none;align-self:center;display:flex;align-items:center;gap:10px}
+:root[data-ui] #app .land-map nav h2{margin:0;min-width:9.5em;text-align:center;color:#ffe3a4;text-shadow:0 2px 3px #1b120a,0 0 14px #1b120a;font-size:clamp(17px,2vw,26px)}
+:root[data-ui] #app .land-map nav button{width:44px;min-height:44px;padding:0;font-size:22px;border-radius:50%}
+.land-road{position:relative;flex:1 1 0;min-height:0}
+.land-road>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.land-road>svg path{fill:none;stroke:#fff0c4;stroke-width:5;stroke-dasharray:1 13;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 2px 2px #20140a)}
+:root[data-ui] #app .battle-node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;padding:0;min-width:84px;border:0;border-radius:12px;background:none;box-shadow:none;color:#fff3d0;cursor:pointer}
+.node-hex{--size:clamp(50px,11vh,82px);width:calc(var(--size)*.9);height:var(--size);display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#f2d083,#a56f2b 55%,#6d4318);position:relative;transition:transform .18s}
+.node-hex:before{content:"";position:absolute;inset:4px;clip-path:inherit;background:radial-gradient(circle at 50% 30%,#476b57,#1d3a30 78%)}
+.node-hex>*{position:relative}.node-hex b{font:700 clamp(20px,3.6vh,31px) Georgia,serif;color:#ffe9b0;text-shadow:0 2px 2px #132019}
+.battle-node.taken .node-hex:before{background:radial-gradient(circle at 50% 30%,#b0493a,#68201a 78%)}
+.battle-node.stronghold .node-hex{--size:clamp(60px,13.5vh,100px)}
+.battle-node.locked .node-hex{background:linear-gradient(160deg,#9a9a90,#4c4d47)}.battle-node.locked .node-hex:before{background:#2d3431}
+.battle-node strong{font:700 clamp(13px,1.9vh,17px) Georgia,serif;white-space:nowrap;padding:1px 9px;border-radius:10px;background:#16231dd9;color:#ffeec2}
+.battle-node.picked .node-hex{transform:scale(1.1)}.battle-node.picked strong{background:#8d2f24;color:#fff4d4}
+.battle-node.current .node-hex{animation:node-call 2.2s ease-in-out infinite}
+@keyframes node-call{50%{filter:drop-shadow(0 0 11px #ffdf85) brightness(1.14)}}
+.star-row{display:inline-flex;gap:1px}.star-row i{line-height:0}.star-row i:not(.won) svg{filter:grayscale(1) brightness(.42);opacity:.85}
+:root[data-ui] #app .battle-brief{align-self:center;max-height:100%;box-sizing:border-box;overflow:auto;display:flex;flex-direction:column;gap:clamp(6px,1.3vh,13px);padding:clamp(10px,2vh,22px) clamp(14px,1.6vw,24px);border:2px solid #b98a45;border-radius:6px 22px 6px 22px;background:linear-gradient(155deg,#f8ebc8,#e6cd98);box-shadow:0 12px 32px #0a130fa8,inset 0 0 26px #a8793b40;color:#49301c;scrollbar-width:thin}
+.battle-brief header{text-align:center}.battle-brief header small{font:600 14px Georgia,serif;color:#79552f}
+:root[data-ui] #app .battle-brief h2{margin:0;color:#6b2a1d;font-size:clamp(20px,3.2vh,29px);text-shadow:none}
+.brief-foes{display:flex;justify-content:center;gap:clamp(10px,1.4vw,22px)}.brief-foes>span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px}.brief-foes small{font-size:13px;color:#5f4327}
+.brief-twists{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}.brief-twists>span{display:inline-flex;align-items:center;gap:5px;padding:2px 10px 2px 6px;border-radius:14px;background:#5b3a1e1f;border:1px solid #a87c4480;font-size:14px;white-space:nowrap}.brief-twists em{font-style:normal}.brief-twists del{opacity:.6;font-size:12px}
+.brief-goals{list-style:none;margin:0;padding:0;border-block:1px solid #b78d5066}.brief-goals li{display:flex;align-items:center;gap:8px;padding:clamp(3px,.8vh,7px) 2px;font-size:15px}.brief-goals li+li{border-top:1px solid #b78d5040}
+.brief-goals li>span{flex:1;min-width:0}.brief-goals li>b{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.brief-goals li:not(.won)>svg{filter:grayscale(1) brightness(.72);opacity:.55}
+.star-pay{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font-size:15px;color:#6b451f}.star-pay .prize-mark{color:#5a3616;text-shadow:none}
+.battle-brief>button.pri{flex:none;width:100%;min-height:46px;font-size:18px}.brief-locked{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;font-size:15px}
+
+/* Goals shown during a battle */
+.goal-tracker{display:flex;align-items:center;gap:6px;min-width:0}
+.goal-tracker>span{display:inline-flex;align-items:center;gap:3px;padding:2px 8px 2px 5px;border-radius:12px;background:#1d1a14d9;border:1px solid #8b6c3f;color:#ffeec4;font:700 13px Georgia,serif;white-space:nowrap}
+.goal-tracker>span>svg:first-child{filter:grayscale(1) brightness(.55)}.goal-tracker>span.won{border-color:#e6bd5e;background:#3a2c12e6}.goal-tracker>span.won>svg:first-child{filter:none}
+.realm-heading>.goal-tracker{flex:1 1 auto;justify-content:flex-start}
+#gv .phase-place>.stage{position:relative}
+.stage>.goal-tracker{justify-content:center;flex:none;padding:2px 0 4px}
+
+/* First-battle coach: part of the layout, so it never covers the board. */
+.coach-line{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto;padding:4px 20px 4px 8px;border-radius:24px;border:2px solid #d9ab55;background:linear-gradient(#fdf1cd,#ecd29a);color:#4a2c14;font:700 clamp(14px,2.3vh,19px)/1.25 Georgia,serif;box-shadow:0 4px 14px #0a130f80;animation:coach-in .35s cubic-bezier(.2,.8,.3,1.2)}
+.coach-line img{width:clamp(30px,5.4vh,44px);height:clamp(30px,5.4vh,44px);object-fit:contain;flex:none}
+@keyframes coach-in{from{opacity:0;transform:translateY(-8px)}}
+:root[data-ui] #gv.coached .tmx{display:none}
+:root[data-ui] #gv .coach-target{animation:coach-glow 1.15s ease-in-out infinite alternate;border-radius:8px}
+@keyframes coach-glow{from{box-shadow:0 0 0 2px #ffdf7c}to{box-shadow:0 0 0 4px #ffdf7c,0 0 20px 5px #ffcf5a}}
+
+/* Result screen */
+.battle-stars{display:flex;justify-content:center;gap:clamp(10px,2.4vw,34px);margin:clamp(2px,1vh,10px) 0}
+.battle-stars>span{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;flex:0 1 150px;text-align:center}.battle-stars small{font-size:13px;line-height:1.2}.battle-stars b{display:inline-flex;align-items:center;gap:4px;font:700 14px Georgia,serif;color:#ffe9b7;white-space:nowrap}
+.battle-stars i{line-height:0}.battle-stars>span:not(.won) i svg{filter:grayscale(1) brightness(.4)}.battle-stars>span.won i{filter:drop-shadow(0 0 9px #ffcb4d)}
+.enter-court .battle-stars>span.won i{animation:star-land .55s cubic-bezier(.2,.8,.3,1.5) both}.enter-court .battle-stars>span:nth-child(1) i{animation-delay:.5s}.enter-court .battle-stars>span:nth-child(2) i{animation-delay:.85s}.enter-court .battle-stars>span:nth-child(3) i{animation-delay:1.2s}
+@keyframes star-land{from{opacity:0;transform:scale(2.6) rotate(-40deg)}}
+.land-taken{display:block;text-align:center;color:#ffdf8e;font:700 17px Georgia,serif;margin:4px 0}.star-prizes{display:flex;align-items:center;justify-content:center;gap:9px}
+
+/* Menu card */
+:root[data-ui] .mcard[data-card=conquest]{--view:url('../assets/ui/court/capital.webp')}:root[data-ui] .mcard[data-card=conquest] .cart{visibility:hidden}
+
+@media(max-width:760px),(orientation:portrait){
+  :root[data-ui] .conquest-page{overflow-y:auto}
+  .conquest-field{flex:none;grid-template-columns:minmax(0,1fr);gap:10px}
+  .land-road{flex:none;height:clamp(190px,34vh,330px)}
+  :root[data-ui] #app .battle-brief{max-height:none;align-self:stretch}
+  :root[data-ui] #app .battle-node{min-width:64px}.battle-node strong{font-size:13px;padding:1px 6px}
+  .goal-tracker{gap:4px}.goal-tracker>span{font-size:12px;padding:2px 6px 2px 4px}
+  .battle-stars small{font-size:12px}.battle-stars b{font-size:13px}
+}
+@media(orientation:landscape) and (max-width:760px){.conquest-field{grid-template-columns:minmax(0,1fr) 270px}}
+@media(prefers-reduced-motion:reduce){.battle-node.current .node-hex,.coach-line,:root[data-ui] #gv .coach-target,.enter-court .battle-stars i{animation:none!important}:root[data-ui] #gv .coach-target{box-shadow:0 0 0 3px #ffdf7c}}
+
+/* Short laptop frames and landscape phones: every row and button stays on screen. */
+:root[data-ui] #app .session-finale{display:flex;flex-direction:column}
+.session-finale>*{flex:none}
+.session-finale>footer{position:sticky;bottom:calc(-1*clamp(10px,2.3vh,25px));margin:auto -8px calc(-1*clamp(10px,2.3vh,25px));padding:8px 8px clamp(8px,1.8vh,16px);background:linear-gradient(#22282400,#222824 26%);z-index:2}
+@media(orientation:landscape) and (max-height:620px){
+  :root[data-ui] #app .session-finale{width:min(760px,96%);padding:8px 20px}
+  .session-finale>footer{bottom:-8px;margin-bottom:-8px;padding-bottom:8px}
+  .final-banner{margin-bottom:2px;gap:10px}.final-banner img{width:40px;height:38px}:root[data-ui] #app .final-banner h1{font-size:23px;margin:0}.final-banner small{font-size:11px}
+  .finish-list{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+  .finish-place{min-height:32px;gap:6px;grid-template-columns:26px auto minmax(0,1fr) auto auto;font-size:14px}.finish-place>span{font-size:17px}
+  .victory-loot{min-height:28px}.battle-stars{margin:2px 0}.battle-stars i svg{width:28px;height:28px}
+  #gv .auction-window .mw:not(.bidw)>.rows{gap:2px;margin:3px 0}
+  #gv .auction-window .mwh h2{font-size:17px}#gv .auction-window .mwh .ico{width:22px;height:22px}
+  .round-herald{padding:1px 10px;margin-bottom:2px}.round-herald img{width:26px;height:26px}.round-herald b{font-size:16px}
+  #gv .row>aside .pr{padding:3px 7px;gap:1px;justify-content:center}#gv .row>aside .pr .mini{display:none}
+  :root[data-ui] #app #gv .row>aside .pr .portrait-link{min-height:0;height:auto}#gv .row>aside .pr .av{width:30px;height:30px}
+  .coach-line{padding-block:2px}
+}
+
+/* Auction results and earnings always show all four rulers: rows share the height that is left. */
+@media(orientation:landscape) and (max-height:920px){
+  :root[data-ui] #app #gv .auction-window .mw:not(.bidw)>.rows{overflow:hidden;gap:2px;margin:3px 0}
+  :root[data-ui] #app #gv .auction-window .tr.rsh{flex:none;min-height:0;height:auto;margin:0}
+  :root[data-ui] #app #gv .auction-window .rows>.tr{flex:1 1 0;min-height:0;height:auto;padding-block:1px;overflow:hidden}
+  :root[data-ui] #app #gv .auction-window .rows>.tr>.who{min-height:0;height:100%;max-height:100%;display:flex;align-items:center}
+  :root[data-ui] #app #gv .auction-window .rows>.tr .portrait-link{min-height:0;height:auto}
+  :root[data-ui] #app #gv .auction-window .rows>.tr .tl{height:100%;min-height:0;max-height:100%;overflow:hidden}
+  :root[data-ui] #app #gv .auction-window .rows>.tr .tl>.tf{height:100%;max-height:100%}
+  :root[data-ui] #app #gv .auction-window .rows>.tr .mc{min-height:0}
+}
+@media(orientation:landscape) and (max-height:470px){
+  :root[data-ui] #app .battle-brief{padding-block:8px;gap:5px}.brief-goals li{padding:2px}.brief-twists>span{padding-block:1px}
+}
+@media(orientation:landscape) and (max-height:420px){
+  .round-herald{display:none}
+  :root[data-ui] .conquest-page{gap:4px;padding-block:6px}
+  :root[data-ui] #app .conquest-page .court-heading{min-height:34px;margin:0}
+  :root[data-ui] #app .battle-brief{padding:6px 14px;gap:4px}.brief-foes{display:none}.star-pay{display:none}.brief-goals li{padding:1px 2px;font-size:14px}:root[data-ui] #app .battle-brief h2{font-size:18px}.battle-brief>button.pri{min-height:40px!important}
+  #gv.coached .row>aside .pr .av,#gv.battle .row>aside .pr .av{width:24px;height:24px}
+}
+
+/* A battle already shows the score in the goals and the header. */
+#gv.battle .realm-heading>.plq{display:none}
+@media(orientation:landscape) and (max-height:800px){#gv .auction-window .wn .chips{display:none}}
+
+/* Full-HD and larger windows: enlarge the table and the campaign instead of leaving them small in the middle. */
+@media(orientation:landscape) and (min-width:1600px) and (min-height:840px){
+  #gv{zoom:1.25;width:min(1500px,calc(80vw - 48px))!important;height:calc(80dvh - 24px)!important}
+  :root[data-ui] .conquest-page{zoom:1.25;padding-inline:max(calc((80vw - 1240px)/2),26px)}
+  .node-hex{--size:82px}.battle-node.stronghold .node-hex{--size:98px}
+}
+#gv.coached .auction-window .wn .chips{display:none}
+/* Locked season rewards stay readable: they are the reason to keep playing. */
+:root[data-ui] #app .road-tier:disabled:not(.claimed){opacity:.86;filter:none}
+
+/* Emporium: department cards keep their full height, offers sit side by side on wide windows. */
+:root[data-ui] .boutique .shop-categories{flex:none;min-height:0;grid-template-rows:none;grid-auto-rows:clamp(76px,17vh,150px);padding-bottom:4px;gap:clamp(8px,1.8vh,20px)}
+:root[data-ui] #app .boutique .category-card{overflow:hidden;padding:clamp(6px,1.2vh,16px) clamp(12px,2vw,26px)}
+:root[data-ui] .boutique .category-art{align-items:center;justify-content:center;overflow:hidden}
+:root[data-ui] .boutique .category-art :is(svg,img){height:auto;max-height:100%;max-width:100%;object-fit:contain}
+:root[data-ui] .boutique .category-card>div:nth-child(2){align-self:center}
+@media(min-width:980px) and (orientation:landscape){
+  :root[data-ui] .boutique .caravan{width:min(1180px,100%);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
+  :root[data-ui] .boutique .caravan>h3{grid-column:1/-1}
+  :root[data-ui=medieval] .boutique .market-offer{width:100%;padding:10px 14px;gap:10px}
+}
+@media(max-width:560px){:root[data-ui] #app .boutique-header h1{font-size:17px;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}}
+
+/* Phones and tablets held upright. */
+@media(max-width:480px) and (orientation:portrait){
+  :root[data-ui] #app #mv .mtop{flex-wrap:wrap}
+  :root[data-ui] #app #mv .mtop .prof{flex:1 1 70px;min-width:70px}
+  :root[data-ui] #app #mv .mtop>.rate-game{width:38px;min-width:38px;height:38px;min-height:38px;padding:0}
+  :root[data-ui] #app #mv .shelf-chest span{line-height:1.3;height:auto}
+}
+@media(max-width:600px) and (orientation:portrait){
+  :root[data-ui] #app:has(>#gv){padding-block:6px}
+  :root[data-ui] #app #gv{height:calc(100dvh - 12px);gap:8px}
+  /* Rivals while placing: one compact row of four instead of two cut-off rows. */
+  :root[data-ui] #app #gv .phase-place>aside{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  :root[data-ui] #app #gv .phase-place>aside .pr{padding:4px 3px;gap:2px;align-items:center}
+  :root[data-ui] #app #gv .phase-place>aside .pr .oh{flex-direction:column;gap:1px;width:100%;min-width:0;text-align:center}
+  :root[data-ui] #app #gv .phase-place>aside .pr .oh>:not(:first-child):not(b):not(.ruler-name){display:none}
+  :root[data-ui] #app #gv .phase-place>aside .pr .st{justify-content:center;gap:2px}
+  :root[data-ui] #app #gv .phase-place>aside .pr .st .plq{padding:1px 4px;font-size:13px}
+  :root[data-ui] #app #gv .phase-place>aside .pr .st .plq+.plq,:root[data-ui] #app #gv .phase-place>aside .pr .mini{display:none}
+}
+@media(min-width:601px) and (orientation:portrait){
+  :root[data-ui] #app:has(>#gv){padding-block:10px}
+  :root[data-ui] #app #gv{height:calc(100dvh - 20px);gap:12px}
+  :root[data-ui] #app #gv>.auction-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr);gap:12px}
+  :root[data-ui] #app #gv .auction-window .tl{max-height:clamp(64px,8.4vh,100px)}
+  :root[data-ui] #app #gv .auction-window .bidw .tl{max-height:none}
+  :root[data-ui] #app #gv .auction-window .mw:not(.bidw)>.rows{overflow:hidden;gap:2px;margin:3px 0}
+  :root[data-ui] #app #gv .auction-window .mw:not(.bidw)>.rows>.tr:not(.rsh){flex:1 1 0;min-height:0;height:auto;padding-block:1px}
+  :root[data-ui] #app #gv .auction-window .rows .portrait-link{min-height:0;height:auto}
+}
+@media(orientation:landscape) and (min-height:621px) and (max-height:800px){
+  :root[data-ui] #app .session-finale{padding-block:10px}
+  .finish-place{min-height:38px}.battle-stars{margin:0}.battle-stars i svg{width:28px;height:28px}
+  .session-finale>footer{bottom:-10px;margin-bottom:-10px;padding-bottom:10px}
+}
+@media(max-width:480px) and (orientation:portrait){
+  .battle-finale>footer{flex-wrap:nowrap;gap:6px}
+  :root[data-ui] #app .battle-finale>footer button{flex:1 1 0;min-width:0;padding:6px 4px;font-size:14px;white-space:normal;line-height:1.15}
+}
+@media(max-width:420px) and (orientation:portrait){
+  :root[data-ui] #app #mv .mtop .prof{flex-basis:100px}
+  :root[data-ui] #app #mv .mtop>.rate-game{order:6;margin:0}
+  :root[data-ui] #app #mv .mtop>.royal-wallet{flex:1 1 calc(100% - 46px);width:auto;min-width:0;flex-wrap:nowrap;font-size:14px;gap:2px;padding-inline:4px;margin:0!important}
+  :root[data-ui] #app #mv .royal-wallet>span{gap:2px;font-size:14px}
+}
+@media(max-width:600px) and (max-height:740px) and (orientation:portrait){
+  :root[data-ui] #app #gv .phase-place>aside .pr .av{width:24px;height:24px}
+  :root[data-ui] #app #gv .phase-place>aside .pr .portrait-link{min-height:0;height:auto}
+  :root[data-ui] #app #gv .phase-place>aside .pr{padding:2px 3px;gap:0}
+  :root[data-ui] #app #gv .phase-place>aside .pr .st{min-height:0}
+}
+@media(max-width:380px) and (orientation:portrait){
+  :root[data-ui] #app #mv .mtop>.rpw{display:none}
+  :root[data-ui] #app #mv .mtop .prof{flex:1 1 80px;min-width:80px;max-width:none}
+}
+@media(orientation:landscape) and (min-height:621px) and (max-height:800px){
+  :root[data-ui] #app .finish-place .portrait-link{min-height:0;height:36px}
+}
+@media(orientation:landscape) and (min-height:621px) and (max-height:920px){
+  :root[data-ui] #app #gv .phase-place>aside .pr:not(.me){flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:4px 6px;align-items:center}
+  :root[data-ui] #app #gv .phase-place>aside .pr:not(.me) .mini{grid-column:1/-1;height:100%;min-height:0;flex:none}
+  :root[data-ui] #app #gv .phase-place>aside .pr.me{flex:none;gap:2px}
+  :root[data-ui] #app #gv .phase-place>aside .pr .portrait-link{min-height:0;height:auto}
+}
+@media(max-width:340px) and (orientation:portrait){
+  :root[data-ui] #app #mv .royal-wallet>span{font-size:12px;gap:0}
+  :root[data-ui] #app #mv .royal-wallet :is(img,svg){width:15px;height:15px}
+}
+@media(min-width:561px) and (max-width:860px) and (orientation:portrait){:root[data-ui] #app .boutique .category-card h2{font-size:17px}}
+@media(orientation:landscape) and (min-height:621px) and (max-height:800px){
+  :root[data-ui] #app .session-finale{width:min(760px,94%)}
+  :root[data-ui] #app .final-banner h1{font-size:29px;white-space:nowrap}
+  .finish-list{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}
+}
+@media(orientation:landscape) and (min-height:621px) and (max-height:920px){
+  :root[data-ui] #app #gv .phase-place>aside .pr .ruler-name,:root[data-ui] #app #gv .phase-place>aside .pr .oh b{font-size:14px;letter-spacing:0}
+  :root[data-ui] #app #gv .phase-place>aside .pr:not(.me){column-gap:2px;padding-inline:8px}
+  :root[data-ui] #app #gv .phase-place>aside .pr:not(.me) .oh{gap:5px;min-width:0}
+  :root[data-ui] #app #gv .phase-place>aside .pr:not(.me) .st .plq{padding:2px 5px;font-size:15px}
+}
+@media(max-width:480px) and (orientation:portrait){:root[data-ui] #app #mv .mtop .prof{font-size:13px;letter-spacing:0;gap:5px;padding-inline:4px}:root[data-ui] #app #mv .mtop .prof>*{letter-spacing:0}:root[data-ui] #app #mv .mtop .prof .av{width:26px;height:26px}}
+/* Placing a tile on a phone: the board takes exactly the height the rivals leave. */
+@media(max-width:600px) and (orientation:portrait){
+  :root[data-ui] #app #gv>.row.phase-place{flex:1 1 0;min-height:0;gap:8px}
+  :root[data-ui] #app #gv .row.phase-place>.stage{flex:1 1 0;height:auto;min-height:0}
+}
+/* The title shade reaches the window edges. */
+:root[data-ui] #app:has(>#title){padding:0}
+/* The narrowest phones: one line for the round, one for the tile controls. */
+@media(max-width:400px) and (orientation:portrait){
+  :root[data-ui] #app #gv>.hd{grid-template-columns:auto minmax(0,1fr) auto;column-gap:4px}
+  :root[data-ui] #app #gv>.hd .rd{font-size:14px;letter-spacing:0;white-space:nowrap}:root[data-ui] #app #gv>.hd .rd small{font-size:14px}
+  :root[data-ui] #app #gv>.hd .tabs{gap:2px;justify-content:center}:root[data-ui] #app #gv>.hd .tabs span{width:30px;min-width:0;padding:3px;justify-content:center}
+  :root[data-ui] #app #gv>.hd .tabs svg{width:20px;height:20px}
+  :root[data-ui] #app #gv>.hd .tmx{font-size:16px;padding:3px 6px;min-width:0}
+  :root[data-ui] #app #gv #dock.dock{flex-wrap:nowrap;gap:5px;padding-inline:2px}
+  :root[data-ui] #app #gv #dock button{padding:6px 10px;gap:5px;flex:0 1 auto;min-width:0}
+  :root[data-ui] #app #gv .phase-place>aside .pr :is(.nm,.ruler-name){font-size:12px;letter-spacing:-.01em}
+}
+@media(orientation:landscape) and (max-height:420px){#gv.coached .row>aside .pr{padding-block:0!important}#gv.coached .row>aside .pr .st{min-height:0;margin:0}#gv.coached .row>aside .pr .st .plq{padding-block:0!important;min-height:0}#gv.coached .row>aside .pr .oh{min-height:0}#gv.coached .row>aside .pr .av{width:20px!important;height:20px!important}}
+@media(orientation:landscape) and (max-height:420px){
+  :root[data-ui] #app #gv.coached .phase-place>aside .pr{flex-direction:row;align-items:center;justify-content:space-between;gap:3px;min-height:30px}
+  :root[data-ui] #app #gv.coached .phase-place>aside .pr .oh{flex:1 1 0;min-width:0}
+  :root[data-ui] #app #gv.coached .phase-place>aside .pr .nm{font-size:12px}
+  :root[data-ui] #app #gv.coached .phase-place>aside .pr .plq+.plq{display:none}
+}

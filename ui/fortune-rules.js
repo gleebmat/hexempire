@@ -89,6 +89,52 @@ const Fortune = (() => {
     const t=treasury(p);if(!t.tributeAt||now<=t.tributeAt)return 0;
     return Math.floor(Math.min(tributeHours,(now-t.tributeAt)/3600000)*tributeRate(p.t));
   }
+  /* Conquest: six lands of four short battles. Every star pays once; the last battle of a
+     land also pays a chest and its key. rounds, foes (a/m/v = amateur, medium, master), goal =
+     Crowns for the second star, aim = condition for the third star. Twists: purse, income,
+     value (resource prices), rocks (blocked spaces), land (pre-built spaces),
+     gift (spaces only the player starts with). */
+  const battle=(name,rounds,foes,goal,aim,twist={})=>({name,rounds,foes,goal,aim,...twist});
+  const conquest=[
+    battle('Oakford',3,'aaa',600,['group','*',4],{gift:[['1,0','f'],['0,1','f'],['-1,1','f']]}),
+    battle('Millbrook',3,'aaa',800,['group','g',3],{value:{g:50}}),
+    battle('Stonebridge',5,'aaa',1500,['silver',20]),
+    battle('Greenwatch',5,'aam',1250,['group','*',4],{rocks:['1,-1','-1,1']}),
+    battle('Saltmere',4,'aam',1300,['group','w',4],{value:{w:50}}),
+    battle('Thornhill',5,'amm',2400,['workshops',2],{land:[['1,0','s']]}),
+    battle('Eastgate',5,'amm',1200,['lead',100],{purse:15,income:5}),
+    battle('Ravenhold',6,'mmm',1650,['group','f',5],{land:[['0,1','f']],rocks:['0,-2','2,-2']}),
+    battle('Ironford',5,'amm',1450,['group','m',3],{value:{m:80}}),
+    battle('Coldwater',5,'mmm',1300,['silver',30],{rocks:['2,0','-2,0','0,2']}),
+    battle('Highmoor',6,'mmm',1850,['kinds',4],{purse:80}),
+    battle('Blackgate',7,'mmv',2600,['lead',100],{land:[['1,0','m'],['-1,0','m']],rocks:['0,-2','0,2']}),
+    battle('Redcliff',5,'mmm',1550,['group','g',5],{value:{g:40}}),
+    battle('Amberfall',6,'mmm',3900,['workshops',3],{land:[['0,1','s'],['0,-1','s']]}),
+    battle('Sunspire',5,'mmv',1200,['silver',8],{purse:20,income:5,rocks:['1,-2','-1,2']}),
+    battle('Copperhall',7,'mmv',2300,['group','d',3],{value:{d:150}}),
+    battle('Frostmere',6,'mmm',1900,['group','w',5],{value:{w:40},rocks:['2,-1','-2,1']}),
+    battle('Winterhold',6,'mmv',2000,['kinds',5],{purse:60}),
+    battle('Glasswater',7,'mmv',2250,['lead',150],{land:[['1,-1','w'],['-1,1','w']]}),
+    battle('Silverkeep',7,'mvv',1950,['group','*',6],{rocks:['2,-2','-2,2']}),
+    battle('Goldenfield',6,'mmv',1950,['group','g',5],{value:{g:40,f:30}}),
+    battle('Kingsbridge',7,'mvv',2250,['silver',40],{income:15}),
+    battle('Crownsgate',7,'mvv',2900,['workshops',3],{land:[['1,0','s']],rocks:['-2,0','0,2']}),
+    battle('The Throne',9,'vvv',3400,['lead',150],{purse:60})
+  ];
+  const conquestLand=n=>Math.floor((n-1)/4);
+  // Gems per star for battle n; the land's final battle adds a chest and a matching key.
+  const conquestGems=n=>20+conquestLand(n)*10;
+  const conquestStars=p=>Object.values(p?.conquest||{}).reduce((n,v)=>n+(v&1)+(v>>1&1)+(v>>2&1),0);
+  const conquestOpen=(p,n)=>n===1||!!((p?.conquest?.['b'+(n-1)]||0)&1);
+  function conquestAward(p,n,stars){
+    if(!Number.isInteger(n)||!conquest[n-1]||!Number.isInteger(stars)||stars<0||stars>7||!conquestOpen(p,n))return null;
+    if(!(stars&1))stars=0; // Stars are earned by winning.
+    const held=(p.conquest||={})['b'+n]||0,fresh=stars&~held,count=(fresh&1)+(fresh>>1&1)+(fresh>>2&1),prizes=[];
+    if(count)prizes.push(gems(count*conquestGems(n)));
+    if(fresh&1&&n%4===0){const r=Math.min(4,conquestLand(n));prizes.push(item('chests',r),item('keys',r))}
+    p.conquest['b'+n]=held|stars;credit(p,prizes);
+    return {n,stars,fresh,total:held|stars,prizes};
+  }
   const clock=()=>typeof treasureTime==='function'?treasureTime():Date.now();
   function giftIndex(t,today){return t.giftDay===today?t.giftIndex:t.giftDay===today-1?((t.giftIndex||0)+1)%7:0}
   function apply(p,c){
@@ -193,15 +239,18 @@ const Fortune = (() => {
         if(daily[c.daily.day])return {practice:true,reward:{d:0,rp:0,sc:c.sc,pl:c.pl,practice:true,drops:[]}};
         daily[c.daily.day]={score:c.sc,place:c.pl,id:c.id};
       }
-      const drops=loot(c.id+'/'+c.owner),previous=p.t||0,reward={d:c.d+(c.questGems??0),rp:c.rp,pl:c.pl,t0:previous,sc:c.sc,real:!!c.real,questGems:c.questGems??0,questCrowns:c.questCrowns??0,drops};
+      // Short Conquest battles pay in proportion to their length.
+      const scale=typeof c.scale==='number'&&c.scale>0&&c.scale<1?c.scale:1;
+      const drops=scale<1&&random('short/'+c.id)()>scale?[]:loot(c.id+'/'+c.owner),previous=p.t||0,reward={d:c.d+(c.questGems??0),rp:c.rp,pl:c.pl,t0:previous,sc:c.sc,real:!!c.real,questGems:c.questGems??0,questCrowns:c.questCrowns??0,drops};
       // First victory of the day doubles the match Gems (at least 50) and adds Glory.
       const now=clock(),today=day(now),firstWin=c.pl===1&&t.winDay!==today;
       if(firstWin){reward.firstWin=Math.max(50,c.d);reward.d+=reward.firstWin;t.winDay=today}
       t.streak=c.pl===1?(t.streak||0)+1:0;if(t.streak>1){reward.streak=t.streak;reward.streakGlory=streakGlory(t.streak)}
       const pass=passState(p,now);reward.passFrom=pass.g;
-      pass.g+=matchGlory(c.pl,(c.questGems??0)>0,firstWin,c.id.startsWith('cup-'),t.streak);reward.glory=pass.g-reward.passFrom;
+      pass.g+=Math.round(matchGlory(c.pl,(c.questGems??0)>0,false,c.id.startsWith('cup-'),t.streak)*scale)+(firstWin?40:0);reward.glory=pass.g-reward.passFrom;
       p.d=(p.d||0)+reward.d;p.rp=Math.max(c.thresholds[previous]||0,p.rp||0)+c.rp;
       while(c.thresholds[(p.t||0)+1]!=null&&p.rp>=c.thresholds[(p.t||0)+1])p.t=(p.t||0)+1;
+      if(c.conquest){const won=conquestAward(p,c.conquest.n,c.pl===1?c.conquest.stars:0);if(won)reward.conquest=won}
       reward.t1=p.t||0;reward.up=reward.t1>previous;credit(p,drops);receipts[c.id]=reward;
       const h=p.localStats||={p:0,w:0,b:0};h.p++;if(c.pl===1)h.w++;h.b=Math.max(h.b,c.sc);
       return {reward};
@@ -224,6 +273,7 @@ const Fortune = (() => {
     return {day:d,id:i,name:scenarios[row][col],resource:resources[col],purse:purses[row],target:targets[row],bounty:bounties[row],rivals:rivals[row],seed:'royal-deal-v1/'+d};
   }
   return {dayMs,day,rarities,random,gems,item,spin,spinForDay,gifts,contents,resale,supplyPrice,designPrices,matchGems,particleDrops,chestLoot,treasury,credit,loot,giftIndex,apply,deal,
-    passTiers,passStep,season,seasonEnds,passState,passTier,passReward,matchGlory,tributeHours,tributeRate,tributeDue};
+    passTiers,passStep,season,seasonEnds,passState,passTier,passReward,matchGlory,tributeHours,tributeRate,tributeDue,
+    conquest,conquestLand,conquestGems,conquestStars,conquestOpen,conquestAward};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Fortune;

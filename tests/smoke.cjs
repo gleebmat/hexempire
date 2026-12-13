@@ -60,7 +60,7 @@ async function geometry(page, label) {
       let seed=0x51A7;Math.random=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296};
     });
     await page.addInitScript(()=>{window.HEX_TEST_NO_INVITE=true});await page.goto(pathToFileURL(path.join(root,'index.html')).href);
-    await page.locator('[data-a=play]').click();
+    await page.locator('[data-a=choice]').click();
     await page.locator('[data-a=guest]').click();
     await page.locator('#nm').fill('Test Kingdom');
     await page.locator('[data-a=save]').click();await page.locator('[data-guide-skip]').click();await page.evaluate(()=>{guideState().tips={shop:true,quests:true,glory:true};prSave()});

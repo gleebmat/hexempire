@@ -20,7 +20,7 @@ const GameAds=(()=>{
       const candidate=window.CrazyGames.SDK;
       await Promise.race([candidate.init(),new Promise((_,reject)=>setTimeout(()=>reject(Error('Init timeout')),8000))]);
       if(token!==generation||!['crazygames','local'].includes(candidate.environment))return false;
-      sdk=candidate;ready=true;enabled=config.ads===true;sync();refreshButtons();return true;
+      sdk=candidate;ready=true;enabled=config.ads===true;if(typeof detectLanguage==='function')detectLanguage([candidate.user?.systemInfo?.locale]);sync();refreshButtons();return true;
     }catch{return false}
   }
   function available(){return ready&&enabled&&!busy}
@@ -86,7 +86,9 @@ const GameAds=(()=>{
   observer.observe(app,{childList:true,subtree:true});
   observer.observe(document.body,{childList:true});
   document.addEventListener('visibilitychange',sync);
-  return {init,available,eligible,rewardButton,refreshButtons,watchChest,recover,afterMatch,isBusy:()=>busy};
+  // The portal celebrates with the player: used for a first-time three-star or land victory.
+  const celebrateMoment=()=>{if(ready)emit('happytime')};
+  return {celebrateMoment,init,available,eligible,rewardButton,refreshButtons,watchChest,recover,afterMatch,isBusy:()=>busy};
 })();
 A.watchChest=GameAds.watchChest;
 const inventoryWithoutAds=inventoryScreen;

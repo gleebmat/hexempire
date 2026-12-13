@@ -229,6 +229,7 @@ function settleMatchRewards(){
   if(!acc||!G||G.aw||G.tutorial||G.phase!=='end')return;
   const owner=acc,g=G,p=me(),sc=p.score,pl=1+g.P.filter(x=>x.score>sc).length,real=g.P.some(x=>!x.me&&(x.h||x.pid&&!x.bot)),f=real?1:(g.botReward??ECON.botF);
   g.aw=1;const cmd={kind:'finish',id:g.matchId,owner:owner.uid||'local',sc,pl,real,thresholds:TIERS.map(t=>t.rp),d:Fortune.matchGems(sc,pl,f),rp:Math.max(1,Math.round((ECON.base[pl-1]+Math.min(32,Math.floor(sc/60)))*f)),questGems:p.questDone?(questById(p.questChoice)?.gems||0):0,questCrowns:p.questCrowns||0,daily:g.deal?{day:g.deal.day}:null};
+  if(g.conquest){const scale=ROUNDS/9;cmd.d=Math.max(1,Math.round(cmd.d*scale));cmd.rp=Math.max(1,Math.round(cmd.rp*scale));if(scale<1)cmd.scale=scale;cmd.conquest={n:g.conquest.n,stars:battleStars(g)}}
   queueReceipt(owner,cmd);g.payout=finishReceipt(owner,cmd,g).catch(()=>{g.aw=0;g.rewardError=true;if(G===g)render()});
   if(g.cup)submitCupResult(g);return g.payout;
 };

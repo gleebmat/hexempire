@@ -1,6 +1,6 @@
 # HexEmpire
 
-A portrait kingdom-building game for browsers, with an Android test build.
+A kingdom-building auction game for browsers (desktop, tablet and phone), with an Android test build.
 
 Play: https://hexempire-game.web.app
 
@@ -17,19 +17,21 @@ Play: https://hexempire-game.web.app
 
 Nine rounds deal four two-hex tiles. Rank your choices and place a secret bid. Auction position determines the price paid: full bid, half, quarter, or free. Connect matching resources to grow their income. Workshops count as members of every resource group reaching them; workshops alone produce nothing. Every full deck contains six workshop halves, with at most two in a round.
 
+**Conquest** is the campaign: 24 short battles (three to nine rounds) across six lands. Each battle changes the rules — resource prices, starting coins, income, blocked ground or land that is already settled — and has three stars: win, reach the Crown target, and complete its special goal. Stars pay Gems once; the fourth battle of a land also pays a chest and its key. A new visitor's first click starts battle 1, which teaches the game while it is played.
+
 Choose one optional quest per match. Five of fifty objectives rotate daily; a chosen objective can be replayed during that day. Rewards settle at the end of the match. Daily gifts, wheels and deals have separate saved claim receipts. The particle wheel has one empty sector; owned cosmetic duplicates return half the particle entry cost.
 
 Every finished match advances the monthly **Crown Road** (30 tiers, ending in a legendary keep design). The first victory each day doubles its Gems. **Royal Tribute** collects Gems while you are away (up to eight hours, faster in higher arenas), and the **Merchant's Caravan** offers three discounted designs a day. See ECONOMY.md.
 
 The Daily Royal Cup starts at 20:00 Vienna time, with registration from 19:45–20:10. Five matches reshuffle the entrants; Master bots fill spare seats. Total crowns determine standings. The interface displays the schedule in each player's local time.
 
-Escape goes back or opens the match exit menu. Enter advances tutorial messages. R rotates a tile. F toggles fullscreen. Sound controls music and effects together. The published web shell preserves portrait; sideways phones show a rotation prompt. The Android activity is portrait and supports system Back.
+Escape goes back or opens the match exit menu. Enter advances tutorial messages. R rotates a tile. F toggles fullscreen. Sound controls music and effects together. The website fills the window in any orientation. The Android activity is portrait and supports system Back.
 
 ## Development and publishing
 
-Source `index.html` is the game. `portrait.html` is the publishing shell. Run `python scripts/prepare-web-release.py` to write the shell as `web-site/dist/index.html` and the game as `web-site/dist/game.html`, and to create the three web/portal ZIPs. Do not use the older packaging helper alone for a portrait release.
+Source `index.html` is the game. `portrait.html` is the publishing shell. Run `python scripts/prepare-web-release.py` to write the shell as `web-site/dist/index.html` and the game as `web-site/dist/game.html`, and to create the three web/portal ZIPs. Do not use the older packaging helper alone for a release. `node scripts/export-store-kit.cjs` refreshes the store screenshots.
 
-Run `npm test` for game/regression checks, then the portrait shell test against the prepared distribution. Browser tests use Playwright. The game source can also be served directly for development.
+Run `npm test` for game/regression checks, which include the website shell test against the prepared distribution. Browser tests use Playwright. The game source can also be served directly for development.
 
 The Android project on `main` in https://github.com/gleebmat/hexdominio uses Capacitor 8, package ID `com.hexdomino.game`, and the same web assets. Its workflow creates a debug test APK and unsigned release bundle. Google Play needs separate release signing and device/closed testing. Android currently supports email and guest login; the website also supports Google.
 

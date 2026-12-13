@@ -12,7 +12,7 @@ const file=pathToFileURL(path.join(root,'index.html')).href;
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('https://**/*',r=>r.abort());
-  await page.addInitScript(()=>{window.HEX_TEST_NO_INVITE=true});await page.goto(file);await page.locator('[data-a=play]').click();
+  await page.addInitScript(()=>{window.HEX_TEST_NO_INVITE=true});await page.goto(file);await page.locator('[data-a=choice]').click();
   await page.locator('[data-a=guest]').click();await page.locator('#nm').fill('Arden');
   await page.locator('[data-a=save]').click();
   const press=()=>page.keyboard.press('Enter');

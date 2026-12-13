@@ -1,6 +1,6 @@
 # HexEmpire — store listings and submission kit
 
-Prepared 1 December 2026. Nothing here has been uploaded, submitted or published. Every step that sends the game to a portal is marked **YOU**.
+Prepared 13 December 2026 for the version with Conquest. Nothing here has been uploaded, submitted or published. Every step that sends the game to a portal is marked **YOU**.
 
 Files in this folder:
 
@@ -10,12 +10,12 @@ Files in this folder:
 | `crazygames-cover-landscape-1920x1080.jpg` | CrazyGames cover 16:9 (also itch.io banner / YouTube thumbnail) |
 | `crazygames-cover-portrait-800x1200.jpg` | CrazyGames cover 2:3 |
 | `crazygames-cover-square-800x800.jpg` | CrazyGames cover 1:1 |
-| `HexEmpire-preview-landscape-1920x1080.mp4` | CrazyGames preview video, 16:9, 17.9 s, silent, cover as first frame |
-| `HexEmpire-preview-portrait-1080x1620.mp4` | CrazyGames preview video, 2:3, 16.4 s, silent, cover as first frame |
-| `screenshots/portrait-*.jpg` | 1080×1920 real gameplay captures (phone) |
+| `HexEmpire-preview-landscape-1920x1080.mp4` | CrazyGames preview video, 16:9, 16.8 s, silent, cover as first frame |
+| `HexEmpire-preview-portrait-1080x1620.mp4` | CrazyGames preview video, 2:3, 16.8 s, silent, cover as first frame |
+| `screenshots/portrait-*.jpg` | 1080×1920 real gameplay captures (phone), refreshed with `node scripts/export-store-kit.cjs` |
 | `screenshots/landscape-*.jpg` | 1920×1080 real gameplay captures (desktop) |
 
-Recommended screenshot set (5): `3-auction`, `4-results`, `5-placing`, `6-standings`, `7-quests` (portrait for itch.io; for CrazyGames use the landscape set with `2-menu` instead of `7-quests`). Covers contain only the title, as CrazyGames requires; the itch.io cover adds the tagline.
+Recommended screenshot set (5), landscape: `2-conquest`, `3-auction`, `5-placing`, `6-victory`, `7-menu`. Covers contain only the title, as CrazyGames requires; the itch.io cover adds the tagline.
 
 ---
 
@@ -24,36 +24,38 @@ Recommended screenshot set (5): `3-auction`, `4-results`, `5-placing`, `6-standi
 **Title:** HexEmpire
 
 **Short description / tagline (max ~100 chars):**
-Bid for tiles, build your kingdom and outscore three rivals in a nine-round medieval auction.
+Bid for land, connect your kingdom and conquer 24 battles in a medieval auction strategy game.
 
 **Classification:** Games · **Kind:** HTML · **Release status:** In development (beta) · **Pricing:** No payments
 
-**Embed:** Embed in page, 450 × 800 · Mobile friendly: ON (orientation: Portrait) · Fullscreen button: ON · Click to play: ON · Scrollbars: OFF
+**Embed:** Embed in page, 1280 × 720 · Mobile friendly: ON (orientation: Any) · Fullscreen button: ON · Click to play: ON · Scrollbars: OFF
 
 **Genre:** Strategy · **Tags (max 10):** board-game, auction, hex, medieval, kingdom-building, strategy, turn-based, singleplayer, multiplayer, tile-placement
 
 **AI disclosure:** Yes — AI-generated graphics (key art, biome and treasury art, icons). Music and code: not AI-generated audio (Kevin MacLeod music, synthesised chimes).
 
-**Inputs:** Mouse, Touchscreen, Keyboard · **Accessibility:** Interactive tutorial · **Languages:** English (plus 10 more; 19 Beta)
+**Inputs:** Mouse, Touchscreen, Keyboard · **Accessibility:** Interactive tutorial, reduced-motion support · **Languages:** English (plus 10 more; 19 Beta)
 
 **Description:**
 
 > **Bid. Build. Rule.**
 >
-> HexEmpire is a medieval kingdom-building auction for four rulers. Each of nine rounds brings four two-hex tiles to market. Rank the tiles you want, place a secret bid and watch the auction: the highest bidder chooses first and pays in full, the second pays half, the third a quarter — and the last player takes the leftover tile for free.
+> HexEmpire is a medieval kingdom-building auction for four rulers. Each round brings four two-hex tiles to market. Rank the tiles you want, place a secret bid and watch the auction: the highest bidder chooses first and pays in full, the second pays half, the third a quarter — and the last player takes the leftover tile for free.
 >
 > Fit every tile into your 19-hex kingdom. Connected fields of wheat, forest, fish, iron and gold multiply their income, while workshops join every neighbouring group. Spend too much and you starve your treasury; bid too little and your rivals take the land you need.
 >
 > **Features**
-> - Quick, readable matches of nine rounds against three bots with distinct strategies
-> - A guided tutorial round that teaches bidding and building
+> - Conquest: 24 short battles across six lands, each with its own twist and three stars to earn
+> - A first battle that teaches you while you play — no reading required
+> - Classic nine-round matches against three bots with three difficulty levels
+> - A monthly Crown Road with 30 free rewards, a daily deal with the same tiles for everyone, and idle tribute
 > - Five daily quests drawn from fifty objectives, with crowns and Royal Gems as rewards
 > - Daily gifts, a daily spin, treasure chests and keys
 > - 280 terrain and kingdom designs across seven biomes and five rarities, plus collectable ruler portraits
 > - Online play and the Daily Royal Cup with a free account (20:00 Vienna time, shown in your local time)
-> - Plays in portrait on phones and in the browser on desktop
+> - Plays on laptops, tablets and phones, in landscape or portrait
 >
-> **Controls:** tap or click. R rotates a tile, Enter advances the tutorial, Esc goes back, F toggles fullscreen.
+> **Controls:** tap or click. R rotates a tile, Esc goes back, F toggles fullscreen.
 >
 > **Progress:** guest progress is saved in this browser. Create a free account to keep progress across devices and play online.
 >
@@ -65,7 +67,7 @@ Bid for tiles, build your kingdom and outscore three rivals in a nine-round medi
 
 **Steps**
 1. Sign in at https://itch.io → *Upload new project* (https://itch.io/game/new).
-2. Fill in the title, the project URL (`hexempire`), the classification, the kind, the release status, the pricing, the description, the genre, the tags and the AI disclosure from above. Upload the cover and the five portrait screenshots. Paste the trailer link if you upload `HexEmpire-desktop-trailer-v2.mp4` to YouTube first (itch.io embeds YouTube/Vimeo only).
+2. Fill in the title, the project URL (`hexempire`), the classification, the kind, the release status, the pricing, the description, the genre, the tags and the AI disclosure from above. Upload the cover and the five recommended landscape screenshots. Paste the trailer link if you upload `HexEmpire-desktop-trailer-v2.mp4` to YouTube first (itch.io embeds YouTube/Vimeo only).
 3. **YOU:** under *Uploads* choose `HexEmpire-itch.zip` and tick *This file will be played in the browser*.
 4. Set the embed options above. Leave *Visibility* on **Draft** and press *Save*.
 5. Open the draft page on your phone and desktop: tutorial, sound after the first tap, one full match, close and reopen (the guest save must still be there), email sign-in.
@@ -76,38 +78,55 @@ Bid for tiles, build your kingdom and outscore three rivals in a nine-round medi
 
 ## CrazyGames (Basic Launch)
 
-**Game name:** HexEmpire
+**Game name:** HexEmpire: Crown Auction
+
+> Important: CrazyGames already hosts a different, well-known 2009 game called **Hex Empire**. The subtitle avoids confusion in search and a likely rejection. The covers show only “HexEmpire”; ask for or export a version with the subtitle if the reviewer requests it.
 
 **Category:** Strategy (secondary: Board / Puzzle) · **Tags:** auction, hex, medieval, kingdom, board game, strategy, tile placement, singleplayer
 
-**Orientation / devices:** Desktop and mobile; mobile orientation **portrait**. The CrazyGames package is responsive and also fills 16:9 frames.
+**Orientation / devices:** Desktop and mobile; **landscape and portrait** are both supported. The package fills every CrazyGames frame size from 800×450 to 1920×1080.
 
 **Short description:**
-Bid for hex tiles, build a 19-hex kingdom and outscore three rivals in a nine-round medieval auction.
+Bid for land, connect your kingdom and conquer 24 battles in a medieval auction strategy game.
 
 **Description:**
 
-> HexEmpire is a medieval auction and kingdom-building game. In each of nine rounds, four two-hex tiles come to market. Rank the tiles you want and place a secret bid: the highest bidder chooses first and pays the full bid, the second pays half, the third a quarter, and the last player takes the remaining tile for free. Fit every tile into your kingdom and connect matching wheat, forest, fish, iron and gold fields to grow their income. Workshops join every group they touch. Balance your coins against the land you need and finish with the most crowns.
+> HexEmpire is a medieval auction and kingdom-building game. Each round, four two-hex tiles come to market. Rank the tiles you want and place a secret bid: the highest bidder chooses first and pays the full bid, the second pays half, the third a quarter, and the last player takes the remaining tile for free. Fit every tile into your kingdom and connect matching wheat, forest, fish, iron and gold fields to grow their income. Workshops join every group they touch. Balance your coins against the land you need and finish with the most crowns.
 >
-> Play a guided tutorial, then challenge three bots with different strategies. Complete daily quests, open treasure chests and collect hundreds of terrain designs and ruler portraits.
+> Conquer 24 short battles across six lands. Every battle has its own twist — rich harvests, blocked ground, empty purses — and three stars to earn. Your first battle teaches you as you play. Then climb the arenas, finish daily quests, open treasure chests and collect hundreds of terrain designs and ruler portraits.
 
 **Controls:**
 - Click or tap to rank tiles, set your bid and place tiles
-- R: rotate tile · Enter: next tutorial message · Esc: back / match menu
+- R: rotate tile · Esc: back / match menu
 
 **Steps**
 1. Register at https://developer.crazygames.com and complete the profile and payout details they ask for.
 2. *Submit a game* → HTML5. Enter the name, the descriptions, the category, the tags and the controls above.
 3. Upload the three covers and both preview videos from this folder.
 4. **YOU:** upload `HexEmpire-crazygames-basic.zip` (the root contains `index.html`).
-5. Use their *Preview* to check desktop and a phone: loading, the tutorial, one full match, the mute button, the guest save after a reload. The package has no external login, no fullscreen button, no app-store links and offers only the 11 complete languages.
+5. Use their *Preview* to check desktop and a phone: loading, the first battle (one click from the title), the campaign map, the mute button, the guest save after a reload. The package has no external login, no fullscreen button, no app-store links and offers only the 11 complete languages.
 6. Choose the **non-exclusive** option and read the agreement before accepting.
 7. **YOU:** press *Submit for review*. Their QA answers with a round of feedback.
 
 ---
 
+## Y8 (third, after CrazyGames has answered)
+
+**Where:** https://developer.y8.com (an account is needed; a studio profile only for ad income). **Package:** `HexEmpire-itch.zip` · **Type:** HTML5 · **Size:** 1280 × 720 · **Controls:** mouse and touch
+
+**Title:** HexEmpire · **Category:** Strategy · **Tags:** strategy, board, medieval, hex, turn based, 1 player
+
+**Description:** the CrazyGames description above. **Instructions:** Click or tap to rank the four tiles, set your bid and place the tile you win next to your kingdom. Matching land that touches multiplies. R rotates a tile.
+
+Mention in the submission notes: the daily wheel and chests use only free in-game items; nothing can be bought with or exchanged for real money.
+
+---
+
 ## Later portals (not ready yet)
+
+- **GamePix:** reported to require a description written without AI. If you want to submit there, write that text yourself.
+- **Newgrounds:** its wiki limits generated art in the Art Portal; check the current game rules before uploading, because HexEmpire uses generated artwork.
 
 - **Poki:** curated and usually exclusive on the web; expects an initial download under 8 MB and approval for third-party services (Firebase, Google Fonts). Revisit only if you would accept exclusivity.
 - **GameDistribution:** requires their ad SDK (pre-roll and rewarded ads). Revisit when you decide to monetise with ads.
-- **CrazyGames Full Launch:** after Basic Launch results — integrate their SDK (gameplayStart/Stop, locale, account bridge), land new players in gameplay within one click and enable approved ads.
+- **CrazyGames Full Launch:** after Basic Launch results. Already integrated: SDK v3, gameplayStart/Stop, happytime, locale, one click to gameplay, ad adapter (switched off). Still needed: their account or Data module for cloud saves, then switch `ads:true` in `scripts/prepare-web-release.py`.
