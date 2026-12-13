@@ -229,6 +229,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){musicAudio
 /* While the title is on screen, quietly fetch the pictures of the next screens so that nothing pops in. */
 addEventListener('load',()=>{
   if(navigator.connection?.saveData)return;
+  // The faces of the player and of the next rivals come first.
+  if(acc){av(acc.a);battleRivals(nextBattle(prGet())).forEach(rival=>playerPortrait(rival,40))}
   const tier=Math.max(0,Math.min(5,acc?prGet().t||0:0)),court=i=>'court/arena-'+i,queue=[
     'medieval/valley',...['knight','auction','receipt','placement','harvest','door'].map(n=>'../icons/table/'+n),
     'conquest-realm',court(tier),court(0),...[0,1,2,3,4].map(r=>'treasury/chest-'+r),...[0,1,2,3,4].map(r=>'treasury/key-'+r),'treasury/wheel','treasury/badge-4','quest-map','crag',
