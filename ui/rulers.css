@@ -10,7 +10,7 @@
 :root[data-ui] body:has(#mv[data-backdrop="3"]){--menu-scene:url('../assets/ui/court/arena-3.webp')}
 :root[data-ui] body:has(#mv[data-backdrop="4"]){--menu-scene:url('../assets/ui/court/arena-4.webp')}
 :root[data-ui] body:has(#mv[data-backdrop="5"]){--menu-scene:url('../assets/ui/court/arena-5.webp')}
-:root[data-ui] body:has(#app #mv[data-backdrop]){background:linear-gradient(0deg,#0b1719ba,transparent 46%,#171b2336),var(--menu-scene) center/cover fixed no-repeat!important}
+:root[data-ui] body:has(#app #mv[data-backdrop]){background:linear-gradient(0deg,#0b1719ba,transparent 46%,#171b2336),var(--menu-scene) center/cover fixed no-repeat #24404a!important}
 :root[data-ui] #mv{background:none!important}
 :root[data-ui] .mcard[data-card=particles]{--view:url('../assets/ui/treasury/particles.webp')}
 :root[data-ui] .mcard[data-card=particles] .cart{visibility:hidden}

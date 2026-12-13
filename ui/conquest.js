@@ -225,3 +225,17 @@ A.deal=A.dealReturn=dealScreen;
 /* iOS pauses sound after a call or a tab switch; the next touch resumes it. */
 for(const type of ['touchend','click','keydown'])document.addEventListener(type,()=>{if(!SOUND_ON||window.hexAdBusy)return;if(AC&&AC.state!=='running')AC.resume?.().catch(()=>{});if(musicAudio?.paused)syncMusic()},{capture:true,passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){musicAudio?.pause();AC?.suspend?.().catch(()=>{})}else if(SOUND_ON&&!window.hexAdBusy&&musicAudio){AC?.resume?.().catch(()=>{});syncMusic()}});
+
+/* While the title is on screen, quietly fetch the pictures of the next screens so that nothing pops in. */
+addEventListener('load',()=>{
+  if(navigator.connection?.saveData)return;
+  const tier=Math.max(0,Math.min(5,acc?prGet().t||0:0)),court=i=>'court/arena-'+i,queue=[
+    'medieval/valley',...['knight','auction','receipt','placement','harvest','door'].map(n=>'../icons/table/'+n),
+    'conquest-realm',court(tier),court(0),...[0,1,2,3,4].map(r=>'treasury/chest-'+r),...[0,1,2,3,4].map(r=>'treasury/key-'+r),'treasury/wheel','treasury/badge-4','quest-map','crag',
+    ...[1,2,3,4,5].map(court),'treasury/market','treasury/cup','treasury/deal','hall-crown','treasury/throne'];
+  const seen=new Set(),next=()=>{
+    const name=queue.shift();if(!name)return;if(seen.has(name))return next();seen.add(name);
+    const picture=new Image();picture.fetchPriority='low';picture.onload=picture.onerror=next;picture.src='assets/ui/'+name+'.webp';
+  };
+  for(let lane=0;lane<3;lane++)next();
+},{once:true});
