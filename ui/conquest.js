@@ -233,7 +233,7 @@ addEventListener('load',()=>{
   if(acc){av(acc.a);battleRivals(nextBattle(prGet())).forEach(rival=>playerPortrait(rival,40))}
   const tier=Math.max(0,Math.min(5,acc?prGet().t||0:0)),court=i=>'court/arena-'+i,queue=[
     'medieval/valley',...['knight','auction','receipt','placement','harvest','door'].map(n=>'../icons/table/'+n),
-    'conquest-realm',court(tier),court(0),...[0,1,2,3,4].map(r=>'treasury/chest-'+r),...[0,1,2,3,4].map(r=>'treasury/key-'+r),'treasury/wheel','treasury/badge-4','quest-map','crag',
+    'conquest-realm','core/castle-a88e',court(tier),court(0),...[0,1,2,3,4].map(r=>'treasury/chest-'+r),...[0,1,2,3,4].map(r=>'treasury/key-'+r),'treasury/wheel','treasury/badge-4','quest-map','crag',
     ...[1,2,3,4,5].map(court),'treasury/market','treasury/cup','treasury/deal','hall-crown','treasury/throne'];
   const seen=new Set(),next=()=>{
     const name=queue.shift();if(!name)return;if(seen.has(name))return next();seen.add(name);
