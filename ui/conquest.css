@@ -247,3 +247,15 @@
   :root[data-ui] #app #gv.coached .phase-place>aside .pr .nm{font-size:12px}
   :root[data-ui] #app #gv.coached .phase-place>aside .pr .plq+.plq{display:none}
 }
+/* The bid is the first thing a phone player sees: the Lock in button always fits under the four tiles. */
+@media(max-width:600px) and (max-height:820px) and (orientation:portrait){
+  :root[data-ui] #app #gv .bid-controls{flex-wrap:nowrap;padding-block:3px}
+  :root[data-ui] #app #gv .bid-controls .bidr{flex:1 1 0;min-width:0;min-height:0;padding:0;gap:6px}
+  :root[data-ui] #app #gv .bid-controls button{flex:none}
+}
+@media(max-width:600px) and (max-height:740px) and (orientation:portrait){
+  :root[data-ui] #app #gv .auction-left{flex:none}
+  :root[data-ui] #app #gv .bidw>.rows{grid-template-rows:repeat(4,clamp(58px,calc((100dvh - 330px)/4),93px))}
+  :root[data-ui] #app #gv .bidw .tl,:root[data-ui] #app #gv .bidw .tl>.tf{height:100%;min-height:0;max-height:100%}
+  .coach-line{font-size:14px;padding:2px 14px 2px 6px}.coach-line img{width:28px;height:28px}
+}

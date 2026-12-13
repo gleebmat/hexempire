@@ -80,7 +80,7 @@ Bid for land, connect your kingdom and conquer 24 battles in a medieval auction 
 
 **Game name:** HexEmpire: Crown Auction
 
-> Important: CrazyGames already hosts a different, well-known 2009 game called **Hex Empire**. The subtitle avoids confusion in search and a likely rejection. The covers show only “HexEmpire”; ask for or export a version with the subtitle if the reviewer requests it.
+> Important: CrazyGames already hosts a different, well-known 2009 game called **Hex Empire**. Their [gameplay requirements](https://docs.crazygames.com/requirements/gameplay/) ask for an original game name, so plain “HexEmpire” risks a rejection; the subtitle also keeps the game findable in search. The covers show only “HexEmpire”; ask for or export a version with the subtitle if the reviewer requests it.
 
 **Category:** Strategy (secondary: Board / Puzzle) · **Tags:** auction, hex, medieval, kingdom, board game, strategy, tile placement, singleplayer
 

@@ -1019,7 +1019,10 @@ const authErr=e=>{const c=e&&e.code||'';return({'auth/email-already-in-use':'Tha
 function hookAuth(){FB.auth.onAuthStateChanged(u=>{const fin=()=>{const f=AUTHCB;AUTHCB=null;f&&f();if(scr==='load')titleScreen();else if(scr==='auth')menu()};
  if(!u){if(acc&&acc.uid)acc=S.get('hx');return fin()}
  if(acc&&acc.uid===u.uid)return fin();
- FB.db.ref('users/'+u.uid).transaction(v=>v||{n:String((REG&&REG.n)||u.displayName||'Ruler').slice(0,20),a:(REG&&REG.a)||'p01',st:{p:0,w:0,b:0},pr:PR0()}).then(result=>{const v=result.snapshot.val();
+ // A new account continues the guest's campaign; an existing account is never overwritten.
+ const guest=S.get('hxg'),carry=guest&&typeof guest==='object'&&!Array.isArray(guest)?Object.assign(PR0(),guest):null;let fresh=false;
+ const open=pr=>FB.db.ref('users/'+u.uid).transaction(v=>{fresh=!v;return v||{n:String((REG&&REG.n)||u.displayName||'Ruler').slice(0,20),a:(REG&&REG.a)||'p01',st:{p:0,w:0,b:0},pr}});
+ (carry?open(carry).then(r=>{if(fresh)try{localStorage.removeItem('hxg')}catch(e){}return r},()=>open(PR0())):open(PR0())).then(result=>{const v=result.snapshot.val();
   REG=null;acc={n:v.n,a:AVG[v.a]?v.a:'p01',uid:u.uid,st:v.st||{p:0,w:0,b:0},pr:Object.assign(PR0(),v.pr||{})};acc.pr.o=acc.pr.o||{};acc.t=acc.pr.t;fin()}).catch(e=>{AUTHCB=null;fbFail(e)})})}
 /* ---- screens ---- */
 const busy=m=>{app.innerHTML=`<div class="card pn"><h1>HexEmpire</h1><div class="spin"></div><p class="how">${esc(m)}</p></div>`};
