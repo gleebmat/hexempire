@@ -306,7 +306,6 @@
 /* Short landscape phones: pictures get the room, ornaments step aside. */
 @media(max-height:480px) and (orientation:landscape){
   :root[data-ui] #app #mv .carousel .mcard:before,:root[data-ui] #app #mv .carousel .mcard:after{display:none}
-  :root[data-ui] #app .category-arrow{display:none}
   :root[data-ui] #app .wheel-page .wheel-court{align-items:flex-start}:root[data-ui] #app .wheel-page .fortune-machine{align-self:flex-start;margin-top:14px}
 }
 /* A won design stands whole on the dial, with its name below it. */
@@ -319,3 +318,4 @@
   :root[data-ui] #app .collection-header h1{font-size:19px}
   :root[data-ui] #app .collection .rarity-tabs select{font-size:14px;padding-inline:6px 0;width:auto;min-width:104px}
 }
+:root[data-ui] #app .boutique .category-arrow{display:none}
