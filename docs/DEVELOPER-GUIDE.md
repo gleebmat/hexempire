@@ -23,6 +23,7 @@ The latest completed work is the logo, the store material and a new trailer made
 | `server/functions/daily-cup.cjs`, `index.cjs` | Server settlement and callable services |
 | `ui/guide.js`, `languages.js`, `extra-languages.js`, `deutsch.js` | Tutorial and localization |
 | `ui/web-release.*`, `web-ads.js`, `portal-config.js` | Web account/publishing/portal behavior and disabled ad hooks |
+| `ui/portal-store.js` | CrazyGames package only: keeps the saves in their Data module. `prepare-web-release.py` points `localStorage` to it and holds the game scripts back until the progress is loaded |
 | `portrait.html`, `ui/portrait-release.*` | Published full-window shell (the game adapts to desktop, portrait and landscape) and compact phone menus |
 | `scripts/prepare-web-release.py`, `firebase.web.json` | Website/portal packaging and Hosting deployment config |
 | `tests/` | Node rule checks and Playwright behavior/layout regressions |

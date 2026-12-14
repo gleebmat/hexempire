@@ -1,6 +1,6 @@
 /* Browser release: keep account IDs, inventory IDs and storage keys stable. */
 const RELEASE='2026.11.23', SUPPORT_EMAIL='glebsmailbox@gmail.com';
-const portalBuild=window.HEXDOMINO_PORTAL?.provider==='crazygames';
+const portalBuild=['crazygames','y8'].includes(window.HEXDOMINO_PORTAL?.provider);
 const menuOrder=['qm','quests','bots','cup','shop','particles','hof','mk','jn'];
 CARDS.sort((a,b)=>{const rank=c=>menuOrder.includes(c.id)?menuOrder.indexOf(c.id):99;return rank(a)-rank(b)});
 const practiceCard=CARDS.find(c=>c.id==='bots');practiceCard.t='Practice';practiceCard.s='vs 3 Bots';
@@ -60,6 +60,7 @@ A.linkGoogle=async()=>{const user=FB?.auth?.currentUser;if(!user||user.uid!==acc
 // Basic portal review builds offer guest practice without external login or links.
 A.portalGuest=()=>{if(!acc||acc.uid){acc=S.get('hx')||{n:'Ruler',a:'p01'};acc.pr=Object.assign(PR0(),S.get('hxg')||{})}menu()};
 if(portalBuild){
+  fbReady=(ok,fail)=>{fail?.('portal')};
   A.auth=A.play=A.portalGuest;A.lo=()=>menu();
   choiceScreen=A.portalGuest;
   for(let i=CARDS.length-1;i>=0;i--)if(['qm','mk','jn','cup'].includes(CARDS[i].id))CARDS.splice(i,1);

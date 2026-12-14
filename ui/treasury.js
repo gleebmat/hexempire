@@ -207,7 +207,7 @@ function settleCrownScores(){
 function roundHerald(){
   const p=me(),order=[...G.P].sort((a,b)=>b.score-a.score),above=order.filter(x=>x.score>p.score).at(-1),remaining=ROUNDS-G.round;
   const title=!remaining?'The final harvest':remaining===1?'One round to go':G.round>1&&G.previousLeaders?.length&&!G.previousLeaders.includes(G.P.indexOf(order[0]))?'A new leader':above?'The chase is on':order.filter(x=>x.score===p.score).length>1?'The crown is contested':'You hold the lead';
-  return '<div class="round-herald" role="status"><img src="'+treasureArt('badge',above?1:3)+'" alt=""><div><b>'+title+'</b><small>'+(above?iconSVG('crown',18)+' '+(above.score-p.score)+' <span>to the next ruler</span>':'')+(above?' · ':'')+remaining+' <span>rounds left</span></small></div></div>';
+  return '<div class="round-herald" role="status"><img src="'+treasureArt('badge',above?1:3)+'" alt=""><div><b>'+title+'</b><small>'+(above?iconSVG('crown',18)+' '+(above.score-p.score)+' <span>to the next ruler</span>':'')+(remaining>1?(above?' · ':'')+remaining+' <span>rounds left</span>':'')+'</small></div></div>';
 }
 function finalCourt(){
   const m=me(),order=[...G.P].sort((a,b)=>b.score-a.score),r=G.rew;

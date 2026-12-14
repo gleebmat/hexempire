@@ -32,7 +32,21 @@ const advance=({n,rounds,phase})=>{
   if(phase==='end'){afterSum();stop()}else render();
   document.querySelector('.round-ribbon')?.remove();
 };
+// node scripts/export-store-kit.cjs --y8   plain 4:3 and 16:9 gameplay pictures at twice the size (scripts/export-y8-media.py shrinks them)
+async function y8(browser){
+  const dir=path.join(root,'output/y8');fs.mkdirSync(dir,{recursive:true});
+  for(const [name,viewport] of [['wide',{width:1280,height:720}],['standard',{width:960,height:720}]]){
+    const {page,context}=await open(browser,viewport,{deviceScaleFactor:2}),shot=async(id,fn,arg)=>{await page.evaluate(fn,arg);await page.waitForTimeout(1900);await page.screenshot({path:path.join(dir,name+'-'+id+'.png')})};
+    await shot('1-placing',advance,{n:0,rounds:8,phase:'place'});await shot('2-auction',advance,{n:0,rounds:7,phase:'bid'});
+    await shot('3-victory',advance,{n:3,rounds:5,phase:'end'});await shot('5-results',advance,{n:0,rounds:7,phase:'res'});
+    await page.reload();await page.evaluate(()=>document.fonts.ready);await page.locator('[data-a=play]').click();
+    await shot('4-conquest',()=>conquestScreen(8));
+    await page.evaluate(()=>{A.inventory();chestInfo(4)});await page.locator('#treasure-dialog [data-open-chest="4"]').first().click();await page.waitForTimeout(600);await shot('6-treasure',()=>{});
+    await context.close();
+  }
+}
 (async()=>{const browser=await chromium.launch();try{
+  if(process.argv.includes('--y8'))return await y8(browser);
   {
     const dir=path.join(kit,'screenshots');for(const f of fs.readdirSync(dir))fs.unlinkSync(path.join(dir,f));
     for(const [name,viewport,scale] of [['landscape',{width:1280,height:720},1.5],['portrait',{width:432,height:768},2.5]]){

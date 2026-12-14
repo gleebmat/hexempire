@@ -732,7 +732,7 @@ document.documentElement.style.setProperty('--rock',`url(${TX.k})`);
 let acc=S.get('hx'),G=null,draft={n:'',a:'p01'},NET=null,LB=[],iv=null,left=0,mus=S.get('hxm')!=='off';
 const stop=()=>clearInterval(iv),fmt=l=>'0:'+String(Math.max(l,0)).padStart(2,'0');
 function tick(l){left=l;document.querySelectorAll('.tmx').forEach(e=>{e.textContent=fmt(l);e.classList.toggle('low',l<=5)})}
-function timer(sec,cb){stop();if(G?.tutorial||G?.coach){tick(0);return}tick(sec);let l=sec;iv=setInterval(()=>{l--;tick(l);if(l<=0){stop();cb()}},1000)}
+function timer(sec,cb){stop();if(G?.tutorial||G?.coach){tick(0);return}tick(sec);let l=sec;iv=setInterval(()=>{if(window.hexPaused)return;l--;tick(l);if(l<=0){stop();cb()}},1000)}
 /* audio: procedural medieval-style music + small effects */
 let AC=null,mt=null,st=0,musicMode='menu';
 function au(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=SOUND_ON&&SFXON?VOL:0;MG.connect(AC.destination)}catch(e){return}}if(AC.state==='suspended')AC.resume();if(mus&&!mt)mt=setInterval(beat,musicMode==='game'?285:440)}
@@ -862,7 +862,7 @@ Object.assign(A,{carL:()=>carStep(-1),carR:()=>carStep(1)});
 /* game flow */
 let preparingBattle=null;
 const battleLand=player=>{const g={'0,0':{c:1}};for(const c of preparingBattle?.rocks||[])g[c]={x:1};for(const[c,t]of[...(preparingBattle?.land||[]),...(player?.me&&preparingBattle?.gift||[])])g[c]={t,r:RS[t]?1:0};return g};
-function start(L){if(!acc||typeof acc!=='object'){menu();return}stop();scr='game';if(!preparingDeal)dealRandom=null;const bots=L?[]:shuf(AV.filter(a=>a!==acc.a)).slice(0,3),nm=L?[]:shuf([...NM]);
+function start(L){if(!acc||typeof acc!=='object'){menu();return}stop();scr='game';if(!preparingDeal)dealRandom=null;const bots=L?[]:shuf(AV.filter(a=>a!==acc.a)).slice(0,3),nm=L?[]:shuf(NM.filter(n=>n!==acc.n));
  const P=shuf(L||[{n:acc.n,a:acc.a,t:acc.t||0,me:1,h:1},...bots.map((a,i)=>({n:nm[i]+' (bot)',a,botLevel:BOT_SETUP[i]}))]).map((p,i)=>({...p,t:(p.t!=null?p.t:Math.max(0,Math.min(5,(acc.t||0)+rnd(3)-1))),c:PC[i],coins:(preparingDeal?.purse??preparingBattle?.purse??40)-INC,score:0,gain:0,g:battleLand(p),bid:0,paid:0,got:null,placed:null}));
  G={P,deal:preparingDeal,conquest:preparingBattle,coach:!!preparingBattle?.coach,cup:NET?.cup||null,tutorial:startingLesson,matchId:NET?.cup?['cup',NET.cup.start,NET.cup.heat,NET.cup.tid].join('-'):Date.now().toString(36)+Math.random().toString(36).slice(2,8),questsEnabled:!startingLesson&&!preparingDeal&&!preparingBattle&&!NET?.cup&&(NET?!!NET.questsEnabled:!!MATCH_OPTIONS.quests),botReward:P.filter(p=>!p.h).reduce((n,p)=>n+BOT_LEVELS[p.botLevel||'medium'].reward,0)/Math.max(1,P.filter(p=>!p.h).length),round:0,deck:mkDeck(),tiles:[],phase:'',d:0,hold:null,sel:null,pv:null,ord:[0,1,2,3],bidv:0,res:[]};if(preparingDeal){G.questsEnabled=true;G.questSelectionFinished=true;G.questIds=['daily-charter'];for(const player of P){player.questChoice='daily-charter';player.questLocked=true;player.questProgress=0}}newRound()}
 function newRound(){G.round++;G.P.forEach(p=>{p.coins+=INC;p.bid=0;p.paid=0;p.got=null;p.placed=null;p.gain=0;p.sub=0;p.done=0});G.wait=0;G.tiles=G.deck.splice(0,4);if(G.tutorial){const h=t=>({t,r:RS[t]?1:0});G.tiles=[['f','s'],['w','w'],['g','g'],['s','m']].map(pair=>pair.map(h))}G.ord=[0,1,2,3];G.bidv=0;G.res=[];G.phase='bid';sfx('phase');render();bc(TM.bid);timer(TM.bid,tmo)}
@@ -1097,7 +1097,7 @@ function hostEnter(code,q,cup=null){const db=FB.db;NET={host:1,code,cup,questsEn
  watch(NET,'pres',s=>{const v=s.val()||{};const old=NET.pres;NET.pres=v;for(const id in old)if(!v[id])peerGone(id)});
  if(q)NET.autoIv=setInterval(autoCheck,1000);lobbyBC()}
 function autoCheck(){if(!NET||!NET.auto||G)return;const h=LB.filter(x=>!x.bot).length;
- if(h>=NET.auto.need||Date.now()-NET.auto.t0>QT.wait){clearInterval(NET.autoIv);NET.auto=null;const nm=shuf([...NM]),av2=shuf([...AV]);while(LB.length<4){const used=LB.map(x=>x.a),a=av2.find(x=>!used.includes(x))||'a0';LB.push({n:nm[LB.length]+'',a,bot:1,botLevel:'medium',id:'bot'+LB.length+Date.now()})}A.begin()}}
+ if(h>=NET.auto.need||Date.now()-NET.auto.t0>QT.wait){clearInterval(NET.autoIv);NET.auto=null;const nm=shuf(NM.filter(n=>!LB.some(x=>x.n===n))),av2=shuf([...AV]);while(LB.length<4){const used=LB.map(x=>x.a),a=av2.find(x=>!used.includes(x))||'a0';LB.push({n:nm.pop()+'',a,bot:1,botLevel:'medium',id:'bot'+LB.length+Date.now()})}A.begin()}}
 function peerGone(id){
  if(!NET?.host)return;
  delete NET.conns[id];delete NET.cm[id];

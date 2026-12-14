@@ -57,7 +57,8 @@ async function pay(s,now){
   for(let i=0;i<tasks.length;i+=12)await Promise.all(tasks.slice(i,i+12).map(task=>task()));
   if(now>=Cup.clock(now,s.start).end+Cup.minute&&!s.closed)await eventRef(s.start).child('closed').set(true);
 }
-exports.royalFestival=onCall({region:'us-central1',maxInstances:2,minInstances:0,memory:'256MiB',cpu:'gcf_gen1',timeoutSeconds:60},async request=>{
+// Browsers must be able to reach the endpoint; the sign-in check below decides who may play.
+exports.royalFestival=onCall({invoker:'public',region:'us-central1',maxInstances:2,minInstances:0,memory:'256MiB',cpu:'gcf_gen1',timeoutSeconds:60},async request=>{
   const uid=request.auth?.uid;if(!validId(uid))fail('unauthenticated','Sign in to enter the festival.');
   const a=request.data||{},now=Date.now(),start=Cup.weekStart(now),h=a.heat;
   if(a.action==='hall'){

@@ -67,7 +67,7 @@ start=function(...args){if(!preparingBattle)battleRules(null);return startAnyMat
 
 const FOE_LEVEL={a:'amateur',m:'medium',v:'master'};
 function battleRivals(n){
-  const b=Fortune.conquest[n-1],rng=Fortune.random('conquest-rivals/'+n),names=['Aldric','Brenna','Cedric','Dorothea','Edmund','Fiora','Rowan','Isolde'],faces=AV.filter(a=>a!==acc?.a);
+  const b=Fortune.conquest[n-1],rng=Fortune.random('conquest-rivals/'+n),names=['Aldric','Brenna','Cedric','Dorothea','Edmund','Fiora','Rowan','Isolde'].filter(name=>name!==acc?.n),faces=AV.filter(a=>a!==acc?.a);
   const pick=list=>list.splice(Math.floor(rng()*list.length),1)[0];
   return [...b.foes].map(f=>({n:pick(names)+' (bot)',a:pick(faces),t:Math.min(5,Fortune.conquestLand(n)),bot:1,botLevel:FOE_LEVEL[f]}));
 }
@@ -226,8 +226,24 @@ A.deal=A.dealReturn=dealScreen;
 for(const type of ['touchend','click','keydown'])document.addEventListener(type,()=>{if(!SOUND_ON||window.hexAdBusy)return;if(AC&&AC.state!=='running')AC.resume?.().catch(()=>{});if(musicAudio?.paused)syncMusic()},{capture:true,passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){musicAudio?.pause();AC?.suspend?.().catch(()=>{})}else if(SOUND_ON&&!window.hexAdBusy&&musicAudio){AC?.resume?.().catch(()=>{});syncMusic()}});
 
+/* Y8: the match clock and all sound rest while the player is elsewhere, and the credits are plain text. */
+if(window.HEXDOMINO_PORTAL?.provider==='y8'){
+  const playSound=sfx,wakeSound=au,playMusic=syncMusic;
+  sfx=function(...args){if(!window.hexPaused)return playSound(...args)};
+  au=function(){if(!window.hexPaused)return wakeSound()};
+  syncMusic=function(){if(!window.hexPaused)return playMusic()};
+  const attend=()=>{
+    const away=document.hidden||!document.hasFocus();if(away===!!window.hexPaused)return;window.hexPaused=away;
+    if(away){musicAudio?.pause();AC?.suspend?.().catch(()=>{})}
+    else if(SOUND_ON&&AC){AC.resume?.().catch(()=>{});syncMusic()}
+  };
+  for(const type of ['blur','focus','visibilitychange','pointerdown','keydown'])addEventListener(type,()=>setTimeout(attend,0),true);
+  const linkedCredits=A.credits;
+  A.credits=()=>{linkedCredits();app.querySelectorAll('a[target=_blank]').forEach(link=>link.replaceWith(link.textContent+(link.href.includes('creativecommons')?' ('+link.href.replace(/^https:\/\/|\/$/g,'')+')':'')))};
+}
+
 /* While the title is on screen, quietly fetch the pictures of the next screens so that nothing pops in. */
-addEventListener('load',()=>{
+const preloadPictures=()=>{
   if(navigator.connection?.saveData)return;
   // The faces of the player and of the next rivals come first.
   if(acc){av(acc.a);battleRivals(nextBattle(prGet())).forEach(rival=>playerPortrait(rival,40))}
@@ -240,4 +256,5 @@ addEventListener('load',()=>{
     const picture=new Image();picture.fetchPriority='low';picture.onload=picture.onerror=next;picture.src='assets/ui/'+name+'.webp';
   };
   for(let lane=0;lane<3;lane++)next();
-},{once:true});
+};
+if(document.readyState==='complete')setTimeout(preloadPictures,0);else addEventListener('load',preloadPictures,{once:true});

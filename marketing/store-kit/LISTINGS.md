@@ -1,6 +1,6 @@
 # HexEmpire — store listings and submission kit
 
-Prepared 13 December 2026 for the version with Conquest. Nothing here has been uploaded, submitted or published. Every step that sends the game to a portal is marked **YOU**.
+Prepared 13 December 2026 for the version with Conquest. Drafts with these texts and pictures exist on itch.io, CrazyGames and Y8 since 14 December 2026; none of them has been submitted for review or made public. Every step that sends the game to a portal is marked **YOU**.
 
 Files in this folder:
 
@@ -114,7 +114,7 @@ Bid for land, connect your kingdom and conquer 24 battles in a medieval auction 
 
 ## Y8
 
-**Where:** https://developer.y8.com (an account is needed; create a studio first; logo: `marketing/brand/studio-logo-1000.png`). **Package:** `HexEmpire-itch.zip` · **Type:** HTML5 · **Size:** 1280 × 720 · **Controls:** mouse and touch
+**Where:** https://developer.y8.com (an account is needed; create a studio first; logo: `marketing/brand/studio-logo-1000.png`). **Package:** `HexEmpire-y8.zip` · **Media:** the `y8` folder · **Scaling:** adapts to any size · **Controls:** mouse and touch
 
 **Title:** HexEmpire · **Category:** Strategy · **Tags:** strategy, board, medieval, hex, turn based, 1 player
 
@@ -131,4 +131,4 @@ Mention in the submission notes: the daily wheel and chests use only free in-gam
 
 - **Poki:** curated and usually exclusive on the web; expects an initial download under 8 MB and approval for third-party services (Firebase, Google Fonts). Revisit only if you would accept exclusivity.
 - **GameDistribution:** requires their ad SDK (pre-roll and rewarded ads). Revisit when you decide to monetise with ads.
-- **CrazyGames Full Launch:** after Basic Launch results. Already integrated: SDK v3, gameplayStart/Stop, happytime, locale, one click to gameplay, ad adapter (switched off). Still needed: their account or Data module for cloud saves, then switch `ads:true` in `scripts/prepare-web-release.py`.
+- **CrazyGames Full Launch:** after Basic Launch results. Already integrated: SDK v3, gameplayStart/Stop, happytime, locale, one click to gameplay, ad adapter (switched off). Cloud saves use their Data module. Still needed: switch `ads:true` in `scripts/prepare-web-release.py`.

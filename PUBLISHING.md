@@ -8,7 +8,8 @@ Updated 13 December 2026. Recommended order: **own-site beta → itch.io → Cra
 | --- | --- |
 | HexEmpire-web.zip | Full browser game |
 | HexEmpire-itch.zip | itch.io HTML upload |
-| HexEmpire-crazygames-basic.zip | Guest practice for Basic Launch; external accounts and ads disabled |
+| HexEmpire-crazygames-basic.zip | Single-player version for Basic Launch: progress saved through the CrazyGames Data module, no outside accounts, no ads |
+| HexEmpire-y8.zip | Single-player version for Y8: no outside accounts, links or ads; clock and sound rest while the player is away |
 | HexEmpire-portrait-test.apk | Installable Android test build, debug signed |
 | HexEmpire-unsigned.aab | Android bundle awaiting release signing |
 | marketing/HexEmpire-trailer-1080p60.mp4 | Trailer with sound: 45 seconds, 1080p, 60 fps |
@@ -39,13 +40,17 @@ Signed-in players share Firebase; guest saves remain specific to each website/br
 
 1. Register at https://developer.crazygames.com.
 2. Submit `HexEmpire-crazygames-basic.zip` for **Basic Launch**. Since 1 December its `index.html` is the responsive game itself, not the portrait shell: CrazyGames embeds 16:9 iframes (800×450 and larger), where the shell left a ~250 px column. The package also hides the in-game fullscreen buttons and the F shortcut, because CrazyGames provides fullscreen and prohibits custom buttons. Describe it as the single-player version (Conquest, quests, practice), support both orientations, and supply the artwork from `marketing/store-kit`.
-3. Test their preview on desktop and phone. Measure actual initial loading there; ZIP size is not the same as first-play download. Verify pause/mute and guest progress.
+3. Test their preview on desktop and phone. Measure actual initial loading there; ZIP size is not the same as first-play download. Verify pause/mute and guest progress. Their portal takes loose files, not a ZIP: unpack it and choose *Select folder*. Keep the preview tab open until the QA page has loaded, because it hands over the results.
 4. Choose a **non-exclusive** arrangement. The published terms allow one; read the actual agreement and decline any separate exclusivity deal that conflicts with this distribution plan.
 5. For the full online version, integrate CrazyGames identity with a verified backend bridge. Standalone Google/email login must not appear there. Enable only approved SDK ads after acceptance and test successful, skipped and unavailable ads before granting rewards.
 
 Basic Launch disables advertising, so this package will not immediately produce ad income. It does not include the full online Cup. Acceptance and Full Launch integration remain outstanding; no submission or agreement was made for you. [Technical requirements](https://docs.crazygames.com/requirements/technical/), [accounts](https://docs.crazygames.com/requirements/account-integration/), [ads](https://docs.crazygames.com/requirements/ads/), [terms](https://files.crazygames.com/documents/developer_terms_20250818.pdf)
 
-## 4. Google Play
+## 4. Y8
+
+Create the game at https://developer.y8.com, upload `HexEmpire-y8.zip` under *Builds* and the files of `marketing/store-kit/y8` under *Media*. Y8 refuses trailers and edited clips, so `gameplay-*.mp4` is one uncut recording. Its [game requirements](https://docs.y8.com/studio/game-requirements/) forbid outside logins and links and ask for an accurate AI declaration. Optional later: their SDK for cloud saves and ads.
+
+## 5. Google Play
 
 Web and Android distribution can coexist. Google Play requires a signed Android release, not the HTML ZIP.
 
@@ -58,7 +63,7 @@ Web and Android distribution can coexist. Google Play requires a signed Android 
 7. Begin internal testing, then the required closed test. New personal accounts normally need **12 opted-in testers continuously for at least 14 days** before applying for production access. Gather real feedback; elapsed time alone is not approval. [Testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465)
 8. Resolve the pre-launch report and apply for production review. Native Google login remains unimplemented; Android currently offers email and guest access.
 
-Builds: https://github.com/gleebmat/hexdominio/actions, branch `main`. The workflow produces a test APK and unsigned bundle. No Play listing has been submitted.
+Builds: https://github.com/gleebmat/hexempire/actions, branch `main`. The workflow produces a test APK and unsigned bundle. No Play listing has been submitted.
 
 ## Release limits and monetization
 

@@ -18,10 +18,20 @@ const GameAds=(()=>{
         script.onload=()=>{clearTimeout(timer);resolve()};script.onerror=()=>{clearTimeout(timer);reject(Error('SDK unavailable'))};document.head.append(script);
       });
       const candidate=window.CrazyGames.SDK;
-      await Promise.race([candidate.init(),new Promise((_,reject)=>setTimeout(()=>reject(Error('Init timeout')),8000))]);
+      await Promise.race([window.hexPortalReady||candidate.init(),new Promise((_,reject)=>setTimeout(()=>reject(Error('Init timeout')),8000))]);
       if(token!==generation||!['crazygames','local'].includes(candidate.environment))return false;
-      sdk=candidate;ready=true;enabled=config.ads===true;if(typeof detectLanguage==='function')detectLanguage([candidate.user?.systemInfo?.locale]);sync();refreshButtons();return true;
+      sdk=candidate;ready=true;enabled=config.ads===true;if(typeof detectLanguage==='function')detectLanguage([candidate.user?.systemInfo?.locale]);followPortalSound();sync();refreshButtons();return true;
     }catch{return false}
+  }
+  // The mute switch of the portal outranks the sound button of the game.
+  let portalMuted=false;
+  function followPortalSound(){
+    const game=sdk.game,apply=settings=>{
+      const muted=settings?.muteAudio===true;if(muted===portalMuted)return;portalMuted=muted;
+      SOUND_ON=!muted&&S.get('hxsound')!=='off'&&(S.get('hxsound')!==null||S.get('hxm')!=='off');syncVolume();syncMusic();
+    };
+    const button=A.sound;A.sound=()=>{if(!portalMuted)button()};
+    try{apply(game.settings);game.addSettingsChangeListener?.(apply)}catch{}
   }
   function available(){return ready&&enabled&&!busy}
   function eligible(){

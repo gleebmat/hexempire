@@ -33,7 +33,7 @@
 .brief-goals{list-style:none;margin:0;padding:0;border-block:1px solid #b78d5066}.brief-goals li{display:flex;align-items:center;gap:8px;padding:clamp(3px,.8vh,7px) 2px;font-size:15px}.brief-goals li+li{border-top:1px solid #b78d5040}
 .brief-goals li>span{flex:1;min-width:0}.brief-goals li>b{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.brief-goals li:not(.won)>svg{filter:grayscale(1) brightness(.72);opacity:.55}
 .star-pay{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font-size:15px;color:#6b451f}.star-pay .prize-mark{color:#5a3616;text-shadow:none}
-.battle-brief>button.pri{flex:none;width:100%;min-height:46px;font-size:18px}.brief-locked{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;font-size:15px}
+:root[data-ui] #app .battle-brief>button.pri{flex:none;align-self:stretch;width:auto;margin-inline:0;min-height:46px;font-size:18px}.brief-locked{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;font-size:15px}
 
 /* Goals shown during a battle */
 .goal-tracker{display:flex;align-items:center;gap:6px;min-width:0}
@@ -330,3 +330,54 @@
 @media(min-width:1500px) and (min-height:850px){:root[data-ui] #app #title .tbox{width:min(600px,45vw);gap:16px}:root[data-ui] #app #title button.big{width:330px;height:62px;font-size:21px}:root[data-ui] #app #title .tag{font-size:19px}}
 @media(max-width:600px) and (orientation:portrait){:root[data-ui] #app #title .tag{text-align:center}}
 :root[data-ui] #app .road-bar span{color:#fff8e2;text-shadow:0 0 2px #2b1405,0 0 2px #2b1405,0 0 3px #2b1405,0 0 4px #2b1405,0 1px 2px #2b1405}
+:root[data-ui] #app .festival-page:is(.wheel-page,.road-page){overflow-x:hidden}
+:root[data-ui] #app .road-bar i{background:linear-gradient(90deg,#6d430f,#a06f1e 62%,#c58f31);box-shadow:inset 0 1px 0 #ffe9a866}
+/* Resource chips share the row by content, so a multiplier never slides under its neighbour; rival scores stay inside their cards. */
+@media(min-width:700px){
+  :root[data-ui] #gv .realm-preview .needs-grid{display:flex;gap:4px}
+  :root[data-ui] #gv .realm-preview .needs-grid .need{flex:1 1 auto;flex-wrap:nowrap;padding-inline:4px;overflow:hidden}
+  :root[data-ui] #gv .realm-preview .need .plq{padding-inline:0;white-space:nowrap}
+  :root[data-ui] #gv .opponent-strip .opp .oi .plq b{padding:0;overflow:visible;text-overflow:clip}
+  :root[data-ui] #gv .opponent-strip .opp .oi>b{padding-right:13px;box-sizing:border-box;letter-spacing:0}
+}
+@media(min-width:700px) and (max-width:1100px){
+  :root[data-ui] #gv .realm-preview .needs-grid .need{padding-inline:2px;gap:1px}
+  :root[data-ui] #gv .realm-preview .needs-grid .need>.ico{width:20px;height:20px}
+  :root[data-ui] #gv .realm-preview .need .plq{font-size:15px}
+  :root[data-ui] #gv .realm-preview .need .mx{font-size:11px;padding-inline:2px}
+  :root[data-ui] #gv .opponent-strip .opp{gap:4px;padding-inline:4px}
+  :root[data-ui] #gv .opponent-strip .opp .oi{flex:1;min-width:0}
+  :root[data-ui] #gv .opponent-strip .opp .portrait-link{width:32px;flex:none}
+  :root[data-ui] #gv .opponent-strip .opp .portrait-link>*{width:32px;height:32px;min-width:0}
+  :root[data-ui] #gv .opponent-strip .opp .oi .plq{width:max-content;max-width:none;padding:1px 4px 1px 2px;gap:2px}
+  :root[data-ui] #gv .opponent-strip .opp .oi .plq .ico{width:17px;height:17px;flex:none}
+  :root[data-ui] #gv .opponent-strip .opp .oi .plq b{font-size:14px;letter-spacing:0}
+  :root[data-ui] #gv .opponent-strip .opp .oi>b{font-size:13px}
+}
+/* On phones the tiles themselves show the multiplier. */
+@media(max-width:699px){:root[data-ui] #gv .realm-preview .need .mx{display:none}}
+@media(min-width:700px) and (max-width:930px){
+  :root[data-ui] #gv .opponent-strip .opp .oi .plq{padding-inline:1px 3px;gap:1px}
+  :root[data-ui] #gv .opponent-strip .opp .oi .plq .ico{width:14px;height:14px}
+  :root[data-ui] #gv .opponent-strip .opp .oi .plq b{font-size:13px}
+  :root[data-ui] #gv .opponent-strip .opp .oi>b{padding-right:0;font-size:12px}
+}
+/* Phones: the workshop help is its icon, so Rotate and Place always fit their buttons; long rulers' names end in dots. */
+@media(max-width:480px){
+  :root[data-ui] #app #gv #dock .workshop-rule{margin-inline:0}
+  :root[data-ui] #app #gv #dock .workshop-rule>summary{min-width:34px;min-height:44px;justify-content:center}
+  :root[data-ui] #app #gv #dock .workshop-rule>summary>span{display:none}
+  :root[data-ui] #app #gv #dock>button{flex:1 1 0;max-width:126px;gap:5px;padding-inline:4px;letter-spacing:0;white-space:nowrap}
+}
+@media(max-width:380px){
+  :root[data-ui] #app #gv #dock>button{font-size:14px;gap:3px;padding-inline:2px}
+  :root[data-ui] #app #gv #dock>button>.ico{width:17px;height:17px;flex:none}
+}
+@media(max-width:699px){:root[data-ui] #app #gv .phase-place>aside .pr .oh b{max-width:100%;display:block}}
+/* Longer words in other languages: the buttons grow with their label, and on phones the label takes the icon's place. */
+@media(min-width:481px){:root[data-ui] #app #gv #dock>button{width:auto;min-width:max-content;max-width:none;flex:none;letter-spacing:0;white-space:nowrap}}
+@media(max-width:480px){
+  :root[data-ui] #app #gv #dock>button:is(:lang(ru),:lang(uk),:lang(el),:lang(it),:lang(id),:lang(nl),:lang(hu),:lang(tr),:lang(fr),:lang(fil))>.ico{display:none}
+  :root[data-ui] #app #gv #dock>button:is(:lang(ru),:lang(uk),:lang(el)){font-size:13px;padding-inline:2px}
+}
+@media(max-width:359px){:root[data-ui] #app #gv #dock>button:is(:lang(ru),:lang(uk),:lang(el)){font-size:11px;padding-inline:1px}}

@@ -83,4 +83,4 @@ function detectLanguage(locales){
   for(const locale of locales||[]){const id=String(locale).slice(0,2).toLowerCase();
     if(Object.hasOwn(gameLanguages,id)&&!Object.hasOwn(extraLanguageNames,id)){gameLanguage=id;document.documentElement.lang=id;document.documentElement.dir=id==='ar'?'rtl':'ltr';translateScreen(app);return}}
 }
-if(!portalBuild&&!window.HEX_TEST_NO_INVITE)detectLanguage(navigator.languages);
+if(window.HEXDOMINO_PORTAL?.provider!=='crazygames'&&!window.HEX_TEST_NO_INVITE)detectLanguage(navigator.languages);

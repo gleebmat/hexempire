@@ -47,7 +47,7 @@ async function studio(browser,name,viewport=TALL?{width:480,height:720}:{width:1
   const dir=path.join(out,name);fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});
   const cdp=await context.newCDPSession(page);let frame=0,at=[viewport.width*.5,viewport.height*1.08],press=0;
   const s={page,cdp,
-    async still(id){const {data}=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:94});fs.writeFileSync(path.join(dir,id+'.jpg'),Buffer.from(data,'base64'))},
+    async still(id){const {data}=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:94,clip:{x:0,y:0,...viewport,scale}});fs.writeFileSync(path.join(dir,id+'.jpg'),Buffer.from(data,'base64'))},
     async go(){await page.waitForTimeout(500);await page.evaluate(()=>{__sounds.length=0;__go()})},
     async step(each){await page.evaluate(([dt,x,y,p])=>{__step(dt);if(x!=null)__pointer(x,y,p)},[DT,...(s.pointer?[...at,press]:[null,null,0])]);if(press>0)press=press>=1?0:Math.min(1,press+DT/420);if(each)await each();await s.still(String(frame++).padStart(4,'0'))},
     async run(ms){for(let i=0;i<ms/DT;i++)await s.step()},
@@ -56,6 +56,22 @@ async function studio(browser,name,viewport=TALL?{width:480,height:720}:{width:1
     async click(){press=.04;await page.mouse.down();await page.mouse.up()},pointer:true,marks:{},mark(k){s.marks[k]=frame/60},
     async end(){fs.writeFileSync(path.join(dir,'sounds.json'),JSON.stringify({sounds:await page.evaluate(()=>__sounds),marks:s.marks,frames:frame}));await context.close();console.log(name,frame,'frames',JSON.stringify(s.marks))}};
   return s;
+}
+async function uncut(b,name,viewport,scale){
+  const s=await studio(b,name,viewport,scale),p=s.page;await p.evaluate(()=>{__seed(8123);film.to(0,7,'bid');G.bidv=2;render()});await s.go();await s.run(200);
+  const until=async(phase,most)=>{for(let i=0;i<most/DT&&!await p.evaluate(x=>G.phase===x,phase);i++)await s.step()};
+  const go=async()=>{const next=p.getByRole('button',{name:'Continue'}).first();if(await next.count()){await s.move(next,380);await s.click()}};
+  for(let round=0;round<2;round++){
+    await s.run(350);await s.move('[data-up="2"]',560);s.mark('rank'+round);await s.click();await s.run(420);
+    const [,,r]=await s.box('#rg'),max=await p.evaluate(()=>+document.querySelector('#rg').max),goal=Math.round(max*(round?.5:.95)),from=await p.evaluate(()=>+document.querySelector('#rg').value),pos=v=>[r.x+12+(r.width-24)*v/max,r.y+r.height/2];
+    await s.move(pos(from),420);await s.move(pos(goal),800,e=>p.evaluate(v=>{const x=document.querySelector('#rg');if(+x.value!==v){x.value=v;x.dispatchEvent(new Event('input',{bubbles:true}))}},Math.round(from+(goal-from)*e)));
+    await s.run(150);await s.move('[data-a=lock]',420);await s.click();await until('res',3000);await s.run(1500);await go();await until('place',9000);await s.run(250);
+    const key=await p.evaluate(()=>{const m=best(me(),G.hold,0).m;window.turns=(m[1]-G.d+6)%6;return m[0].join(',')});
+    for(let n=await p.evaluate(()=>turns);n>0;n--){await s.move('[data-a=rot]',n>3?240:320);await s.click();await s.run(170)}
+    await s.move('#bd [data-k="'+key+'"]',460);await s.click();await s.run(420);await s.move('[data-a=conf]',420);await s.click();await until('sum',4000);await s.run(1400);await go();await until('bid',9000);
+    if(await p.evaluate(()=>G.phase)!=='bid')break;
+  }
+  await s.end();
 }
 const SCENES={
   async auction(b){const s=await studio(b,'auction');await s.page.evaluate(()=>{__seed(8123);film.to(0,7,'bid');G.bidv=2;render()});await s.go();
@@ -66,6 +82,9 @@ const SCENES={
     await s.run(120);await s.move('[data-a=lock]',380);s.mark('lock');await s.click();await s.run(4200);await s.end()},
   async place(b){const s=await studio(b,'place');await s.page.evaluate(()=>{__seed(8123);film.to(0,8,'place');const m=best(me(),G.hold,0).m;window.move=m;G.d=(m[1]+5)%6;render()});await s.go();await s.run(250);
     await s.move('[data-a=rot]',460);s.mark('rotate');await s.click();await s.run(260);const key=await s.page.evaluate(()=>move[0].join(','));await s.move('#bd [data-k="'+key+'"]',480);s.mark('choose');await s.click();await s.run(380);await s.move('[data-a=conf]',420);s.mark('place');await s.click();await s.run(4200);await s.end()},
+  // One uncut recording of a round and the start of the next (Y8 refuses edited clips), in 16:9 and 4:3.
+  async play(b){await uncut(b,'play',{width:1280,height:720},1.5)},
+  async play43(b){await uncut(b,'play43',{width:960,height:720},1)},
   async victory(b){const s=await studio(b,'victory');await s.page.evaluate(()=>{for(let i=0;i<150;i++){film.to(3,5,'sum');if(i>120)break;const save=G.round;settleCrownScores();if(battleStars(G)===7)break}});s.pointer=false;await s.go();await s.page.evaluate(()=>{afterSum();stop()});await s.run(4600);await s.end()},
   async chest(b){const s=await studio(b,'chest');await s.page.evaluate(()=>{A.inventory();chestInfo(4)});await s.page.waitForTimeout(600);await s.go();const p=s.page.locator('#treasure-dialog [data-open-chest="4"]');await s.move(p,420);s.mark('open');await s.click();await s.run(120);await s.move(TALL?[440,690]:[1180,690],500);await s.run(3600);await s.end()},
   async wheel(b){const s=await studio(b,'wheel');await s.page.evaluate(()=>A.spin());await s.page.waitForTimeout(500);await s.go();await s.move('[data-a=takeSpin]',400);s.mark('spin');await s.click();await s.run(5200);await s.end()},
