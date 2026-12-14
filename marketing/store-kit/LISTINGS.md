@@ -18,6 +18,8 @@ Prepared 13 December 2026, rewritten on 14 December 2026: online play comes firs
 >
 > Your progress is saved.
 
+**State, 14 December 2026:** website and itch.io are live with online play; CrazyGames build `cde6b7f9` was submitted for review (multiplayer, private lobbies and instant multiplayer ticked; tags 2D, Building, Brain, Management, Battle); Y8 waits for the upload of `HexEmpire-y8.zip`.
+
 Files in this folder:
 
 | File | Use |
@@ -112,6 +114,10 @@ Play online against real rulers: bid for land, build your kingdom and win the da
 
 **Description:**
 
+> Play online against real rulers! One tap finds you a table with up to four players, or invite your friends to a private one. Your progress is saved with your CrazyGames account.
+>
+> Every evening at 20:00 CET the Royal Cup begins: five matches, new opponents each time, double gems and medals for the best rulers.
+>
 > HexEmpire is a medieval auction and kingdom-building game. Each round, four two-hex tiles come to market. Rank the tiles you want and place a secret bid: the highest bidder chooses first and pays the full bid, the second pays half, the third a quarter, and the last player takes the remaining tile for free. Fit every tile into your kingdom and connect matching wheat, forest, fish, iron and gold fields to grow their income. Workshops join every group they touch. Balance your coins against the land you need and finish with the most crowns.
 >
 > Conquer 24 short battles across six lands. Every battle has its own twist — rich harvests, blocked ground, empty purses — and three stars to earn. Your first battle teaches you as you play. Then climb the arenas, finish daily quests, open treasure chests and collect hundreds of terrain designs and ruler portraits.

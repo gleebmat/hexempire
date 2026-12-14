@@ -41,7 +41,7 @@ const portal=login({db:{ref},auth:{createCustomToken:async uid=>'custom-'+uid},f
   crazygames:async t=>{if(t!=='crazy-token')throw Error();return {uid:'cg-77',name:'KnightOfCrazy'}},
   y8:async t=>{if(t!=='y8-token')throw Error();return {uid:'y8-55',name:'LadyOfY8'}}}});
 const crazyKit=`(()=>{let who=localStorage.getItem('who');const hear=[],bag=()=>JSON.parse(localStorage.getItem('bag-'+(who||'guest'))||'{}');
-window.CrazyGames={SDK:{environment:'crazygames',init:async()=>{},game:{settings:{},inviteParams:localStorage.getItem('invite')?{room:localStorage.getItem('invite')}:null,inviteLink:o=>'https://www.crazygames.com/game/hexempire?room='+o.room,updateRoom:r=>{window.shared=r},leftRoom(){window.shared=null},addJoinRoomListener(f){window.friendJoins=f},addSettingsChangeListener(){},loadingStart(){},loadingStop(){},gameplayStart(){},gameplayStop(){}},ad:{},
+window.CrazyGames={SDK:{environment:'crazygames',init:async()=>{},game:{settings:{},isInstantMultiplayer:localStorage.getItem('instant')==='1',inviteParams:localStorage.getItem('invite')?{room:localStorage.getItem('invite')}:null,inviteLink:o=>'https://www.crazygames.com/game/hexempire?room='+o.room,updateRoom:r=>{window.shared=r},leftRoom(){window.shared=null},addJoinRoomListener(f){window.friendJoins=f},addSettingsChangeListener(){},loadingStart(){},loadingStop(){},gameplayStart(){},gameplayStop(){}},ad:{},
 user:{isUserAccountAvailable:true,systemInfo:{locale:'en-US'},getUser:async()=>who?{username:who,__dangerousUserId:'77'}:null,getUserToken:async o=>{if(o.signingKeyType!=='IN_GAME_AUTH')throw 1;return 'crazy-token'},addAuthListener:f=>hear.push(f),
 showAuthPrompt:async()=>{localStorage.setItem('who','KnightOfCrazy');hear.forEach(f=>f({username:'KnightOfCrazy'}))}},
 data:{getItem:k=>bag()[k]??null,setItem(k,v){const b=bag();b[k]=v;localStorage.setItem('bag-'+(who||'guest'),JSON.stringify(b))}}}}})()`;
@@ -126,6 +126,8 @@ login(){sessionStorage.setItem('y8',1);user={pid:55,nickname:'LadyOfY8'};setTime
     assert.deepEqual([at('users/cg-77/n'),at('users/cg-77/pr/d'),at('users/'+guest)],['KnightOfCrazy',555,null]);
     await crazy.locator('[data-a=play]').click();assert.equal(await crazy.locator('.mtop .pn2').innerText(),'KnightOfCrazy');assert.equal(await crazy.locator('.mtop [data-a=keep],.mtop [data-a=lo]').count(),0);
     await crazy.reload();await crazy.waitForFunction(()=>typeof acc!=='undefined'&&acc?.uid==='cg-77'&&scr==='title');assert.deepEqual(await crazy.evaluate(()=>calls),[],'the next visit needs no new sign-in');
+    // The leader of a CrazyGames party gets a private table at once, also with a lasting account.
+    await crazy.evaluate(()=>localStorage.setItem('instant','1'));await crazy.reload();await crazy.waitForFunction(()=>typeof scr!=='undefined'&&scr==='lobby'&&!!NET?.host,null,{timeout:15000}).catch(async e=>{console.log(await crazy.evaluate(()=>[scr,!!pendingRoom,acc?.uid,typeof AUTHCB]));throw e});assert.equal(await crazy.evaluate(()=>acc.uid),'cg-77');await crazy.evaluate(()=>localStorage.removeItem('instant'));
     await crazy.evaluate(()=>localStorage.removeItem('who'));await crazy.reload();await crazy.waitForFunction(()=>typeof scr!=='undefined'&&scr==='title');assert.equal(await crazy.evaluate(()=>acc?.uid||null),null,'signed out on the site means signed out here');await crazy.close();
 
     // Y8: guest play first, then the Y8 button; whoever is signed in on Y8 is recognised at the start.
