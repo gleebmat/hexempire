@@ -195,7 +195,6 @@
   :root[data-ui] #app #gv .phase-place>aside .pr .st{min-height:0}
 }
 @media(max-width:380px) and (orientation:portrait){
-  :root[data-ui] #app #mv .mtop>.rpw{display:none}
   :root[data-ui] #app #mv .mtop .prof{flex:1 1 80px;min-width:80px;max-width:none}
 }
 @media(orientation:landscape) and (min-height:621px) and (max-height:800px){
@@ -386,3 +385,66 @@
 /* Sign-in: the chosen tab reads dark on gold, and the fields are wide enough for their hints. */
 :root[data-ui] #app .card.pn .seg button.on{color:#2c1b0c;text-shadow:none}
 :root[data-ui] #app .card.pn:has(.seg) input:is([type=email],[type=password],[type=text],:not([type])){width:100%;max-width:300px;box-sizing:border-box;font-size:15px}
+
+/* Chests share the row evenly, but none is narrower than its own name: long names in other languages never touch. */
+@media(min-width:701px){
+  :root[data-ui] #app #mv .treasure-shelf{width:min(1160px,100%)}
+  :root[data-ui] #app #mv .shelf-chests{display:flex;gap:6px}
+  :root[data-ui] #app #mv .shelf-chest{flex:1 1 0;width:auto;min-width:min-content}
+  :root[data-ui] #app #mv .shelf-chest img{width:100%;max-width:85px}
+  :root[data-ui] #app #mv .shelf-chest span{white-space:nowrap;font-size:clamp(11px,1vw,14px)}
+  :root[data-ui] #app #mv .shelf-title span{max-width:130px;white-space:normal;text-align:center;line-height:1.15}
+}
+/* Small landscape screens: chests and daily buttons share one row; a chest opens the treasury itself. */
+@media(min-width:701px) and (max-width:1000px) and (orientation:landscape){
+  :root[data-ui] #app #mv .shelf-title{display:none}
+}
+/* Between tablet and desktop the header stays on one line: the arena keeps its picture and progress, not its name. */
+@media(min-width:1001px) and (max-width:1439px){
+  :root[data-ui] #app #mv .mtop{flex-wrap:nowrap}
+  :root[data-ui] #app #mv .mtop .prof{flex:1 1 150px;min-width:120px}
+  :root[data-ui] #app #mv .mtop .rpw{flex:0 1 170px;min-width:140px}
+  :root[data-ui] #app #mv .mtop .rpw .pt2 small{display:none}
+  :root[data-ui] #app #mv .mtop .hbar,:root[data-ui] #app #mv .mtop>button{white-space:nowrap}
+}
+@media(min-width:1001px) and (max-width:1090px){
+  :root[data-ui] #app #mv .mtop .royal-wallet{flex:0 0 auto;flex-wrap:nowrap;gap:5px;padding-inline:8px}
+  :root[data-ui] #app #mv .mtop .royal-wallet>span{gap:3px}
+  :root[data-ui] #app #mv .mtop .royal-wallet img{width:22px}
+  :root[data-ui] #app #mv .mtop .royal-wallet b{font-size:14px}
+  :root[data-ui] #app #mv .mtop .rpw{flex:0 0 48px;min-width:48px}
+  :root[data-ui] #app #mv .mtop .rpw .hbar{display:none}
+  :root[data-ui] #app #mv .mtop .prof{min-width:104px;padding-inline:5px;gap:5px}
+  :root[data-ui] #app #mv .mtop .prof .av{width:38px;height:38px}
+  :root[data-ui] #app #mv .mtop>button:not(.prof){padding-inline:6px}
+}
+@media(min-width:701px) and (max-width:1000px) and (orientation:landscape){
+  :root[data-ui] #app #mv .shelf-events .festival-link span{font-size:11px}
+}
+@media(min-width:701px) and (max-width:800px) and (orientation:landscape){
+  :root[data-ui] #app #mv .shelf-chests,:root[data-ui] #app #mv .shelf-events{gap:3px}
+  :root[data-ui] #app #mv .shelf-chest{padding-inline:0}
+  :root[data-ui] #app #mv .shelf-chest span{font-size:10.5px;letter-spacing:-.2px}
+  :root[data-ui] #app #mv .treasure-shelf{padding-inline:4px;gap:4px}
+}
+@media(max-width:380px){:root[data-ui] #app #mv .shelf-chest span{letter-spacing:-.3px}}
+@media(max-width:480px) and (orientation:portrait){
+  :root[data-ui] #app #mv .mtop .royal-wallet{min-width:0}
+  :root[data-ui] #app #mv .mtop .royal-wallet>span{gap:1px;min-width:0}
+  :root[data-ui] #app #mv .mtop .royal-wallet b{font-size:12.5px}
+  :root[data-ui] #app #mv .mtop .royal-wallet img,:root[data-ui] #app #mv .mtop .royal-wallet .ico{width:16px;height:20px}
+  :root[data-ui] #app #mv .mtop>.ib:is([data-a=home],[data-a=settings]){width:38px;min-width:38px;padding:0}
+  :root[data-ui] #app #mv .mtop>button:not(.prof,.rate-game,[data-a=home],[data-a=settings]){width:auto;padding-inline:6px;font-size:14px}
+}
+@media(max-width:430px) and (orientation:portrait){
+  :root[data-ui] #app #mv .mtop>.rpw{flex:0 0 36px;width:36px;min-width:36px;max-width:36px}
+  :root[data-ui] #app #mv .mtop>.rpw .tb{padding-inline:2px;gap:1px}
+  :root[data-ui] #app #mv .mtop .prof{flex:1 1 60px;min-width:60px}
+  :root[data-ui] #app #mv .mtop .prof .av{width:28px;height:28px}
+}
+@media(max-width:380px) and (orientation:portrait){:root[data-ui] #app #mv .mtop>button:not(.prof,.rate-game,[data-a=home],[data-a=settings]){font-size:12px;padding-inline:3px;letter-spacing:-.2px}}
+@media(max-width:380px) and (orientation:portrait){
+  :root[data-ui] #app #mv .mtop .royal-wallet{padding-inline:2px;gap:1px}
+  :root[data-ui] #app #mv .mtop .royal-wallet b{font-size:12px;letter-spacing:-.2px}
+  :root[data-ui] #app #mv .mtop .royal-wallet img,:root[data-ui] #app #mv .mtop .royal-wallet .ico{width:14px}
+}

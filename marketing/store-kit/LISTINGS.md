@@ -1,6 +1,6 @@
 # HexEmpire — store listings and submission kit
 
-Prepared 13 December 2026 for the version with Conquest. Drafts with these texts and pictures exist on itch.io, CrazyGames and Y8 since 14 December 2026; none of them has been submitted for review or made public. Every step that sends the game to a portal is marked **YOU**.
+Prepared 13 December 2026 for the version with Conquest. Drafts with these texts and pictures exist on itch.io, CrazyGames and Y8 since 14 December 2026; none of them has been submitted for review or made public. CrazyGames is filled in up to its last page (terms, age rating, Submit for approval); itch.io only needs Public; Y8 still needs `HexEmpire-y8.zip` dropped into its Builds tab. Every step that sends the game to a portal is marked **YOU**.
 
 Files in this folder:
 
