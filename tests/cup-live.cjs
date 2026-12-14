@@ -185,6 +185,8 @@ async function act(r){
     while(Date.now()<until){for(const r of all.filter(r=>!r.gone)){const s=await act(r);if(s.phase==='end'||s.scr!=='cup')await r.page.evaluate(()=>A.cupReturn())}if(prizes().every((p,i)=>p.awards===final.rows.find(x=>x.name===p.name).games))break;await new Promise(r=>setTimeout(r,1500))}
     say('rewards',JSON.stringify(prizes()));
     for(const r of all.filter(r=>!r.gone)){
+      // The page asks for the newest ranking every few seconds.
+      await r.page.waitForFunction(()=>lastCup?.stage==='finished',null,{timeout:20000});
       const text=await r.page.evaluate(()=>[...document.querySelectorAll('.cup-ranking [data-show-ruler]')].map(e=>e.querySelector('.ruler-name').textContent+' '+parseInt(e.querySelector('strong').textContent)));
       assert.deepEqual(text,final.rows.map(x=>x.name+' '+x.crowns),r.name+' sees the final ranking');
     }
