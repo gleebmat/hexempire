@@ -48,8 +48,10 @@
 .coach-line img{width:clamp(30px,5.4vh,44px);height:clamp(30px,5.4vh,44px);object-fit:contain;flex:none}
 @keyframes coach-in{from{opacity:0;transform:translateY(-8px)}}
 :root[data-ui] #gv.coached .tmx{display:none}
-:root[data-ui] #gv .coach-target{animation:coach-glow 1.15s ease-in-out infinite alternate;border-radius:8px}
-@keyframes coach-glow{from{box-shadow:0 0 0 2px #ffdf7c}to{box-shadow:0 0 0 4px #ffdf7c,0 0 20px 5px #ffcf5a}}
+:root[data-ui] #gv .coach-target{position:relative;border-radius:8px;box-shadow:0 0 0 3px #ffdf7c}
+/* Only the see-through ring pulses, so a phone does not repaint the board on every frame. */
+:root[data-ui] #gv .coach-target::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 4px #ffdf7c,0 0 20px 5px #ffcf5a;will-change:opacity;animation:coach-glow 1.15s ease-in-out infinite alternate}
+@keyframes coach-glow{from{opacity:0}to{opacity:1}}
 
 /* Result screen */
 .battle-stars{display:flex;justify-content:center;gap:clamp(10px,2.4vw,34px);margin:clamp(2px,1vh,10px) 0}
@@ -72,7 +74,7 @@
   .battle-stars small{font-size:12px}.battle-stars b{font-size:13px}
 }
 @media(orientation:landscape) and (max-width:760px){.conquest-field{grid-template-columns:minmax(0,1fr) 270px}}
-@media(prefers-reduced-motion:reduce){.battle-node.current .node-hex,.coach-line,:root[data-ui] #gv .coach-target,.enter-court .battle-stars i{animation:none!important}:root[data-ui] #gv .coach-target{box-shadow:0 0 0 3px #ffdf7c}}
+@media(prefers-reduced-motion:reduce){.battle-node.current .node-hex,.coach-line,:root[data-ui] #gv .coach-target::after,.enter-court .battle-stars i{animation:none!important}}
 
 /* Short laptop frames and landscape phones: every row and button stays on screen. */
 :root[data-ui] #app .session-finale{display:flex;flex-direction:column}

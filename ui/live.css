@@ -7,8 +7,8 @@
 @keyframes dot-pulse{0%,100%{transform:scale(1);box-shadow:0 0 6px #ffc84f}50%{transform:scale(1.25);box-shadow:0 0 14px #ffd76a}}
 
 /* Valid placement cells breathe; the board is easier to read at a glance. */
-#bd polygon.v{animation:cell-glow 1.5s ease-in-out infinite;stroke:#f4e27a!important;stroke-width:2!important}
-@keyframes cell-glow{0%,100%{fill-opacity:.38}50%{fill-opacity:.72}}
+#bd polygon.v{fill-opacity:.72;will-change:opacity;animation:cell-glow 1.5s ease-in-out infinite;stroke:#f4e27a!important;stroke-width:2!important}
+@keyframes cell-glow{0%,100%{opacity:.55}50%{opacity:1}}
 
 /* Hub card */
 [data-card=road]{--view:url('../assets/ui/court/arena-3.webp')}
@@ -62,7 +62,7 @@
 .caravan h3 small{font:400 13px system-ui,sans-serif;opacity:.8}
 .treasure-offer{position:relative;border-color:#c99bff!important;box-shadow:0 0 16px #a66ee055}
 .treasure-offer::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 40%,#ffffff22 50%,transparent 60%);background-size:250% 100%;animation:shine 3.5s linear infinite;pointer-events:none}
-@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
+@keyframes shine{from{background-position:150% 0}35%,to{background-position:-100% 0}}
 
 /* Result screen */
 .first-victory{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;margin:4px auto;padding:3px 14px;border:1px solid #f4c95d;border-radius:20px;background:#5a3f12;color:#fff3c4;animation:pop-in .6s .3s both}

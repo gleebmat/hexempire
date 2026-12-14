@@ -1,0 +1,29 @@
+/* Written by scripts/make-warmup.cjs. Draws the battle screens once behind the title, piece by piece and
+   unseen, in a frame of their own. Without it the first battle stands still while effects are prepared. */
+(screens=>{
+  let frame=null;
+  const stop=()=>{frame?.remove();frame=null;removeEventListener('pointerdown',stop,true);removeEventListener('keydown',stop,true)};
+  function run(){
+    if(navigator.connection?.saveData||document.hidden||G||scr!=='title')return;
+    frame=document.createElement('iframe');frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');frame.title='';
+    frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;opacity:.004;pointer-events:none;z-index:2147483000';
+    const styles=[...document.querySelectorAll('style,link[rel=stylesheet]')].map(e=>e.outerHTML).join(''),defs=document.getElementById('defs')?.outerHTML||'';
+    frame.srcdoc='<!doctype html><base href="'+document.baseURI+'">'+styles+'<body>'+defs+'<div id="app" class="wrap"></div>';
+    const own=frame;
+    own.onload=async()=>{
+      const wait=ms=>new Promise(r=>setTimeout(r,ms)),box=own.contentDocument?.getElementById('app');if(!box)return stop();
+      // The chosen look of the game lives in attributes of the page.
+      for(const [from,to] of [[document.documentElement,own.contentDocument.documentElement],[document.body,own.contentDocument.body]])for(const a of from.attributes)to.setAttribute(a.name,a.value);
+      for(const html of screens){
+        box.innerHTML=html;
+        const parts=[...box.querySelectorAll('.hd,.auction-left,.realm-heading,.realm-board,.needs-grid,.opponent-strip')];
+        parts.forEach(e=>e.style.visibility='hidden');
+        for(const e of parts){await wait(110);if(frame!==own)return;e.style.visibility=''}
+        await wait(700);if(frame!==own)return;
+      }
+      stop();
+    };
+    addEventListener('pointerdown',stop,true);addEventListener('keydown',stop,true);document.body.append(frame);
+  }
+  // The title's own pictures come first.
+  setTimeout(()=>(window.requestIdleCallback||setTimeout)(run,{timeout:1200}),500);

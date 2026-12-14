@@ -735,7 +735,7 @@ function tick(l){left=l;document.querySelectorAll('.tmx').forEach(e=>{e.textCont
 function timer(sec,cb){stop();if(G?.tutorial||G?.coach){tick(0);return}tick(sec);let l=sec;iv=setInterval(()=>{if(window.hexPaused)return;l--;tick(l);if(l<=0){stop();cb()}},1000)}
 /* audio: procedural medieval-style music + small effects */
 let AC=null,mt=null,st=0,musicMode='menu';
-function au(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=SOUND_ON&&SFXON?VOL:0;MG.connect(AC.destination)}catch(e){return}}if(AC.state==='suspended')AC.resume();if(mus&&!mt)mt=setInterval(beat,musicMode==='game'?285:440)}
+function au(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=SOUND_ON&&SFXON?VOL:0;MG.connect(AC.destination)}catch(e){return}}if(AC.state!=='running')AC.resume();if(mus&&!mt)mt=setInterval(beat,musicMode==='game'?285:440)}
 function tn(f,d,ty,v,dl){if(!AC||!SOUND_ON||!SFXON||!VOL)return;const t=AC.currentTime+(dl||0),o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MG||AC.destination);o.start(t);o.stop(t+d+.05)}
 const PR=[[0,[0,3,7]],[-4,[0,4,7]],[3,[0,4,7]],[-2,[0,4,7]]],PE=[0,3,5,7,10],hz=n=>110*Math.pow(2,n/12);
 function beat(){const i=st%8;if(musicMode==='menu'){const C=[[0,4,7,11],[-5,-1,2,7],[-2,2,5,9],[-7,-3,0,4]],c=C[Math.floor(st/8)%4];if(i===0)tn(hz(c[0]-12),2.8,'sine',.075);if(i===0||i===4)tn(hz(c[2]+12),1.35,'triangle',.035);tn(hz(c[[0,1,2,1,3,2,1,2][i]]+12),.82,'sine',.038);if(i===3||i===7)tn(hz(c[3]+24),.32,'triangle',.016,.06)}else{const C=[[0,3,7],[-4,0,7],[3,5,10],[-2,2,7]],c=C[Math.floor(st/8)%4];if(i===0)tn(hz(c[0]-24),.62,'triangle',.085);tn(hz(c[[0,1,2,1,2,1,2,1][i]]+12),.27,'triangle',.052);if(i===2||i===6)tn(hz(c[2]+12),.38,'sawtooth',.024,.03);if(i===0||i===4)tn(hz(24+PE[(i+Math.floor(st/4))%PE.length]),.30,'sine',.022)}st++}
@@ -1382,7 +1382,7 @@ function syncMusic(){const t=TRACKS[musicMode]||TRACKS.menu;
  if(!mus||!SOUND_ON||!VOL){if(musicAudio){musicAudio.muted=true;musicAudio.pause()}return}
  if(!musicAudio||musicAudio.dataset.track!==musicMode){if(musicAudio){musicAudio.muted=true;musicAudio.pause()}musicAudio=new Audio(t.src);musicAudio.loop=true;musicAudio.dataset.track=musicMode}
  syncVolume();if(musicAudio.paused)musicAudio.play().catch(()=>{})}
-au=function(){if(!SOUND_ON||!VOL)return;if(!AC&&SFXON){try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=VOL;MG.connect(AC.destination)}catch(e){}}if(AC?.state==='suspended')AC.resume().catch(()=>{});if(mus&&(!musicAudio||musicAudio.paused))syncMusic()};
+au=function(){if(!SOUND_ON||!VOL)return;if(!AC&&SFXON){try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=VOL;MG.connect(AC.destination)}catch(e){}}if(AC&&AC.state!=='running')AC.resume().catch(()=>{});if(mus&&(!musicAudio||musicAudio.paused))syncMusic()};
 setMusicMode=function(mode){musicMode=mode;clearInterval(mt);mt=null;syncMusic()};
 const audioInput=app.oninput;app.oninput=e=>{audioInput?.(e);if(e.target.id==='vol'){syncVolume();syncMusic()}};
 mus=true;SFXON=true;
@@ -1493,4 +1493,5 @@ shopItems=function(){
 <link rel="stylesheet" href="ui/conquest.css">
 <script src="ui/conquest.js"></script>
 <script src="ui/season-languages.js"></script>
+<script src="ui/warmup.js"></script>
 <script>boot();</script></body></html>
