@@ -1163,7 +1163,7 @@ function qm(){const attempt=connecting('Searching for rival lords…');fbReady((
   const qq=db.ref('queue');q.refs.push([qq,qq.on('value',s=>{q.v=s.val()||{};qEval()})]);
   q.iv=setInterval(qEval,1000);qView()},e=>{if(pendingRoom===attempt)fbFail(e)})}
 function qLeave(rm){if(!Q)return;const q=Q;Q=null;clearInterval(q.iv);q.refs.forEach(([r,h])=>{try{r.off('value',h)}catch(e){}});if(rm&&FB){const r=FB.db.ref('queue/'+q.uid);r.remove();try{r.onDisconnect().cancel()}catch(e){}}}
-function qView(){if(!Q)return;const n=Q.list.length,s=Math.floor((Date.now()-Q.t0)/1000),t=`${n} in the queue · ${s}s`;const e=$('#qs');if(scr==='queue'&&e){e.textContent=t;return}scr='queue';
+function qView(){if(!Q)return;const n=Q.list.length,s=Math.floor((Date.now()-Q.t0)/1000),t=`${Math.min(n,4)} / 4 · ${s}s`;const e=$('#qs');if(scr==='queue'&&e){e.textContent=t;return}scr='queue';
  app.innerHTML=`<div class="card pn"><h1>Quick match</h1><div class="spin"></div><p class="how">Searching for rival lords…</p><p class="how" id="qs">${t}</p><p class="how">The game starts when 4 lords are found, or after a short wait with bots filling the empty seats.</p><button data-a="qbots">Play vs bots now</button><button data-a="qcancel">Cancel</button></div>`}
 function qEval(){if(!Q)return;const now=Date.now()+Q.off,list=Object.entries(Q.v||{}).filter(([id,v])=>v&&v.protocol===3&&v.t&&!Q.used[id]&&!!v.questsEnabled===!!Q.questsEnabled).map(([id,v])=>({id,...v})).sort((a,b)=>a.t-b.t||(a.id<b.id?-1:1));Q.list=list;qView();
  if(!list.length||list[0].id!==Q.uid)return;const age=now-list[0].t;if(list.length>=4||(list.length>=2&&age>=QT.fill)||age>=QT.solo)qMake(list.slice(0,4))}

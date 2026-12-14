@@ -18,7 +18,7 @@ Prepared 13 December 2026, rewritten on 14 December 2026: online play comes firs
 >
 > Your progress is saved.
 
-**State, 14 December 2026:** website and itch.io are live with online play; CrazyGames build `cde6b7f9` was submitted for review (multiplayer, private lobbies and instant multiplayer ticked; tags 2D, Building, Brain, Management, Battle); Y8 waits for the upload of `HexEmpire-y8.zip`.
+**State, 14 December 2026:** website and itch.io are live with online play; CrazyGames build `cde6b7f9` was submitted for review (multiplayer, private lobbies and instant multiplayer ticked; tags 2D, Building, Brain, Management, Battle); Y8 build 003 (1.1.0) was submitted for review, login and an online match checked there.
 
 Files in this folder:
 
