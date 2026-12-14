@@ -1,6 +1,6 @@
 # HexEmpire — store listings and submission kit
 
-Prepared 13 December 2026 for the version with Conquest. Drafts with these texts and pictures exist on itch.io, CrazyGames and Y8 since 14 December 2026; none of them has been submitted for review or made public. CrazyGames is filled in up to its last page (terms, age rating, Submit for approval); itch.io only needs Public; Y8 still needs `HexEmpire-y8.zip` dropped into its Builds tab. Every step that sends the game to a portal is marked **YOU**.
+Prepared 13 December 2026. State on 14 December 2026: itch.io is public, CrazyGames and Y8 are in review. The live descriptions open with “Welcome, ruler! The land is for sale, and three rivals want it too.”; the portals hold the current wording.
 
 Files in this folder:
 
@@ -12,6 +12,7 @@ Files in this folder:
 | `crazygames-cover-square-800x800.jpg` | CrazyGames cover 1:1 |
 | `HexEmpire-preview-landscape-1920x1080.mp4` | CrazyGames preview video, 16:9, 19.5 s, silent, cover as first frame |
 | `HexEmpire-preview-portrait-1080x1620.mp4` | CrazyGames preview video, 2:3, 19.5 s, silent, cover as first frame |
+| `gameplay-loop-640.gif` | One full round as a moving picture, used in the itch.io gallery |
 | `captioned/*.jpg` | Store screenshots with headlines, 1920×1080 and 1080×1920 |
 | `wide-cover-1280x720.jpg`, `banner-1024x500.jpg` | YouTube thumbnail and Google Play banner |
 | `screenshots/portrait-*.jpg` | 1080×1920 real gameplay captures (phone), refreshed with `node scripts/export-store-kit.cjs` |
