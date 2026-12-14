@@ -468,3 +468,5 @@ body:not(:has(#gv)) .round-ribbon{display:none}
 /* Right-to-left languages go back to the right. */
 [dir=rtl] .court-back svg{transform:scaleX(-1)}
 @media(max-width:340px){:root[data-ui] #app .cup-facts>span{font-size:12px}}
+/* Waiting room of a Cup table. */
+:root[data-ui] #app .tournament-page>button.pri{display:block;width:min(420px,100%);margin:18px auto 0}
