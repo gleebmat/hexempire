@@ -381,3 +381,6 @@
   :root[data-ui] #app #gv #dock>button:is(:lang(ru),:lang(uk),:lang(el)){font-size:13px;padding-inline:2px}
 }
 @media(max-width:359px){:root[data-ui] #app #gv #dock>button:is(:lang(ru),:lang(uk),:lang(el)){font-size:11px;padding-inline:1px}}
+/* Sign-in: the chosen tab reads dark on gold, and the fields are wide enough for their hints. */
+:root[data-ui] #app .card.pn .seg button.on{color:#2c1b0c;text-shadow:none}
+:root[data-ui] #app .card.pn:has(.seg) input:is([type=email],[type=password],[type=text],:not([type])){width:100%;max-width:300px;box-sizing:border-box;font-size:15px}

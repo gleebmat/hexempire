@@ -18,9 +18,9 @@
 :root[data-ui] #app .cup-ranking>div:first-child{background:linear-gradient(90deg,#bc944a44,transparent)}
 #cup-invitation{position:fixed;z-index:70;inset:0;display:grid;place-items:center;padding:18px;background:#07120ca6;backdrop-filter:blur(5px)}
 #cup-invitation section{box-sizing:border-box;width:min(390px,100%);max-height:90dvh;overflow:auto;text-align:center;border:2px solid #d7b677;border-radius:100px 100px 22px 22px;background:radial-gradient(at 50% 0%,#48563c,#132820 65%);padding:28px 22px;color:#f5e6c7;box-shadow:0 20px 70px #000b;animation:cupInvite .4s ease both}
-#cup-invitation img{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 4px 15px #e2ba4c88)}
+#cup-invitation img{box-sizing:border-box;width:124px;height:124px;object-fit:cover;border:3px solid #d7b677;border-radius:50%;box-shadow:0 0 0 3px #132820,0 0 0 4px #8d6f3c,0 6px 22px #e2ba4c55}
 #cup-invitation h2{font:700 30px Georgia,serif;margin:5px 0 14px;color:#ffe0a1}
-#cup-invitation p{font-size:17px;line-height:1.55}
+:root[data-ui] #cup-invitation p{font-size:17px;line-height:1.55;color:#f5e6c7}
 #cup-invitation button{display:block;width:100%;margin-top:12px;min-height:46px}
 #cup-invitation time{font-weight:750;color:#ffe29a;white-space:normal}
 @keyframes cupInvite{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}

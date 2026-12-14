@@ -308,6 +308,7 @@ Royal Cup|Königspokal
 Weekly tournament|Wochenturnier
 heats|Spiele
 match Gems|Spieljuwelen
+Daily tournament|Tägliches Turnier
 Tournament insignia|Turnierabzeichen
 Registration opens Saturday at 10:00 UTC for ten minutes. Five 18-minute heats follow. Each heat draws new human opponents.|Die Anmeldung öffnet samstags um 10 Uhr UTC für zehn Minuten. Danach folgen fünf Spielrunden von je 18 Minuten mit neu ausgelosten Gegnern.
 Sign in to compete|Zum Mitspielen anmelden

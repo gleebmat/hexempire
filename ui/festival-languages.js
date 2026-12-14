@@ -55,6 +55,7 @@ Daily standings|每日排名|दैनिक रैंकिंग|Clasificació
 Your first finish sets today’s score.|首次完成的成绩计入今日排名。|पहला पूरा खेल आज का स्कोर तय करता है।|La primera partida completada fija tu puntuación del día.|تُعتمد نتيجة أول مباراة تكملها اليوم.|Votre première partie terminée fixe le score du jour.|প্রথম সম্পূর্ণ খেলার স্কোরই আজকের ফল।|A primeira partida concluída define a pontuação de hoje.|Первый завершённый матч определяет результат дня.|Laga pertama yang selesai menentukan skor hari ini.
 Royal Cup|皇家杯|शाही कप|Copa Real|الكأس الملكية|Coupe royale|রাজকীয় কাপ|Copa Real|Королевский кубок|Piala kerajaan
 Weekly tournament|每周锦标赛|साप्ताहिक प्रतियोगिता|Torneo semanal|البطولة الأسبوعية|Tournoi hebdomadaire|সাপ্তাহিক প্রতিযোগিতা|Torneio semanal|Еженедельный турнир|Turnamen mingguan
+Daily tournament|每日锦标赛|दैनिक प्रतियोगिता|Torneo diario|بطولة يومية|Tournoi quotidien|দৈনিক প্রতিযোগিতা|Torneio diário|Ежедневный турнир|Turnamen harian
 Tournament insignia|锦标赛勋章|प्रतियोगिता पदक|Insignias del torneo|أوسمة البطولة|Insignes du tournoi|প্রতিযোগিতার পদক|Insígnias do torneio|Знаки турнира|Lencana turnamen
 No tournament insignia yet.|尚无锦标赛勋章。|अभी कोई प्रतियोगिता पदक नहीं।|Aún no hay insignias.|لا توجد أوسمة بعد.|Aucun insigne pour le moment.|এখনো কোনো পদক নেই।|Ainda sem insígnias.|Турнирных знаков пока нет.|Belum ada lencana.
 Sign in to compete|登录参赛|प्रतिस्पर्धा के लिए साइन इन करें|Inicia sesión para competir|سجّل الدخول للمنافسة|Se connecter pour participer|অংশ নিতে সাইন ইন করুন|Entrar para competir|Войти для участия|Masuk untuk bertanding
