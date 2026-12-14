@@ -470,3 +470,68 @@ body:not(:has(#gv)) .round-ribbon{display:none}
 @media(max-width:340px){:root[data-ui] #app .cup-facts>span{font-size:12px}}
 /* Waiting room of a Cup table. */
 :root[data-ui] #app .tournament-page>button.pri{display:block;width:min(420px,100%);margin:18px auto 0}
+
+/* Battle words stay whole in every language: the last column fits "Paid", rival names get the room they need. */
+:root[data-ui] #app #gv .results .tr.rsh{letter-spacing:0;text-transform:none}
+:root[data-ui] #app #gv .results .tr.rsh span{white-space:nowrap}
+:root[data-ui] #app #gv .results .tr.rs{grid-template-columns:minmax(78px,1.25fr) minmax(50px,.9fr) minmax(56px,.95fr) minmax(72px,.52fr)}
+@media(orientation:landscape){:root[data-ui] #app #gv .phase-place>aside .pr .oh>.ico[data-icon=robot]{display:none}}
+@media(orientation:landscape) and (max-height:600px){
+  :root[data-ui] #app #gv>.row{grid-template-columns:minmax(0,1fr) clamp(145px,24vw,220px)}
+  :root[data-ui] #app #gv .results .tr.rs{grid-template-columns:minmax(78px,1.4fr) minmax(46px,.85fr) minmax(50px,.9fr) clamp(64px,9.4vw,70px);gap:4px}
+  :root[data-ui] #app #gv .realm-preview .opp:not(.has-quest){display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;align-items:center;gap:2px 4px}
+  :root[data-ui] #app #gv .realm-preview .opp:not(.has-quest) .oi{display:contents}
+  :root[data-ui] #app #gv .realm-preview .opp:not(.has-quest) .oi>b{grid-column:1/-1;grid-row:2;padding:0;margin:0;text-align:center;font-size:13px;line-height:1.15}
+  :root[data-ui] #app #gv .realm-preview .opp:not(.has-quest) .oi>.st{grid-column:2;grid-row:1}
+  :root[data-ui] #app #gv .realm-preview .opp:not(.has-quest) .portrait-link{min-height:0;height:auto}
+}
+@media(orientation:landscape) and (min-height:601px) and (min-width:1200px){
+  :root[data-ui] #app #gv .results .rows .who b{font-size:17px}
+  :root[data-ui] #app #gv .results .rows .portrait-link,:root[data-ui] #app #gv .results .rows .portrait-link .av{width:38px;height:38px}
+}
+@media(max-width:1300px){:root[data-ui] #app #gv .results .tr.rsh{font-size:13px}}
+@media(max-width:1100px){:root[data-ui] #app #gv .results .tr.rsh{font-size:11.5px}}
+@media(max-width:700px){:root[data-ui] #app #gv .results .tr.rsh{font-size:10.5px}}
+/* The smallest phones: the coin says "bid" on its own, scores stay on one line inside their cards. */
+@media(orientation:portrait) and (max-width:480px){:root[data-ui] #app #gv .bid-controls .bidr label span{display:none}}
+:root[data-ui] #app #gv .opp .plq b,:root[data-ui] #app #gv .tr .plq b{white-space:nowrap}
+@media(orientation:landscape) and (max-width:639px){
+  :root[data-ui] #app #gv .realm-preview .opp:not(.has-quest){grid-template-columns:minmax(0,1fr);justify-items:center}
+  :root[data-ui] #app #gv .realm-preview .opp:not(.has-quest)>.portrait-link{display:none}
+  :root[data-ui] #app #gv .realm-preview .opp:not(.has-quest) .oi>.st{grid-column:1}
+  :root[data-ui] #app #gv .realm-preview .opp:not(.has-quest) .oi>b{max-width:100%;font-size:12px}
+  :root[data-ui] #app #gv .rows>.tr:not(.rs) .portrait-link{display:none}
+  :root[data-ui] #app #gv .rows>.tr:not(.rs){grid-template-columns:minmax(0,1fr) 44px auto;gap:4px}
+  :root[data-ui] #app #gv .rows>.tr .who b{font-size:13px}
+}
+/* Goals above the map always fit beside it. */
+@media(max-width:639px){
+  :root[data-ui] #app #gv .goal-tracker{gap:3px}
+  :root[data-ui] #app #gv .goal-tracker>*{flex:none;padding-inline:4px;gap:2px;font-size:11.5px}
+  :root[data-ui] #app #gv .goal-tracker svg{width:13px;height:13px}
+}
+@media(orientation:landscape) and (max-width:639px){
+  :root[data-ui] #app #gv .realm-preview .opp:not(.has-quest){padding-inline:1px}
+  :root[data-ui] #app #gv .realm-preview .opp:not(.has-quest) .oi>b{font-size:11.5px;letter-spacing:-.02em}
+}
+@media(orientation:portrait) and (max-width:400px){:root[data-ui] #app #gv .rows>.tr:not(.rs) .who b{font-size:14px;letter-spacing:-.01em}:root[data-ui] #app #gv .rows>.tr:not(.rs) .who{gap:5px}}
+[dir=rtl]:root[data-ui] #app #gv .opponent-strip .opp .eyeb{right:auto;left:5px}
+@media(max-width:1300px){[dir=rtl]:root[data-ui] #app #gv .opponent-strip .opp .oi>b{font-size:15px;padding-right:0}}
+@media(max-width:1000px){[dir=rtl]:root[data-ui] #app #gv .opponent-strip .opp .oi>b{font-size:12px}}
+@media(min-width:1001px) and (max-width:1300px){:root[data-ui] #app #gv .opponent-strip .opp .oi>b{font-size:15px}}
+/* The room code fits a phone: label above, code and copy button below. */
+@media(max-width:560px){
+  :root[data-ui] #app .room-setup .lobby-code{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px}
+  :root[data-ui] #app .room-setup .lobby-code>:first-child{flex:1 0 100%;text-align:center}
+  :root[data-ui] #app .room-setup .lobby-code>*{max-width:100%;min-width:0}
+}
+:root[data-ui] #app .room-setup .lobby-code>b{color:#f3cf7e}
+:root[data-ui] #app .lobby-seats>section>*{text-align:center}
+:root[data-ui] #app .lobby-seats>section>b{white-space:normal;overflow-wrap:anywhere}
+/* Short messages keep a comfortable width. */
+#app>.card.pn:has(>h2+.how){min-width:min(380px,90vw)}
+@media(orientation:landscape) and (min-width:1001px){
+  :root[data-ui] #app #gv .phase-place>aside .pr:not(.me){padding-inline:6px}
+  :root[data-ui] #app #gv .phase-place>aside .pr:not(.me) .oh{gap:4px}
+  :root[data-ui] #app #gv .phase-place>aside .pr:not(.me) .oh b{font-size:13.5px}
+}
