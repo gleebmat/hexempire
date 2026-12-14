@@ -83,5 +83,27 @@ function connectTestTable(uid){
  }
  const receipts=await Promise.all([host,guest].map(p=>p.evaluate(()=>testCupReports[0])));
  assert.deepEqual(receipts[0],receipts[1]);assert.equal(receipts[0].scores.length,2);
+ // The host closes the room first: the guest keeps the final standings.
+ await host.evaluate(()=>A.cupReturn());await guest.waitForTimeout(200);
+ assert.deepEqual(await guest.evaluate(()=>[scr,G?.phase]),['game','end']);
+ await guest.evaluate(()=>A.cupReturn());
+ const second={...cup,code:'CROWN',heat:2},seen=p=>p.waitForFunction(()=>JSON.parse(localStorage.getItem('hexdomino-test-rooms')).rooms.CROWN?.meta);
+ const table=async()=>{await host.evaluate(async c=>{await FB.db.ref('rooms/'+c.code+'/meta').set({host:c.host,protocol:3,questsEnabled:false,cup:c});takeCupTable(c)},second);await seen(guest);await guest.evaluate(c=>takeCupTable(c),second);await host.waitForFunction(()=>LB.length===2);await host.locator('[data-a=cupBegin]').click();await guest.waitForFunction(()=>G?.phase==='bid')};
+ await table();
+ // A phone that loses its connection is shown out and sits down again by itself, still counted for the Cup.
+ const seat=()=>host.evaluate(()=>{const p=G.P.find(p=>p.n.startsWith('Guest'));return [p.h,!!p.withdrawn,p.n]});
+ await host.evaluate(()=>FB.db.ref('rooms/CROWN/pres/Guest').remove());
+ await host.waitForFunction(()=>G.P.find(p=>p.pid==='Guest').h===1&&NET.conns.Guest,null,{timeout:5000});assert.deepEqual(await seat(),[1,false,'Guest']);
+ // Dropping out while land is placed: a bot covers this round, the ruler plays the next one.
+ await host.evaluate(()=>{G.bidv=1;lock()});await host.waitForFunction(()=>G.phase==='res'||me().sub);await guest.locator('[data-a=lock]').click().catch(()=>{});await host.waitForFunction(()=>G.phase==='res');
+ await host.evaluate(()=>FB.db.ref('rooms/CROWN/pres/Guest').remove());await host.waitForFunction(()=>G.P.find(p=>p.pid==='Guest').back);
+ await host.evaluate(()=>{toPlace();const b=best(me(),G.hold,0);if(b.m){G.d=b.m[1];doPlace(b.m[0].join(','))}else A.disc()});await host.waitForFunction(()=>G.phase==='sum');await host.evaluate(()=>afterSum());
+ await guest.waitForFunction(()=>G?.phase==='bid'&&G.round===2&&!G.wait);assert.deepEqual(await seat(),[1,false,'Guest']);
+ // A message left behind by a ruler who really quit never seats them again.
+ await guest.evaluate(()=>A.cupReturn());await host.waitForFunction(()=>!G.P.find(p=>p.n.startsWith('Guest')).h);
+ await host.evaluate(()=>FB.db.ref('rooms/CROWN/in/Nobody').set({n:1,d:'{}'}));await host.waitForTimeout(200);assert.equal((await seat())[0],0);
+ // A host who disappears in the middle of a Cup match sends the guest back to the Cup page, never to a dead end.
+ await host.evaluate(()=>A.cupReturn());await guest.waitForFunction(()=>!JSON.parse(localStorage.getItem('hexdomino-test-rooms')).rooms.CROWN);await table();
+ await host.evaluate(()=>{const n=NET;NET=null;stop();netClose(n)});await guest.waitForFunction(()=>scr==='cup'&&!G&&!NET,null,{timeout:5000});
  assert.deepEqual(errors,[]);console.log('Passed two-browser lobby creation, joining, quest selection, hidden bids, snapshot continuity, disconnect takeover, settlement, cancellation and a full human Cup heat.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

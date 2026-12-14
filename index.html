@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HexEmpire</title><link rel="icon" type="image/png" href="assets/ui/emblem-96.png"><link rel="canonical" href="https://hexempire-game.web.app/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=IM+Fell+English&family=MedievalSharp&display=swap" rel="stylesheet">
+<title>HexEmpire</title><link rel="icon" type="image/png" href="assets/ui/emblem-96.png"><link rel="canonical" href="https://hexempire-game.web.app/"><link rel="preload" href="assets/fonts/cinzel-700.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="ui/fonts.css">
 
 <style>
 :root{--bg:#d8cbab;--panel:#efe5cb;--ink:#2b2013;--mut:#6e5d3f;--gold:#a8740c;--goldd:#7a5a1c;--glow:#e0b13c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -77,7 +77,7 @@ input[type=text]{font:inherit;padding:9px;border-radius:8px;border:2px solid var
 .coin-line{display:inline-flex;align-items:center;gap:4px}
 @media(max-width:760px){.auction-layout{grid-template-columns:1fr}.realm-preview{order:2}.auction-left{order:1}.realm-board{min-height:190px}.opponent-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:420px){.auction-window .pr1{grid-template-columns:25px 64px minmax(0,1fr) auto;gap:5px}.auction-window .pr1 button{padding:2px 6px;margin:1px}.needs-grid{grid-template-columns:1fr 1fr}.need-row{padding:5px}.opponent-chip{font-size:.8rem}}
-body{font-family:'IM Fell English','Palatino Linotype',Palatino,Georgia,serif;font-size:18px}
+body{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-size:18px}
 h1,h2,button,.tmx,.nm,.gain,.need-score,.tabs span,.code{font-family:Cinzel,'Palatino Linotype',Georgia,serif;letter-spacing:.03em}
 h1{font-size:2.5rem;color:var(--gold);text-shadow:0 2px 0 rgba(0,0,0,.5)}
 .pn{background:linear-gradient(rgba(255,235,180,.05),rgba(0,0,0,.12)),var(--panel);border:3px double var(--gold)}
@@ -233,7 +233,7 @@ body:has(#gv){background:var(--bg)}
 #title,#mv{position:relative;width:100%;height:100%}
 #title{display:flex;align-items:center;justify-content:center}
 .tbox{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px;width:min(420px,92vw)}
-.logo{font-family:'MedievalSharp',Cinzel,Georgia,serif;font-size:clamp(2.6rem,12vh,5.6rem);font-weight:800;line-height:1;letter-spacing:.04em;background:linear-gradient(#fff2b0,#e0a82e 60%,#8a5b14);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(40,20,4,.85)) drop-shadow(0 0 20px rgba(0,0,0,.7))}
+.logo{font-family:Cinzel,Georgia,serif;font-size:clamp(2.6rem,12vh,5.6rem);font-weight:800;line-height:1;letter-spacing:.04em;background:linear-gradient(#fff2b0,#e0a82e 60%,#8a5b14);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(40,20,4,.85)) drop-shadow(0 0 20px rgba(0,0,0,.7))}
 .tag{color:#f2dfae;font-family:Cinzel,Georgia,serif;letter-spacing:.3em;font-size:.85rem;text-shadow:0 2px 4px #000;margin-bottom:12px;text-transform:uppercase}
 button.big{width:100%;font-size:1.25rem;min-height:clamp(44px,8vh,60px);margin:2px 0}
 .himg{width:26px;height:26px;image-rendering:pixelated;vertical-align:middle}.credit{color:var(--mut);font-size:.72rem;margin:8px 0}
@@ -278,9 +278,9 @@ button.wide{display:flex;width:100%;margin:6px 0}
 
 /* ===== HEXDOMINO ROYAL PRESENTATION UPDATE ===== */
 :root{--royal-night:#101923;--royal-blue:#1b3048;--royal-blue2:#294760;--royal-gold:#e9c46a;--royal-cream:#f4e7c4;--royal-shadow:rgba(2,7,13,.58)}
-body{font-family:'IM Fell English',Georgia,serif;letter-spacing:.005em}
+body{font-family:Georgia,serif;letter-spacing:.005em}
 h1,h2,.tabs span,.rd,.mcard b,.code,.bn,.gain{font-family:'Cinzel',Georgia,serif}
-.logo{font-family:'MedievalSharp','Cinzel',Georgia,serif}
+.logo{font-family:'Cinzel',Georgia,serif}
 button{font-family:'Cinzel',Georgia,serif;letter-spacing:.015em}
 .mwh h2{font-family:'Cinzel',Georgia,serif;letter-spacing:.04em}
 /* Replace the narrow, awkward mode strip with six responsive realm cards. */
@@ -295,7 +295,7 @@ button{font-family:'Cinzel',Georgia,serif;letter-spacing:.015em}
 .realm-grid .mcard .cart img{max-width:100%;max-height:clamp(70px,17vh,155px);object-fit:contain;filter:drop-shadow(0 8px 9px rgba(0,0,0,.55))}
 .realm-grid .mcard .cart svg{width:clamp(54px,8vw,92px);height:clamp(54px,8vw,92px);filter:drop-shadow(0 5px 8px rgba(0,0,0,.5))}
 .realm-grid .mcard b{position:relative;z-index:1;font-size:clamp(.83rem,1.55vw,1.23rem);line-height:1.12;text-align:center;text-wrap:balance;color:#ffeec5}
-.realm-grid .mcard small{position:relative;z-index:1;display:block;color:#cdbd95;font-family:'IM Fell English',Georgia,serif;font-size:clamp(.72rem,1.05vw,.9rem);text-align:center}
+.realm-grid .mcard small{position:relative;z-index:1;display:block;color:#cdbd95;font-family:Georgia,serif;font-size:clamp(.72rem,1.05vw,.9rem);text-align:center}
 .realm-grid .mcard.lk .cart img{filter:grayscale(.68) brightness(.7) drop-shadow(0 8px 9px rgba(0,0,0,.55))}
 .realm-grid .mcard .lkb{z-index:2;top:9px;right:9px}
 @keyframes realmCardRise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -893,7 +893,7 @@ function hdone(){if(G.P.every(p=>!p.h||p.done)){if(G._finishPending)return;G._fi
 function doPlace(k){if(!G||G.phase!=='place'||G.wait||me().done)return;const m=me(),a=k.split(',').map(Number);if(!ok(m,a,G.d))return;m.lastPlaced={a:[...a],d:G.d,round:G.round,at:Date.now(),before:mult(m.g)};put(m,G.hold,a,G.d);m.placed=G.hold;m.done=1;G.sel=G.pv=null;sfx('place');
   if(NET&&!NET.host){NET.hc.send({t:'place',a,d:G.d});G.wait=1;G.sel=G.pv=null;render();return}hdone()}
 function fin(){stop();const prevTop=Math.max(...G.P.map(p=>p.score));G.previousLeaders=G.P.flatMap((p,i)=>p.score===prevTop?[i]:[]);G.hold=null;G.sel=null;G.pv=null;G.P.forEach(p=>{const s=score(p.g);p.gain=s-p.score;p.score=s});G.wait=0;G.phase='sum';sfx('win');render();bc(TM.sum);timer(TM.sum,afterSum)}
-function afterSum(){stop();if(G.tutorial||G.round>=ROUNDS){settleCrownScores();G.phase='end';render();bc(0);recordStats()}else newRound()}
+function afterSum(){stop();G.P.forEach(p=>{if(p.back)retakeSeat(p)});if(G.tutorial||G.round>=ROUNDS){settleCrownScores();G.phase='end';render();bc(0);recordStats()}else newRound()}
 /* ===== VIEWS v2: one screen, no scrolling, icons instead of text, tap an avatar to see a kingdom ===== */
 let VIEWP=null;
 Object.assign(ICONS,{
@@ -1095,14 +1095,23 @@ function hostEnter(code,q,cup=null){const db=FB.db;NET={host:1,code,cup,questsEn
  const conn=id=>NET.cm[id]||(NET.cm[id]={peer:id,n:0,send:m=>db.ref('rooms/'+code+'/out/'+id).set({n:++NET.seq,d:JSON.stringify(m)})});
  watch(NET,'in',s=>{const v=s.val()||{};for(const id in v){const m=v[id];if(!m||!m.d)continue;const c=conn(id);if(!Number.isSafeInteger(m.n)||m.n<=c.n)continue;c.n=m.n;let o;try{o=JSON.parse(m.d)}catch(e){continue}onHost(c,o)}});
  watch(NET,'pres',s=>{const v=s.val()||{};const old=NET.pres;NET.pres=v;for(const id in old)if(!v[id])peerGone(id)});
+ if(cup){db.ref('rooms/'+code).onDisconnect().remove().catch(()=>{});watch(NET,'meta',s=>{if(!s.exists())hostLeft(NET)})}
  if(q)NET.autoIv=setInterval(autoCheck,1000);lobbyBC()}
 function autoCheck(){if(!NET||!NET.auto||G)return;const h=LB.filter(x=>!x.bot).length;
  if(h>=NET.auto.need||Date.now()-NET.auto.t0>QT.wait){clearInterval(NET.autoIv);NET.auto=null;const nm=shuf(NM.filter(n=>!LB.some(x=>x.n===n))),av2=shuf([...AV]);while(LB.length<4){const used=LB.map(x=>x.a),a=av2.find(x=>!used.includes(x))||'a0';LB.push({n:nm.pop()+'',a,bot:1,botLevel:'medium',id:'bot'+LB.length+Date.now()})}A.begin()}}
+/* A ruler whose connection dropped may sit down again: at once while bids are open, otherwise from the next round. */
+function retakeSeat(p){p.h=1;p.back=p.withdrawn=false;p.n=p.n.replace(' (bot)','')}
+function seatBack(c,p){
+ NET.conns[c.peer]=c;
+ if(!p.h&&G.phase!=='end'){if(G.phase==='bid'||G.phase==='quest')retakeSeat(p);else{p.back=true;p.done=1;p.hold=G.tiles[p.got]}}
+ render();bc(left);
+}
 function peerGone(id){
  if(!NET?.host)return;
- delete NET.conns[id];delete NET.cm[id];
+ // The message counter of a ruler who left stays, so an old message can never bring them back.
+ delete NET.conns[id];
  if(!G){LB=LB.filter(x=>x.id!==id);lobbyBC();return}
- const p=G.P.find(x=>x.pid===id);if(!p?.h)return;if(G.cup)p.withdrawn=true;
+ const p=G.P.find(x=>x.pid===id);if(p)p.back=false;if(!p?.h)return;if(G.cup)p.withdrawn=true;
  p.h=0;p.n=p.n.replace(' (bot)','')+' (bot)';p.botLevel='medium';
  if(G.phase==='quest'){if(!p.questLocked)autoSelectQuest(p);finishQuestSelection();return}
  if(G.phase==='bid'&&G.P.every(x=>!x.h||x.sub)){resolve();return}
@@ -1113,7 +1122,7 @@ function peerGone(id){
  }
  render();bc(left);
 }
-function onHost(c,m){if(!m||typeof m!=='object')return;if(m.t==='hello'){if(NET.cup&&!NET.cup.seats.includes(c.peer)){c.send({t:'full'});return}if(m.protocol!==3){c.send({t:'version'});return}if(G||LB.length>=4&&!LB.some(x=>x.id===c.peer)){try{c.send({t:'full'})}catch(e){}return}if(!LB.some(x=>x.id===c.peer)){LB.push({n:String(m.n).slice(0,14),a:AVG[m.a]?m.a:'p01',t:Math.max(0,Math.min(5,+m.tr||0)),id:c.peer,skins:knownSkins(m.skins),protocol:m.protocol||1});NET.conns[c.peer]=c}lobbyBC();if(NET.auto)autoCheck();return}
+function onHost(c,m){if(!m||typeof m!=='object')return;if(m.t==='hello'){if(NET.cup&&!NET.cup.seats.includes(c.peer)){c.send({t:'full'});return}if(m.protocol!==3){c.send({t:'version'});return}const seated=G?.P.find(x=>x.pid===c.peer);if(seated){seatBack(c,seated);return}if(G||LB.length>=4&&!LB.some(x=>x.id===c.peer)){try{c.send({t:'full'})}catch(e){}return}if(!LB.some(x=>x.id===c.peer)){LB.push({n:String(m.n).slice(0,14),a:AVG[m.a]?m.a:'p01',t:Math.max(0,Math.min(5,+m.tr||0)),id:c.peer,skins:knownSkins(m.skins),protocol:m.protocol||1});NET.conns[c.peer]=c}lobbyBC();if(NET.auto)autoCheck();return}
  const p=G&&G.P.find(x=>x.pid===c.peer);if(!p||!p.h)return;
  if(m.round!=null && (m.round!==G.round || m.matchId!==G.matchId))return;
  if(m.t==='quest'){selectPlayerQuest(p,m.id);return}
@@ -1125,14 +1134,19 @@ function onHost(c,m){if(!m||typeof m!=='object')return;if(m.t==='hello'){if(NET.
    p.done=1;hdone()}}
 function bc(sec){if(!NET||!NET.host||!G)return;Object.entries(NET.conns).forEach(([id,c])=>{const you=G.P.findIndex(p=>p.pid===id),p=G.P[you];if(!p)return;
  try{c.send({t:'snap',previousLeaders:G.previousLeaders,cup:G.cup,round:G.round,phase:G.phase,tiles:G.tiles,you,hold:p.hold||null,left:sec,questDay:G.questDay,questIds:G.questIds,questsEnabled:!!G.questsEnabled,questSelectionFinished:!!G.questSelectionFinished,matchId:G.matchId,P:G.P.map(x=>({...x,hold:null,rank:G.phase==='bid'?null:x.rank,bid:G.phase==='bid'&&x.pid!==id?null:x.bid,coins:x.pid===id?x.coins:null})),res:G.res.map(r=>({...r,p:G.P.indexOf(r.p)}))})}catch(e){}})}
+/* The room is gone. A finished match keeps its final standings; a Royal Cup table opens again from the Cup page. */
+function hostLeft(n){if(G?.phase==='end')return;if(n.cup){stop();G=null;A.cupReturn();return}netErr('The host closed the lobby.')}
 function joinLobby(code,viaQ){code=(code||'').trim().toUpperCase();if(!/^[A-Z]{5}$/.test(code)){const input=$('#jc');if(input){input.setCustomValidity('Enter the five-letter room code.');input.reportValidity();input.oninput=()=>input.setCustomValidity('')}return}const attempt=connecting('Seeking the lobby…'),active=()=>pendingRoom===attempt&&acc?.uid===attempt.uid,fail=e=>{if(active())fbFail(e)};
  fbReady(()=>{if(!active())return;const db=FB.db,uid=acc.uid;db.ref('rooms/'+code+'/meta').once('value').then(s=>{if(!active())return;if(!s.exists())return netErr('No lobby with that code.');if(s.val().protocol!==3)return netErr('This table uses a different version of HexEmpire.');
-  const n=NET={host:0,code,uid,hostUid:s.val().host,cup:s.val().cup||null,L:[],refs:[],db,n:0,sn:0,q:!!viaQ};const b='rooms/'+code,pr=db.ref(b+'/pres/'+uid);
+  const n=NET={host:0,code,uid,hostUid:s.val().host,cup:s.val().cup||null,L:[],refs:[],db,n:0,sn:Date.now(),q:!!viaQ};const b='rooms/'+code,pr=db.ref(b+'/pres/'+uid);
   watch(n,'out/'+uid,s=>{const m=s.val();if(!m||!m.d||!Number.isSafeInteger(m.n)||m.n<=n.n||NET!==n)return;n.n=m.n;let o;try{o=JSON.parse(m.d)}catch(e){return}onClient(o)});
   watch(n,'lobby',s=>{const v=s.val();if(!v||NET!==n)return;try{onClient({t:'lobby',L:JSON.parse(v)})}catch(e){}});
-  watch(n,'meta',s=>{if(!s.exists()&&NET===n)netErr('The host closed the lobby.');else if(s.exists()&&NET===n){NET.questsEnabled=!!s.val().questsEnabled;if(!G)lobbyView()}});
+  watch(n,'meta',s=>{if(!s.exists()&&NET===n)hostLeft(n);else if(s.exists()&&NET===n){NET.questsEnabled=!!s.val().questsEnabled;if(!G)lobbyView()}});
   n.hc={send:m=>db.ref(b+'/in/'+uid).set({n:++n.sn,d:JSON.stringify(G?{...m,round:G.round,matchId:G.matchId}:m)})};
-  return pr.set(true).then(()=>{if(NET!==n)return;pendingRoom=null;pr.onDisconnect().remove();n.hc.send({t:'hello',n:acc.n,a:acc.a,tr:acc.t||0,skins:mySkins(),protocol:3});lobbyView()})}).catch(fail)},fail)}
+  const sit=()=>pr.set(true).then(()=>{if(NET!==n)return;pr.onDisconnect().remove();n.seated=true;n.hc.send({t:'hello',n:acc.n,a:acc.a,tr:acc.t||0,skins:mySkins(),protocol:3})});
+  // A phone that slept or lost its connection was shown out; when it is back and the room still stands, it sits down again.
+  watch(n,'pres/'+uid,s=>{if(s.exists()||!n.seated)return;n.seated=false;db.ref(b+'/meta').once('value').then(m=>{if(NET===n&&m.exists())return sit()}).catch(()=>{})});
+  return sit().then(()=>{if(NET!==n)return;pendingRoom=null;if(!G)lobbyView()})}).catch(fail)},fail)}
 function onClient(m){if(!NET||!m||typeof m!=='object')return;if(m.t==='version'){netErr('Update HexEmpire to join this table.');return}if(m.t==='lobby'){NET.L=m.L;if(!G)lobbyView()}else if(m.t==='full')netErr('This lobby is full or already playing.');
  else if(m.t==='snap'){if(!Array.isArray(m.P)||!m.P[m.you]||!Array.isArray(m.tiles)||!Array.isArray(m.res))return;const sameMatch=G?.clientView&&G.matchId===m.matchId;
   if(sameMatch&&m.round<G.round)return;

@@ -316,6 +316,7 @@ Retry|Erneut versuchen
 Enter tournament|Zum Turnier anmelden
 Take your seat|Platz nehmen
 Registered|Angemeldet
+Your first match starts. Keep this page open and you will be seated automatically.|Dein erstes Match beginnt. Lass diese Seite offen, du bekommst deinen Platz automatisch.
 Registration closed|Anmeldung geschlossen
 Next tournament|Nächstes Turnier
 Tournament service unavailable.|Turnierdienst nicht erreichbar.

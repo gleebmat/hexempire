@@ -11,7 +11,7 @@ OUTPUT = ROOT / 'output'
 def game_files():
     for name in ('index.html', 'tile-gallery.html', 'CREDITS.md', 'ECONOMY.md', 'assets/concepts/PARTICLE-CARD-PROMPT.md'):
         yield ROOT / name
-    for name in ('ui', 'assets/audio', 'assets/biomes', 'assets/icons', 'assets/ui'):
+    for name in ('ui', 'assets/audio', 'assets/biomes', 'assets/fonts', 'assets/icons', 'assets/ui'):
         yield from (p for p in sorted((ROOT/name).rglob('*')) if p.is_file())
 
 def pack(files, base, target):

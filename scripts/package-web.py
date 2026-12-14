@@ -8,7 +8,7 @@ OUTPUT = ROOT / 'output' / 'HexEmpire-web.zip'
 def game_files():
     for name in ('index.html', 'account-deletion.html', 'privacy.html', '_headers', 'tile-gallery.html', 'CREDITS.md', 'ECONOMY.md'):
         yield ROOT / name
-    for name in ('ui', 'assets/audio', 'assets/biomes', 'assets/icons', 'assets/ui'):
+    for name in ('ui', 'assets/audio', 'assets/biomes', 'assets/fonts', 'assets/icons', 'assets/ui'):
         # The two PNGs were replaced by pixel-identical lossless WebP (1 Dec 2026) and are no longer referenced.
         yield from (p for p in sorted((ROOT / name).rglob('*')) if p.is_file() and p.name not in ('quest-map.png', 'painted-resources-v1.png'))
 

@@ -31,3 +31,5 @@ The five matched treasury chests, open chests, antique keys, tournament insignia
 The Particle Wheel card (`assets/ui/treasury/particles.webp`) was created with the built-in image-generation tool. Its prompt is recorded in [Particle card prompt](assets/concepts/PARTICLE-CARD-PROMPT.md). Its solid wheel rims, lantern lights and arena portrait frames are implemented in CSS and SVG.
 
 The five treasury keys were individually reconstructed with the built-in image-generation tool to remove neighbouring sprites and clipped edges. The transparent outputs were converted to WebP without cropping. [Key artwork record](assets/concepts/KEY-ART.md).
+
+The title font is **Cinzel**, copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel), under the [SIL Open Font License 1.1](https://scripts.sil.org/OFL). `assets/fonts` holds fixed-weight WOFF2 copies of it.
