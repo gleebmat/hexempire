@@ -258,3 +258,6 @@ const preloadPictures=()=>{
   for(let lane=0;lane<3;lane++)next();
 };
 if(document.readyState==='complete')setTimeout(preloadPictures,0);else addEventListener('load',preloadPictures,{once:true});
+
+/* Play with real people carries a sign; ui/online.js puts it first. */
+for(const card of CARDS){const sign={qm:'Multiplayer',mk:'Multiplayer',jn:'Multiplayer',cup:'Daily tournament'}[card.id];if(sign)card.sign=sign}

@@ -125,10 +125,10 @@ const file = name => pathToFileURL(path.join(root,name)).href;
     for(const mode of ['medieval']){
       await page.evaluate(m=>{menu();setInterface(m)},mode);
       const cards=await page.locator('#car>.mcard>b').allTextContents();
-      assert.deepEqual(cards,['Conquest','Quick Match','Quests','Practice','Crown Road','Royal Cup','Shop','Particle wheel','Hall of Fame','Create Lobby','Join Lobby']);
+      assert.deepEqual(cards,['Play online','Royal Cup','Conquest','Create Lobby','Join Lobby','Quests','Practice','Crown Road','Shop','Particle wheel','Hall of Fame']);
       await page.locator('[data-a=carR]').click();await page.waitForFunction(()=>$('#car').scrollLeft>70);
       await page.locator('#car .mcard').first().focus();await page.keyboard.press('ArrowRight');
-      assert.equal(await page.evaluate(()=>document.activeElement.textContent.includes('Quick Match')),true);
+      assert.equal(await page.evaluate(()=>document.activeElement.textContent.includes('Royal Cup')),true);
       await page.evaluate(()=>{MATCH_OPTIONS.quests=false;start();stop();G.P.forEach((p,i)=>{p.h=1;p.bid=7;p.rank=[0,1,2,3];p.sub=1;p.score=i*10});resolve();stop()});
       assert.deepEqual(await page.locator('.results .pd b').allTextContents(),['7','4','2','0']);
       assert.deepEqual(await page.locator('.results .rsh span').allTextContents(),['Ruler','Wanted','Won','Paid']);

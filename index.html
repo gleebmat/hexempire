@@ -732,7 +732,7 @@ document.documentElement.style.setProperty('--rock',`url(${TX.k})`);
 let acc=S.get('hx'),G=null,draft={n:'',a:'p01'},NET=null,LB=[],iv=null,left=0,mus=S.get('hxm')!=='off';
 const stop=()=>clearInterval(iv),fmt=l=>'0:'+String(Math.max(l,0)).padStart(2,'0');
 function tick(l){left=l;document.querySelectorAll('.tmx').forEach(e=>{e.textContent=fmt(l);e.classList.toggle('low',l<=5)})}
-function timer(sec,cb){stop();if(G?.tutorial||G?.coach){tick(0);return}tick(sec);let l=sec;iv=setInterval(()=>{if(window.hexPaused)return;l--;tick(l);if(l<=0){stop();cb()}},1000)}
+function timer(sec,cb){stop();if(G?.tutorial||G?.coach){tick(0);return}tick(sec);let l=sec;iv=setInterval(()=>{if(window.hexPaused&&!NET)return;l--;tick(l);if(l<=0){stop();cb()}},1000)}
 /* audio: procedural medieval-style music + small effects */
 let AC=null,mt=null,st=0,musicMode='menu';
 function au(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=SOUND_ON&&SFXON?VOL:0;MG.connect(AC.destination)}catch(e){return}}if(AC.state!=='running')AC.resume();if(mus&&!mt)mt=setInterval(beat,musicMode==='game'?285:440)}
@@ -1013,8 +1013,7 @@ function loadScript(u,cb){const s=document.createElement('script');const t=setTi
 function loadFirebase(done){let pi=0;const names=['app','auth','database'];
  const prov=()=>{if(pi>=FBSRC.length)return done('load');const[nm,f]=FBSRC[pi++];let i=0;
   const step=()=>{while(i<names.length&&FBHAVE[names[i]]())i++;if(i>=names.length)return done();loadScript(f(names[i]),ok=>{if(ok)step();else{FBLOG.push(nm+' unreachable');prov()}})};step()};prov()}
-const inPreview=()=>{try{return window.self!==window.top}catch(e){return true}};
-const loadMsg=()=>inPreview()||CSPV.length?'This page is shown inside a preview window that blocks online services. Download hexdomino.html and open it directly in Chrome, Edge or Firefox (double-click the file), or open your website link.':'Could not load the online service ('+([...new Set(FBLOG)].join(', ')||'no answer')+'). Check the internet connection, switch off ad blockers for this page, or try another browser.'
+const loadMsg=()=>'Could not load the online service ('+([...new Set(FBLOG)].join(', ')||'no answer')+'). Check the internet connection, switch off ad blockers for this page, or try another browser.'
 function fbFail(e){const m=String(e&&(e.code||e.message)||e);
  netErr(m==='nocfg'?'Online play is not set up yet.':m==='load'?loadMsg():/permission/i.test(m)?'The online service is unavailable. Please try again later.':'Online error: '+m)}
 const authErr=e=>{const c=e&&e.code||'';return({'auth/email-already-in-use':'That name is already taken. Choose another.','auth/invalid-email':'Use letters, digits and _ only.','auth/weak-password':'The password needs at least 6 characters.','auth/wrong-password':'Wrong name or password.','auth/user-not-found':'Wrong name or password.','auth/invalid-credential':'Wrong name or password.','auth/invalid-login-credentials':'Wrong name or password.','auth/network-request-failed':'No connection. Check your internet.','auth/too-many-requests':'Too many tries. Wait a minute and try again.','auth/operation-not-allowed':'Account sign-in is currently unavailable.','auth/configuration-not-found':'Account sign-in is currently unavailable.','auth/operation-not-supported-in-this-environment':'Open the game from a web address (see SETUP.txt, hosting), not from a local file.'}[c])||('Sign-in failed ('+(c||(e&&e.message)||'error')+').')};
@@ -1091,7 +1090,7 @@ function hostLobby(){
   }catch(e){fail(e)}
  },fail);
 }
-function hostEnter(code,q,cup=null){const db=FB.db;NET={host:1,code,cup,questsEnabled:!!MATCH_OPTIONS.quests,conns:{},cm:{},refs:[],pres:{},seq:0,db,auto:q?{need:q,t0:Date.now()}:null};LB=[{n:acc.n,a:acc.a,t:acc.t||0,id:'host'}];
+function hostEnter(code,q,cup=null){const db=FB.db;NET={host:1,code,cup,quick:!!q,questsEnabled:!!MATCH_OPTIONS.quests,conns:{},cm:{},refs:[],pres:{},seq:0,db,auto:q?{need:q,t0:Date.now()}:null};LB=[{n:acc.n,a:acc.a,t:acc.t||0,id:'host'}];
  const conn=id=>NET.cm[id]||(NET.cm[id]={peer:id,n:0,send:m=>db.ref('rooms/'+code+'/out/'+id).set({n:++NET.seq,d:JSON.stringify(m)})});
  watch(NET,'in',s=>{const v=s.val()||{};for(const id in v){const m=v[id];if(!m||!m.d)continue;const c=conn(id);if(!Number.isSafeInteger(m.n)||m.n<=c.n)continue;c.n=m.n;let o;try{o=JSON.parse(m.d)}catch(e){continue}onHost(c,o)}});
  watch(NET,'pres',s=>{const v=s.val()||{};const old=NET.pres;NET.pres=v;for(const id in old)if(!v[id])peerGone(id)});
@@ -1122,7 +1121,7 @@ function peerGone(id){
  }
  render();bc(left);
 }
-function onHost(c,m){if(!m||typeof m!=='object')return;if(m.t==='hello'){if(NET.cup&&!NET.cup.seats.includes(c.peer)){c.send({t:'full'});return}if(m.protocol!==3){c.send({t:'version'});return}const seated=G?.P.find(x=>x.pid===c.peer);if(seated){seatBack(c,seated);return}if(G||LB.length>=4&&!LB.some(x=>x.id===c.peer)){try{c.send({t:'full'})}catch(e){}return}if(!LB.some(x=>x.id===c.peer)){LB.push({n:String(m.n).slice(0,14),a:AVG[m.a]?m.a:'p01',t:Math.max(0,Math.min(5,+m.tr||0)),id:c.peer,skins:knownSkins(m.skins),protocol:m.protocol||1});NET.conns[c.peer]=c}lobbyBC();if(NET.auto)autoCheck();return}
+function onHost(c,m){if(!m||typeof m!=='object')return;if(m.t==='hello'){if(NET.cup&&!NET.cup.seats.includes(c.peer)){c.send({t:'full'});return}if(m.protocol!==3){c.send({t:'version'});return}const seated=G?.P.find(x=>x.pid===c.peer);if(seated){seatBack(c,seated);return}if(G||LB.length>=4&&!LB.some(x=>x.id===c.peer)){try{c.send({t:'full'})}catch(e){}return}if(!LB.some(x=>x.id===c.peer)){LB.push({n:String(m.n).slice(0,20),a:AVG[m.a]?m.a:'p01',t:Math.max(0,Math.min(5,+m.tr||0)),id:c.peer,skins:knownSkins(m.skins),protocol:m.protocol||1});NET.conns[c.peer]=c}lobbyBC();if(NET.auto)autoCheck();return}
  const p=G&&G.P.find(x=>x.pid===c.peer);if(!p||!p.h)return;
  if(m.round!=null && (m.round!==G.round || m.matchId!==G.matchId))return;
  if(m.t==='quest'){selectPlayerQuest(p,m.id);return}
@@ -1135,7 +1134,7 @@ function onHost(c,m){if(!m||typeof m!=='object')return;if(m.t==='hello'){if(NET.
 function bc(sec){if(!NET||!NET.host||!G)return;Object.entries(NET.conns).forEach(([id,c])=>{const you=G.P.findIndex(p=>p.pid===id),p=G.P[you];if(!p)return;
  try{c.send({t:'snap',previousLeaders:G.previousLeaders,cup:G.cup,round:G.round,phase:G.phase,tiles:G.tiles,you,hold:p.hold||null,left:sec,questDay:G.questDay,questIds:G.questIds,questsEnabled:!!G.questsEnabled,questSelectionFinished:!!G.questSelectionFinished,matchId:G.matchId,P:G.P.map(x=>({...x,hold:null,rank:G.phase==='bid'?null:x.rank,bid:G.phase==='bid'&&x.pid!==id?null:x.bid,coins:x.pid===id?x.coins:null})),res:G.res.map(r=>({...r,p:G.P.indexOf(r.p)}))})}catch(e){}})}
 /* The room is gone. A finished match keeps its final standings; a Royal Cup table opens again from the Cup page. */
-function hostLeft(n){if(G?.phase==='end')return;if(n.cup){stop();G=null;A.cupReturn();return}netErr('The host closed the lobby.')}
+function hostLeft(n){if(G?.phase==='end'){n.closed=true;return}if(n.cup){stop();G=null;A.cupReturn();return}netErr('The host closed the lobby.')}
 function joinLobby(code,viaQ){code=(code||'').trim().toUpperCase();if(!/^[A-Z]{5}$/.test(code)){const input=$('#jc');if(input){input.setCustomValidity('Enter the five-letter room code.');input.reportValidity();input.oninput=()=>input.setCustomValidity('')}return}const attempt=connecting('Seeking the lobby…'),active=()=>pendingRoom===attempt&&acc?.uid===attempt.uid,fail=e=>{if(active())fbFail(e)};
  fbReady(()=>{if(!active())return;const db=FB.db,uid=acc.uid;db.ref('rooms/'+code+'/meta').once('value').then(s=>{if(!active())return;if(!s.exists())return netErr('No lobby with that code.');if(s.val().protocol!==3)return netErr('This table uses a different version of HexEmpire.');
   const n=NET={host:0,code,uid,hostUid:s.val().host,cup:s.val().cup||null,L:[],refs:[],db,n:0,sn:Date.now(),q:!!viaQ};const b='rooms/'+code,pr=db.ref(b+'/pres/'+uid);
@@ -1148,7 +1147,7 @@ function joinLobby(code,viaQ){code=(code||'').trim().toUpperCase();if(!/^[A-Z]{5
   watch(n,'pres/'+uid,s=>{if(s.exists()||!n.seated)return;n.seated=false;db.ref(b+'/meta').once('value').then(m=>{if(NET===n&&m.exists())return sit()}).catch(()=>{})});
   return sit().then(()=>{if(NET!==n)return;pendingRoom=null;if(!G)lobbyView()})}).catch(fail)},fail)}
 function onClient(m){if(!NET||!m||typeof m!=='object')return;if(m.t==='version'){netErr('Update HexEmpire to join this table.');return}if(m.t==='lobby'){NET.L=m.L;if(!G)lobbyView()}else if(m.t==='full')netErr('This lobby is full or already playing.');
- else if(m.t==='snap'){if(!Array.isArray(m.P)||!m.P[m.you]||!Array.isArray(m.tiles)||!Array.isArray(m.res))return;const sameMatch=G?.clientView&&G.matchId===m.matchId;
+ else if(m.t==='snap'){if(!Array.isArray(m.P)||!m.P[m.you]||!Array.isArray(m.tiles)||!Array.isArray(m.res)||!G&&NET.over&&NET.over===m.matchId)return;const sameMatch=G?.clientView&&G.matchId===m.matchId;
   if(sameMatch&&m.round<G.round)return;
   if(!sameMatch)applyCosmetics();
   const o=sameMatch?G:{},np=!sameMatch||m.round!==o.round||m.phase!==o.phase,P=m.P.map((p,i)=>({...p,me:i===m.you?1:0}));
@@ -1244,10 +1243,10 @@ let SETPREV='title',SH={tab:'store',page:0,sel:null};
 const CARDS=[{id:'bots',t:'vs 3 Bots',s:'Practice',a:'go',on:0},{id:'qm',t:'Quick Match',s:'Multiplayer',a:'qm',on:1},{id:'mk',t:'Create Lobby',s:'Invite friends',a:'mp',on:1},{id:'jn',t:'Join Lobby',s:'Enter a code',a:'jnm',on:1},{id:'hof',t:'Hall of Fame',s:'Top lords',a:'hof',on:0},{id:'shop',t:'Shop',s:'Spend Royal Gems',a:'shop',on:0}];
 function menu(edit){stop();G=null;VIEWP=null;if(edit)return profileCard();if(!acc)return titleScreen();return cardsScreen()}
 function titleScreen(){scr='title';stop();G=null;VIEWP=null;app.innerHTML=`<div id="title"><div class="tbox"><h1 class="logo"><img src="assets/ui/logo.webp" width="900" height="692" alt="HexEmpire"></h1><div class="tag">Auction · Build · Rule</div><button class="pri big" data-a="play">${iconSVG('castle',30)} Play</button><button class="big" data-a="settings">${iconSVG('settings',26)}Settings</button>${window.Capacitor?'<button class="big" data-a="exit">Exit</button>':''}</div></div>`}
-function choiceScreen(){scr='choice';app.innerHTML=`<div class="card pn"><h1>HexEmpire</h1><h2>Who goes there?</h2><button class="pri wide" data-a="${cfgOk(getCfg())?'auth':'setup'}">${iconSVG('crown',24)} Sign in / Create account</button><button class="wide" data-a="guest">${iconSVG('scroll',24)} Play as guest</button><button class="wide" data-a="home">Back</button><p class="how">Guests can play vs bots offline. Accounts keep progress and unlock online play.</p></div>`}
+function choiceScreen(){scr='choice';app.innerHTML=`<div class="card pn"><h1>HexEmpire</h1><h2>Who goes there?</h2><button class="pri wide" data-a="${cfgOk(getCfg())?'auth':'setup'}">${iconSVG('crown',24)} Sign in / Create account</button><button class="wide" data-a="guest">${iconSVG('scroll',24)} Play as guest</button><button class="wide" data-a="home">Back</button><p class="how">Guests play online at once. An account keeps your progress on every device.</p></div>`}
 function profileCard(){scr='profile';app.innerHTML=`<div class="card pn"><h1>HexEmpire</h1><h2>${acc?'Edit your guest profile':'Play as guest'}</h2><input type="text" id="nm" maxlength="14" placeholder="Your name" value="${esc(draft.n)}" aria-label="Your name"><div class="avs">${THEME.free.map(a=>`<button data-av="${a}" class="${a===draft.a||LEG[draft.a]===a?'on':''}" aria-label="Portrait">${av(a,56)}</button>`).join('')}</div><button class="pri" data-a="save">Continue</button><button data-a="${acc?'menu':'choice'}">Back</button></div>`}
 function cardsScreen(ns){scr='cards';stop();G=null;VIEWP=null;if(!acc)return titleScreen();const pr=prGet(),on=!!acc.uid,cfg=cfgOk(getCfg());
- const cards=CARDS.map(c=>{const lk=c.on&&!on;return `<button class="mcard${lk?' lk':''}" data-card="${c.id}" style="--order:${CARDS.indexOf(c)}" data-a="${lk?(cfg?'auth':'setup'):c.a}"><span class="cart">${c.art?`<img src="assets/ui/treasury/${c.art}.webp" alt="">`:c.id==='quests'?'<img class=quest-emblem src=assets/ui/quest-map.webp alt="Royal commission map">':c.id==='hof'?`<img class="hall-crown" src="assets/ui/hall-crown.webp" alt="Crown of the Hall of Fame">`:`<img src="${THEME.sprites[THEME.cards[c.id]]}" alt="">`}</span><b>${c.t}</b><small>${lk?'Sign in to unlock':c.s}</small>${lk?`<i class="lkb">${iconSVG('lock',26)}</i>`:''}</button>`}).join('');
+ const cards=CARDS.map(c=>{const lk=c.on&&!on;return `<button class="mcard${lk?' lk':''}" data-card="${c.id}" style="--order:${CARDS.indexOf(c)}" data-a="${lk?(cfg?'auth':'setup'):c.a}"><span class="cart">${c.art?`<img src="assets/ui/treasury/${c.art}.webp" alt="">`:c.id==='quests'?'<img class=quest-emblem src=assets/ui/quest-map.webp alt="Royal commission map">':c.id==='hof'?`<img class="hall-crown" src="assets/ui/hall-crown.webp" alt="Crown of the Hall of Fame">`:`<img src="${THEME.sprites[THEME.cards[c.id]]}" alt="">`}</span>${c.sign?`<em class="online-sign">${c.sign}</em>`:''}<b>${c.t}</b><small>${lk?'Sign in to unlock':c.s}</small>${lk?`<i class="lkb">${iconSVG('lock',26)}</i>`:''}</button>`}).join('');
  app.innerHTML=`<div id="mv" data-backdrop="${pr.t}"><div class="mtop pn"><button class="ib" data-a="home" aria-label="Home">${iconSVG('castle',26)}</button><button class="prof" data-a="myRuler" aria-label="Player profile">${av(acc.a,48,pr.t)}<span class="pn2"><b>${esc(acc.n)}</b></span></button><button class="rpw" data-a="glory" aria-label="Road to Glory"><span class="pt2" aria-label="${ARENAS[pr.t]}">${tierBadge(pr.t,24)}<small>${ARENAS[pr.t]}</small></span>${hbar(pr)}</button>${walletBar(pr)}<button class="ib" data-a="${on?'lo':(cfg?'auth':'setup')}">${on?'Sign out':'Sign in'}</button><button class="ib" data-a="settings" aria-label="Settings">${iconSVG('settings',26)}</button></div>
  <div class="cwrap"><button class="cnav l" data-a="carL" aria-label="Scroll cards left">‹</button><div class="carousel" id="car">${cards}</div><button class="cnav r" data-a="carR" aria-label="Scroll cards right">›</button></div>${treasureShelf(pr)}</div>`;
  realmCardsInit();carInit();if(on&&FB&&!ns){const u=acc.uid,previousProfile=JSON.stringify(acc.pr);FB.db.ref('users/'+u).once('value').then(x=>{const v=x.val();if(v&&acc&&acc.uid===u&&JSON.stringify(acc.pr)===previousProfile&&!G&&scr==='cards'){acc.st=v.st||acc.st;acc.pr=Object.assign(PR0(),v.pr||{});acc.t=acc.pr.t;cardsScreen(1)}}).catch(()=>{})}}
@@ -1508,5 +1507,6 @@ shopItems=function(){
 <script src="ui/conquest.js"></script>
 <script src="ui/season-languages.js"></script>
 <script src="ui/message-languages.js"></script>
+<script src="ui/online.js"></script>
 <script src="ui/warmup.js"></script>
 <script>boot();</script></body></html>

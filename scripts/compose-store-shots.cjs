@@ -7,12 +7,14 @@ const biome=(b,t)=>url(`assets/biomes/${b}-legendary-${t}.webp`.replace('/'+b+'-
 const art=t=>url('assets/ui/treasury/'+t+'.webp');
 // [file, capture, headline, line below, tint, ornaments for the corners]
 const SHOTS=[
+ ['9-online','7-menu','Play online','Real rivals on every device, one tap, no sign-up','#274a86',[['castle','emberwild'],['castle','ambercoast']]],
  ['2-build','5-placing','Build your kingdom','Connect matching land and multiply your crowns','#2f6b4a',[['castle','saffrondunes'],['castle','emberwild']]],
  ['3-auction','3-auction','Outbid your rivals','One secret bid. The boldest ruler picks first','#8a3b22',[['art','medal-1'],['art','key-4']]],
  ['4-conquest','2-conquest','Conquer 24 battles','Six lands, each with a twist of its own','#9a4a1c',[['castle','frostmarch'],['castle','emberwild']]],
  ['5-treasure','12-treasure','Open royal treasures','Chests, daily gifts and a lucky wheel','#7a5a16',[['art','chest-4'],['art','chest-3']]],
  ['6-designs','11-designs','Collect 280 designs','Seven biomes, from snowy peaks to golden dunes','#2a5d78',[['castle','jadehighlands'],['castle','ambercoast']]],
- ['7-victory','6-victory','Claim the crown','Win the battle and earn all three stars','#7a1f2b',[['art','badge-4'],['art','medal-1']]]];
+ ['7-victory','6-victory','Claim the crown','Win the battle and earn all three stars','#7a1f2b',[['art','badge-4'],['art','medal-1']]],
+ ['8-cup','13-cup','Win the Royal Cup','A tournament against other players, every evening','#8a2b2b',[['art','medal-1'],['art','badge-4']]]];
 const css=`*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{position:relative;font-family:Cinzel,serif;background:#111}
 .bg{position:absolute;inset:-60px;background:url("${url('marketing/trailer-source/hero.png')}") 70% 40%/cover;filter:blur(14px) saturate(1.15) brightness(.74)}
 .tint{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 0,color-mix(in srgb,var(--tint) 62%,transparent),color-mix(in srgb,var(--tint) 34%,#0a0f12e0) 78%)}

@@ -54,6 +54,6 @@ const finish=(id,pl,n,stars,extra={})=>({kind:'finish',id,owner:'u',sc:500,pl,re
   assert.match(await p.evaluate(()=>dealShareText({score:640,place:1})),/640/);
   // Visitors get their own language when it is fully translated.
   const es=await b.newContext({locale:'es-ES'}),q=await es.newPage();await q.route('https://**/*',r=>r.abort());await q.goto(pathToFileURL(path.resolve('index.html')).href);
-  assert.equal(await q.evaluate(()=>gameLanguage),'es');assert.equal(await q.locator('[data-a=play]').innerText(),'Jugar');
+  assert.equal(await q.evaluate(()=>gameLanguage),'es');assert.equal(await q.locator('[data-a=qm]').innerText(),'Jugar en línea');
   assert.deepEqual(errors,[]);console.log('Passed: campaign rewards, unlocks, map twists, coached first battle, sharing and language detection.');
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

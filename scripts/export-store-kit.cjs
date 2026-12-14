@@ -63,6 +63,8 @@ async function y8(browser){
       // A real legendary chest, opened through the game's own button.
       await page.evaluate(()=>{A.inventory();chestInfo(4)});await page.locator('#treasure-dialog [data-open-chest="4"]').first().click();
       await page.waitForTimeout(600);await shot('12-treasure',()=>{});
+      // Registration is open in the picture, a few minutes before the first match.
+      await page.evaluate(()=>{closeTreasure();treasuryOffset=WeeklyCup.onDate(Date.now())-300000-Date.now();A.cup()});if(name==='landscape')await page.setViewportSize({width:960,height:540});await shot('13-cup',()=>{});
       await context.close();
     }
   }

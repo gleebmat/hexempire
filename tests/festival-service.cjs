@@ -10,7 +10,7 @@ function ref(p){const parts=p.split('/').filter(Boolean);const r={get:async()=>s
 const handlers={},mockRequire=name=>({
  'firebase-functions/v2/https':{onCall:(opt,fn)=>fn,HttpsError:class extends Error{}},
  'firebase-functions/v2/scheduler':{onSchedule:(opt,fn)=>{scheduled=fn;return fn}},
- 'firebase-admin/app':{initializeApp(){}},'firebase-admin/database':{getDatabase:()=>({ref})},
+ 'firebase-admin/app':{initializeApp(){}},'firebase-admin/auth':{getAuth:()=>({})},'./portal-login.cjs':()=>async()=>{},'firebase-admin/database':{getDatabase:()=>({ref})},
  './cup.cjs':Cup,'./daily-cup.cjs':require('../server/functions/daily-cup.cjs'),'./shared/weekly-cup.js':require('../ui/weekly-cup.js'),'./shared/fortune-rules.js':require('../ui/fortune-rules.js'),'node:crypto':require('node:crypto')
 })[name];
 vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../server/functions/index.cjs'),'utf8'),{require:mockRequire,exports:handlers,process:{env:{}},Date:class extends Date{static now(){return now}}});

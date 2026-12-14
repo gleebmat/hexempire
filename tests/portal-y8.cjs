@@ -1,4 +1,4 @@
-// Y8 package: no outside login, link or server; the match clock and the sound rest while the player is elsewhere.
+// Y8 package: only the Y8 login and the game's own online service, no outside link; the match clock and the sound rest while the player is elsewhere.
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),{execFileSync}=require('node:child_process');
 (async()=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'hx-y8-'));
@@ -8,7 +8,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),http
   const b=await chromium.launch({args:['--mute-audio']});
   try{
     const p=await b.newPage({viewport:{width:1280,height:720},locale:'de-DE'}),bad=[],outside=new Set();
-    p.on('pageerror',e=>bad.push(e.message));p.on('request',r=>{const u=new URL(r.url());if(!['localhost'].includes(u.hostname)&&u.protocol.startsWith('http'))outside.add(u.hostname)});
+    p.on('pageerror',e=>bad.push(e.message));p.on('request',r=>{const u=new URL(r.url());if(!['localhost'].includes(u.hostname)&&u.protocol.startsWith('http')&&!/^https:..[a-z.]*y8\.com/.test(r.frame().url()))outside.add(u.hostname)});
     await p.addInitScript(()=>{window.focused=true;Document.prototype.hasFocus=()=>window.focused});
     await p.goto('http://localhost:'+server.address().port+'/');await p.waitForSelector('.logo img');
     assert.equal(await p.evaluate(()=>gameLanguage),'de','follows the browser language');
@@ -24,8 +24,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),http
     await p.evaluate(()=>{window.focused=true;dispatchEvent(new Event('focus'))});await p.waitForFunction(n=>ticks.length>n&&!musicAudio.paused,before);
     await p.evaluate(()=>{stop();G=null;A.credits()});assert.equal(await p.locator('a').count(),0,'credits are plain text');
     assert.match(await p.locator('.credits').innerText(),/incompetech\.com[\s\S]*creativecommons\.org\/licenses\/by\/4\.0/);
+    await p.evaluate(()=>menu());assert.deepEqual(await p.locator('.mcard').evaluateAll(l=>l.slice(0,2).map(x=>x.dataset.card)),['qm','cup'],'online and the tournament come first');assert.equal(await p.locator('.mtop .keep-progress').innerText(),'Anmelden');assert.equal(await p.locator('.google-signin,#pw').count(),0);
     await p.evaluate(()=>settingsScreen());assert.equal(await p.locator('a,[data-a=full]:visible,[data-a=linkGoogle]').count(),0);
-    assert.deepEqual([...outside].filter(h=>!/^fonts\.(googleapis|gstatic)\.com$/.test(h)),[],'talks to no outside server');assert.deepEqual(bad,[]);
-    console.log('Passed Y8 package: guest play, browser language, pause and silence without focus, plain credits, no outside servers.');
+    assert.deepEqual([...outside].filter(h=>!/^fonts\.(googleapis|gstatic)\.com$|^www\.gstatic\.com$|^cdn\.y8\.com$|\.y8\.com$|^(identitytoolkit|securetoken)\.googleapis\.com$|firebasedatabase\.app$/.test(h)),[],'talks only to Y8 and the online service');assert.deepEqual(bad,[]);
+    console.log('Passed Y8 package: guest play, browser language, pause and silence without focus, plain credits, only Y8 and the online service outside.');
   }finally{await b.close();server.close();fs.rmSync(dir,{recursive:true,force:true})}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -10,6 +10,8 @@ const sizes=[[1920,1080],[1366,768],[1280,720],[1201,700],[1100,700],[1024,768],
     await page.route('https://**/*',r=>r.abort());
     await page.goto(pathToFileURL(path.resolve('index.html')).href);
     await page.locator('[data-a=play]').first().click();
+    const signs=await page.evaluate(()=>{menu();return [...document.querySelectorAll('.mcard')].slice(0,3).map(c=>c.dataset.card+':'+(c.querySelector('.online-sign')?.textContent||'')).join()});
+    if(signs!=='qm:Multiplayer,cup:Daily tournament,conquest:')bad.push('online cards: '+signs);
     for(const rich of [false,true])for(const lang of await page.evaluate(()=>Object.keys(gameLanguages))){
       await page.evaluate(([lang,rich])=>{useLanguage(lang);menu();if(rich)document.querySelectorAll('.royal-wallet b').forEach((b,i)=>b.textContent=i<2?'12480':'24')},[lang,rich]);
       const found=await page.evaluate(()=>{

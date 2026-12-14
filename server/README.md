@@ -14,7 +14,7 @@ Use the Google account with deployment access to **hexempire-game**. The project
 firebase login
 node ../scripts/prepare-server.cjs
 npm --prefix functions install
-firebase deploy --only functions:hexdomino-festival:settleDailyRoyalCup,functions:hexdomino-festival:royalFestival --project hexempire-game
+firebase deploy --only functions:hexdomino-festival:settleDailyRoyalCup,functions:hexdomino-festival:royalFestival,functions:hexdomino-festival:portalLogin --project hexempire-game
 ```
 
 The targeted deploy publishes the daily settlement job and authenticated callable. Do not deploy the retained legacy weekly job. The default database is `hexempire-game-default-rtdb` in Europe-west1. Set `FESTIVAL_DATABASE_URL` in the Functions environment when using another database.

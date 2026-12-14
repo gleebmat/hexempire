@@ -1,6 +1,22 @@
 # HexEmpire — store listings and submission kit
 
-Prepared 13 December 2026. State on 14 December 2026: itch.io is public, CrazyGames and Y8 are in review. The live descriptions open with “Welcome, ruler! The land is for sale, and three rivals want it too.”; the portals hold the current wording.
+Prepared 13 December 2026, rewritten on 14 December 2026: online play comes first, the daily Royal Cup second, on every site. All versions share one pool of players: the website, itch.io, CrazyGames and Y8.
+
+**Login per site:** website and itch.io use a guest account, email or Google; CrazyGames uses the CrazyGames account (game ID 227259); Y8 uses the Y8 account (app ID in `ui/online.js`). Guests play online at once everywhere.
+
+**Opening of every description:**
+
+> Play online against real rulers with one tap. No sign-up needed!
+>
+> Four rulers, one market. Rank the tiles you want, place a secret bid and outsmart the others: the highest bidder picks first and pays in full, the last takes what is left for free. Fit every tile into your kingdom, connect matching land and finish with the most crowns.
+>
+> ONLINE: quick matches against other players on any device, or a private table with a code for your friends. If a seat stays empty, a bot takes it, so you never wait long.
+>
+> ROYAL CUP: the daily tournament. Five matches, new opponents every time, medals and double gems. It starts at 20:00 Vienna time, shown in your local time.
+>
+> SOLO: 24 conquest battles across six lands, daily quests, a daily deal, treasure chests and 280 designs to collect.
+>
+> Your progress is saved.
 
 Files in this folder:
 
@@ -18,7 +34,7 @@ Files in this folder:
 | `screenshots/portrait-*.jpg` | 1080×1920 real gameplay captures (phone), refreshed with `node scripts/export-store-kit.cjs` |
 | `screenshots/landscape-*.jpg` | 1920×1080 real gameplay captures (desktop) |
 
-Recommended screenshot set (5): `captioned/landscape-` 1-hero, 2-build, 3-auction, 4-conquest and 6-designs. Covers contain only the title, as CrazyGames requires. The trailer is `marketing/HexEmpire-trailer-1080p60.mp4`.
+Recommended screenshot set, in this order: `captioned/landscape-` 9-online, 8-cup, 3-auction, 2-build and 4-conquest. Covers contain only the title, as CrazyGames requires. The trailer is `marketing/HexEmpire-trailer-1080p60.mp4`.
 
 ---
 
@@ -27,7 +43,7 @@ Recommended screenshot set (5): `captioned/landscape-` 1-hero, 2-build, 3-auctio
 **Title:** HexEmpire
 
 **Short description / tagline (max ~100 chars):**
-Bid for land, connect your kingdom and conquer 24 battles in a medieval auction strategy game.
+Play online against real rulers: bid for land, build your kingdom and win the daily Royal Cup.
 
 **Classification:** Games · **Kind:** HTML · **Release status:** In development (beta) · **Pricing:** No payments
 
@@ -48,6 +64,9 @@ Bid for land, connect your kingdom and conquer 24 battles in a medieval auction 
 > Fit every tile into your 19-hex kingdom. Connected fields of wheat, forest, fish, iron and gold multiply their income, while workshops join every neighbouring group. Spend too much and you starve your treasury; bid too little and your rivals take the land you need.
 >
 > **Features**
+> - Online matches against real players with one tap, no sign-up, on phone and desktop
+> - The Royal Cup: a tournament every evening, five matches, medals (20:00 Vienna time, shown in your local time)
+> - Private tables with a code for your friends
 > - Conquest: 24 short battles across six lands, each with its own twist and three stars to earn
 > - A first battle that teaches you while you play — no reading required
 > - Classic nine-round matches against three bots with three difficulty levels
@@ -55,12 +74,11 @@ Bid for land, connect your kingdom and conquer 24 battles in a medieval auction 
 > - Five daily quests drawn from fifty objectives, with crowns and Royal Gems as rewards
 > - Daily gifts, a daily spin, treasure chests and keys
 > - 280 terrain and kingdom designs across seven biomes and five rarities, plus collectable ruler portraits
-> - Online play and the Daily Royal Cup with a free account (20:00 Vienna time, shown in your local time)
 > - Plays on laptops, tablets and phones, in landscape or portrait
 >
 > **Controls:** tap or click. R rotates a tile, Esc goes back, F toggles fullscreen.
 >
-> **Progress:** guest progress is saved in this browser. Create a free account to keep progress across devices and play online.
+> **Progress:** guests play online at once. Press *Save progress* to turn the guest into a free account and continue on every device.
 >
 > HexEmpire is a beta. Feedback is very welcome in the comments or through *Rate the game* in the main menu.
 >
@@ -74,7 +92,7 @@ Bid for land, connect your kingdom and conquer 24 battles in a medieval auction 
 3. **YOU:** under *Uploads* choose `HexEmpire-itch.zip` and tick *This file will be played in the browser*.
 4. Set the embed options above. Leave *Visibility* on **Draft** and press *Save*.
 5. Open the draft page on your phone and desktop: tutorial, sound after the first tap, one full match, close and reopen (the guest save must still be there), email sign-in.
-6. Google sign-in inside itch.io needs `html-classic.itch.zone` added under Firebase Console → Authentication → Settings → Authorized domains. Until then, tell players to use email or the main website for Google.
+6. Google sign-in inside itch.io works because `html-classic.itch.zone` is listed under Firebase Console → Authentication → Settings → Authorized domains.
 7. **YOU:** switch visibility to *Public* when you are satisfied.
 
 ---
@@ -85,12 +103,12 @@ Bid for land, connect your kingdom and conquer 24 battles in a medieval auction 
 
 > Important: CrazyGames already hosts a different, well-known 2009 game called **Hex Empire**. Their [gameplay requirements](https://docs.crazygames.com/requirements/gameplay/) ask for an original game name, so the name may be questioned. The owner decided on 13 December 2026 to keep **HexEmpire**. If a reviewer asks for a change, offer a subtitle such as “HexEmpire: Crown Auction”.
 
-**Category:** Strategy (secondary: Board / Puzzle) · **Tags:** auction, hex, medieval, kingdom, board game, strategy, tile placement, singleplayer
+**Category:** Strategy (secondary: Board / Puzzle) · **Tags:** auction, hex, medieval, kingdom, board game, strategy, tile placement, multiplayer
 
 **Orientation / devices:** Desktop and mobile; **landscape and portrait** are both supported. The package fills every CrazyGames frame size from 800×450 to 1920×1080.
 
 **Short description:**
-Bid for land, connect your kingdom and conquer 24 battles in a medieval auction strategy game.
+Play online against real rulers: bid for land, build your kingdom and win the daily Royal Cup.
 
 **Description:**
 
@@ -107,7 +125,7 @@ Bid for land, connect your kingdom and conquer 24 battles in a medieval auction 
 2. *Submit a game* → HTML5. Enter the name, the descriptions, the category, the tags and the controls above.
 3. Upload the three covers and both preview videos from this folder.
 4. **YOU:** upload `HexEmpire-crazygames-basic.zip` (the root contains `index.html`).
-5. Use their *Preview* to check desktop and a phone: loading, the first battle (one click from the title), the campaign map, the mute button, the guest save after a reload. The package has no external login, no fullscreen button, no app-store links and offers only the 11 complete languages.
+5. Use their *Preview* to check desktop and a phone: loading, the first battle (one click from the title), the campaign map, the mute button, the guest save after a reload. The only login is the CrazyGames account; there is no fullscreen button, there are no app-store links and offers only the 11 complete languages.
 6. Choose the **non-exclusive** option and read the agreement before accepting.
 7. **YOU:** press *Submit for review*. Their QA answers with a round of feedback.
 
@@ -117,7 +135,7 @@ Bid for land, connect your kingdom and conquer 24 battles in a medieval auction 
 
 **Where:** https://developer.y8.com (an account is needed; create a studio first; logo: `marketing/brand/studio-logo-1000.png`). **Package:** `HexEmpire-y8.zip` · **Media:** the `y8` folder · **Scaling:** adapts to any size · **Controls:** mouse and touch
 
-**Title:** HexEmpire · **Category:** Strategy · **Tags:** strategy, board, medieval, hex, turn based, 1 player
+**Title:** HexEmpire · **Category:** Strategy · **Tags:** strategy, board, medieval, hex, turn based, multiplayer, online
 
 **Description:** the CrazyGames description above. **Instructions:** Click or tap to rank the four tiles, set your bid and place the tile you win next to your kingdom. Matching land that touches multiplies. R rotates a tile.
 

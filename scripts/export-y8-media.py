@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]; KIT = ROOT / 'marketing/store-kit'; 
 def save(im, size, name): im.convert('RGB').resize(size, Image.LANCZOS).save(OUT / f'{name}.jpg', quality=92, subsampling=0)
 for shot in sorted((ROOT / 'output/y8').glob('*.png')):
     kind = shot.stem.split('-')[0]; save(Image.open(shot), (1280, 720) if kind == 'wide' else (760, 570), shot.stem)
-for i, name in enumerate(('1-hero', '2-build', '4-conquest'), 1):
+for i, name in enumerate(('9-online', '8-cup', '3-auction'), 1):
     for kind in ('landscape', 'portrait'): (OUT / f'promo-{kind}-{i}.jpg').write_bytes((KIT / 'captioned' / f'{kind}-{name}.jpg').read_bytes())
 # Uncut recordings: Y8 does not accept trailers or edited clips.
 for scene, name in (('play', 'gameplay-1920x1080'), ('play43', 'gameplay-960x720')):

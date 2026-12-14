@@ -8,9 +8,9 @@ const assert=require('node:assert'),{chromium}=require('playwright'),path=requir
     await page.goto(pathToFileURL(path.resolve('index.html')).href);
     await page.evaluate(()=>{S.set('hx',{n:'Guest',a:'p04'});S.set('hxg',{d:777,rp:120,t:0,conquest:{b1:7,b2:3}})});await page.reload();
     const result=await page.evaluate(async({existing,refuse})=>{
-      let stored=existing,writes=0,changed;
+      let stored=existing,writes=0,changed=u=>heard.forEach(f=>f(u));const heard=[];
       const ref=()=>({transaction:f=>{writes++;const next=f(stored);if(refuse&&next.pr.d===777)return Promise.reject({code:'PERMISSION_DENIED'});stored=JSON.parse(JSON.stringify(next));return Promise.resolve({snapshot:{val:()=>stored}})},on(){},once:()=>Promise.resolve({val:()=>null}),off(){}});
-      FB={auth:{onAuthStateChanged:f=>{changed=f}},db:{ref}};REG={n:'Newcomer',a:'p02'};hookAuth();changed({uid:'u1'});
+      FB={auth:{onAuthStateChanged:f=>{heard.push(f)}},db:{ref}};REG={n:'Newcomer',a:'p02'};hookAuth();changed({uid:'u1'});
       await new Promise(r=>setTimeout(r,300));return {stored,writes,local:S.get('hxg'),gems:acc.pr.d,uid:acc.uid,stars:Fortune.conquestStars(acc.pr)};
     },{existing,refuse});
     await page.close();assert.deepStrictEqual(errors,[]);return result;

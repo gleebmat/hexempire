@@ -3,6 +3,7 @@ const {onCall,HttpsError}=require('firebase-functions/v2/https');
 const {onSchedule}=require('firebase-functions/v2/scheduler');
 const {initializeApp}=require('firebase-admin/app');
 const {getDatabase}=require('firebase-admin/database');
+const {getAuth}=require('firebase-admin/auth');
 const {createHash}=require('node:crypto');
 const Cup=require('./cup.cjs');
 const config=JSON.parse(process.env.FIREBASE_CONFIG||'{}');
@@ -57,6 +58,9 @@ async function pay(s,now){
   for(let i=0;i<tasks.length;i+=12)await Promise.all(tasks.slice(i,i+12).map(task=>task()));
   if(now>=Cup.clock(now,s.start).end+Cup.minute&&!s.closed)await eventRef(s.start).child('closed').set(true);
 }
+// Players of CrazyGames and Y8 sign in with their account there; the site itself confirms the player.
+const portalLogin=require('./portal-login.cjs');
+exports.portalLogin=onCall({invoker:'public',region:'us-central1',maxInstances:4,minInstances:0,memory:'256MiB',cpu:1,concurrency:40,timeoutSeconds:30},request=>portalLogin({db,auth:getAuth(),fail})(request));
 // Browsers must be able to reach the endpoint; the sign-in check below decides who may play.
 exports.royalFestival=onCall({invoker:'public',region:'us-central1',maxInstances:2,minInstances:0,memory:'256MiB',cpu:'gcf_gen1',timeoutSeconds:60},async request=>{
   const uid=request.auth?.uid;if(!validId(uid))fail('unauthenticated','Sign in to enter the festival.');

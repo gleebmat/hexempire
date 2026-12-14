@@ -42,11 +42,16 @@ A.doauth=()=>{
   draft.n=($('#newname')?.value.trim()||draft.n||'Ruler').slice(0,20);REG=up?{n:draft.n,a:draft.a||'p01'}:null;
   busy(up?'Writing your name in the royal book…':'Opening the gates…');
   fbReady(()=>{
-    const action=up?FB.auth.createUserWithEmailAndPassword(email,password):FB.auth.signInWithEmailAndPassword(email,password);
-    action.then(result=>{draft.pw='';if(up)result.user.sendEmailVerification().catch(()=>{})}).catch(e=>{REG=null;authScreen(e.code==='auth/email-already-in-use'?'An account already uses that email. Sign in instead.':authErr(e))});
+    // A guest who creates an account keeps the same player ID and everything won so far.
+    const guest=up&&FB.auth.currentUser?.isAnonymous?FB.auth.currentUser:null,look={...REG};
+    const action=guest?guest.linkWithCredential(firebase.auth.EmailAuthProvider.credential(email,password)):up?FB.auth.createUserWithEmailAndPassword(email,password):FB.auth.signInWithEmailAndPassword(email,password);
+    action.then(result=>{draft.pw='';if(up)result.user.sendEmailVerification().catch(()=>{});if(guest)guestBecameAccount(look.n,look.a)}).catch(e=>{REG=null;authScreen(e.code==='auth/email-already-in-use'?'An account already uses that email. Sign in instead.':authErr(e))});
   },e=>authScreen(String(e)));
 };
-A.google=()=>{if(portalBuild)return;fbReady(()=>{const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});FB.auth.signInWithPopup(provider).catch(e=>authScreen(authErr(e)))},e=>authScreen(String(e)))};
+A.google=()=>{if(portalBuild)return;fbReady(()=>{const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});const guest=FB.auth.currentUser?.isAnonymous?FB.auth.currentUser:null;
+  // A Google account that already plays HexEmpire opens its own progress.
+  const entry=guest?guest.linkWithPopup(provider).then(result=>guestBecameAccount(result.user.providerData?.[0]?.displayName),e=>{if(e.code!=='auth/credential-already-in-use'||!e.credential)throw e;return FB.auth.signInWithCredential(e.credential)}):FB.auth.signInWithPopup(provider);
+  entry.catch(e=>authScreen(authErr(e)))},e=>authScreen(String(e)))};
 A.resetPassword=()=>{const email=$('#un').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return authScreen('Enter your email address first. Old player-name accounts need support.');fbReady(()=>FB.auth.sendPasswordResetEmail(email).then(()=>authScreen('If that email has an account, a reset link is on its way.')).catch(e=>authScreen(authErr(e))),e=>authScreen(String(e)))};
 const settingsBeforeAccountLink=settingsScreen;
 settingsScreen=function(){settingsBeforeAccountLink();const user=FB?.auth?.currentUser;
@@ -57,15 +62,9 @@ A.linkGoogle=async()=>{const user=FB?.auth?.currentUser;if(!user||user.uid!==acc
   catch(e){treasureMessage('Could not link Google',e.code==='auth/credential-already-in-use'?'That Google account already belongs to another profile. Sign in with your existing method; no progress has been moved.':authErr(e))}
 };
 
-// Basic portal review builds offer guest practice without external login or links.
-A.portalGuest=()=>{if(!acc||acc.uid){acc=S.get('hx')||{n:'Ruler',a:'p01'};acc.pr=Object.assign(PR0(),S.get('hxg')||{})}menu()};
-if(portalBuild){
-  fbReady=(ok,fail)=>{fail?.('portal')};
-  A.auth=A.play=A.portalGuest;A.lo=()=>menu();
-  choiceScreen=A.portalGuest;
-  for(let i=CARDS.length-1;i>=0;i--)if(['qm','mk','jn','cup'].includes(CARDS[i].id))CARDS.splice(i,1);
-  const portalCards=cardsScreen;cardsScreen=function(ns){portalCards(ns);for(const b of app.querySelectorAll('[data-a=auth],[data-a=lo],[data-a=setup]'))b.remove()};
-}
+// Portal builds know no outside login: ui/online.js uses the account of CrazyGames or Y8.
+A.portalGuest=()=>{if(!acc){acc=S.get('hx')||{n:'Ruler',a:'p01'};acc.pr=Object.assign(PR0(),S.get('hxg')||{})}menu()};
+if(portalBuild){A.play=A.portalGuest;choiceScreen=A.portalGuest}
 // Refresh daily views when a tab stays open over midnight. Never replace a match.
 let visibleDay=Fortune.day(treasureTime());
 function refreshDailyView(){const now=Fortune.day(treasureTime());if(now===visibleDay||G||fortuneBusy)return;visibleDay=now;({cards:()=>cardsScreen(true),spin:spinScreen,gifts:giftScreen,particles:particleScreen,deal:dealScreen,quests:questsScreen,shopHub:shopHub}[scr])?.()}

@@ -23,6 +23,7 @@ The latest completed work is the logo, the store material and a new trailer made
 | `server/functions/daily-cup.cjs`, `index.cjs` | Server settlement and callable services |
 | `ui/guide.js`, `languages.js`, `extra-languages.js`, `deutsch.js` | Tutorial and localization |
 | `ui/web-release.*`, `web-ads.js`, `portal-config.js` | Web account/publishing/portal behavior and disabled ad hooks |
+| `ui/online.js` | One-tap online play: hidden guest account (Firebase Anonymous sign-in), turning the guest into a lasting account with the same player ID, sign-in with the CrazyGames or Y8 account, and the online-first title and menu |
 | `ui/portal-store.js` | CrazyGames package only: keeps the saves in their Data module. `prepare-web-release.py` points `localStorage` to it and holds the game scripts back until the progress is loaded |
 | `portrait.html`, `ui/portrait-release.*` | Published full-window shell (the game adapts to desktop, portrait and landscape) and compact phone menus |
 | `scripts/prepare-web-release.py`, `firebase.web.json` | Website/portal packaging and Hosting deployment config |
@@ -49,6 +50,8 @@ Realtime Database includes private user profiles under users, public profile dis
 ## Daily Royal Cup
 
 Current code: daily 20:00 Europe/Vienna, registration 19:45–20:10, daylight-saving aware, displayed in the player's time zone. Five matches reshuffle entrants; Master bots fill missing seats. Sum of crowns determines standings, with ties and medal/reward receipts handled in the rules. Human scorecards use majority confirmation, with a two-minute fallback to a majority of the rulers who stayed when others leave (see `server/README.md`); this is not trusted move replay or protection from collusion. Matches have a 16-minute deadline. A registered player in a menu is taken to the Cup when it starts; elsewhere a herald banner calls them to their seat.
+
+`portalLogin` (`server/functions/portal-login.cjs`) changes a CrazyGames or Y8 sign-in proof into a HexEmpire account (`cg-…` or `y8-…`) and moves the progress of a guest into it when that account is new. It checks that the proof belongs to this game: CrazyGames game ID and Y8 app ID are constants there; the Y8 app ID is also in `ui/online.js`. The function's service account needs the role *Service Account Token Creator* on itself. `tests/online.cjs` covers the whole path.
 
 `settleDailyRoyalCup` checks every five minutes during hours 19–23 Vienna time, minimum zero instances and maximum one. `royalFestival` is the retained callable, maximum two instances. The legacy weekly `settleRoyalCup` export remains for compatibility; do not deploy it casually. `LAUNCH.md` records successful deployment on 24 November; this guide is not a new live-console verification.
 

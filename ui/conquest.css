@@ -535,3 +535,30 @@ body:not(:has(#gv)) .round-ribbon{display:none}
   :root[data-ui] #app #gv .phase-place>aside .pr:not(.me) .oh{gap:4px}
   :root[data-ui] #app #gv .phase-place>aside .pr:not(.me) .oh b{font-size:13.5px}
 }
+
+/* Sign on the cards that lead to real opponents. */
+:root[data-ui] #app .mcard .online-sign{position:relative;z-index:2;max-width:100%;padding:4px 12px;border:1px solid #ecc47b;border-radius:6px;background:linear-gradient(#8f3a2c,#6a241b);color:#fff2cd;font:600 14px/1.25 system-ui,"Segoe UI",sans-serif;text-align:center;box-shadow:0 2px 6px #0006}
+@media(max-height:520px){:root[data-ui] #app .mcard .online-sign{padding:2px 8px;font-size:12px}}
+/* Online play leads on the title; the daily tournament stands right below it. */
+:root[data-ui] #app #title .play-online{font-size:23px;min-height:64px}
+:root[data-ui] #app #title .cup-banner{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:0;padding:6px 16px;text-align:start;border:1px solid #d8ae5c;border-radius:10px;background:linear-gradient(90deg,#5a1f1ce8,#2a1a16d9);color:#ffedc3}
+.cup-banner img{width:42px;height:42px;object-fit:contain;flex:none}
+.cup-banner span{display:flex;flex-direction:column;min-width:0}
+.cup-banner b{font:700 18px/1.2 Georgia,serif;color:#ffe3a0}
+.cup-banner small{font-size:14px;line-height:1.3;color:#f3ddb2}
+:root[data-ui] #app #title .title-more{display:flex;gap:10px;width:100%}
+:root[data-ui] #app #title .title-more button.big{flex:1 1 0;width:auto;min-width:0;margin:0;padding-inline:8px;font-size:16px;min-height:46px;height:auto}
+:root[data-ui] #app #title .play-online{width:100%;margin:0}
+.queue-cup{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px}
+.queue-cup img{width:30px;height:30px;object-fit:contain}
+.keep-note{max-width:34em;margin:8px auto}
+@media(max-height:480px){
+  :root[data-ui] #app #title .tbox{gap:6px}
+  :root[data-ui] #app #title .logo img{width:min(100%,calc(36vh * 1.3))}
+  :root[data-ui] #app #title .tag{display:none}
+  :root[data-ui] #app #title .play-online{min-height:54px;height:54px}
+  :root[data-ui] #app #title .cup-banner{min-height:46px;padding-block:3px}
+  .cup-banner img{width:34px;height:34px}
+}
+@media(max-width:600px){:root[data-ui] #app #title .title-more{flex-wrap:wrap;gap:8px}:root[data-ui] #app #title .title-more button.big{flex:1 1 auto;font-size:15px;padding-inline:9px}:root[data-ui] #app #title .title-more svg{display:none}}
+@media(max-height:480px) and (max-width:760px){:root[data-ui] #app #mv .shelf-chest span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}

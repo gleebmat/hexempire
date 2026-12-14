@@ -2,7 +2,7 @@
 let cupInviteFocus=null;
 function closeCupInvitation(){const el=document.getElementById('cup-invitation');if(!el)return;el.remove();app.inert=false;if(cupInviteFocus?.isConnected)cupInviteFocus.focus({preventScroll:true})}
 function maybeCupInvitation(){
- if(window.HEX_TEST_NO_INVITE||scr!=='cards'||G||guideDialog||document.getElementById('cup-invitation')||portalBuild)return;
+ if(window.HEX_TEST_NO_INVITE||scr!=='cards'||G||guideDialog||document.getElementById('cup-invitation'))return;
  const localDay=new Date().toLocaleDateString('en-CA'),key='hx-cup-invitation-'+(acc?.uid||'guest');
  if(S.get(key)===localDay)return;
  const today=WeeklyCup.onDate(treasureTime()),stamp=treasureTime()>today+600000?WeeklyCup.nextStart(today):today;
