@@ -89,7 +89,9 @@ function fakeFirebase({uid}){
   const conn=Math.random().toString(36).slice(2),handlers=new Map();let serial=0,opened=null;
   const ask=async(...a)=>{await(opened||=window.__db(conn,'hello'));return window.__db(conn,...a)};
   const plain=v=>{const walk=x=>{if(x===undefined)throw Error('value argument contains undefined');if(typeof x==='function'||typeof x==='number'&&!isFinite(x))throw Error('invalid value');if(x&&typeof x==='object')Object.values(x).forEach(walk)};walk(v);return JSON.parse(JSON.stringify(v))};
-  const snap=v=>({val:()=>v==null?null:structuredClone(v),exists:()=>v!=null,forEach:fn=>{Object.values(v||{}).forEach(x=>fn(snap(x)))}});
+  // Firebase returns gaps in a list as real gaps; the bridge between test and page fills them with undefined.
+  const gaps=v=>{if(v&&typeof v==='object')for(const k of Object.keys(v))if(Array.isArray(v)&&v[k]===undefined)delete v[k];else gaps(v[k]);return v};
+  const snap=v=>({val:()=>v==null?null:structuredClone(gaps(v)),exists:()=>v!=null,forEach:fn=>{Object.values(v||{}).forEach(x=>fn(snap(x)))}});
   window.__emit=(id,v)=>handlers.get(id)?.(snap(v));
   const ref=(p='')=>({
     child:k=>ref(p+'/'+k),once:async()=>{if(p==='.info/serverTimeOffset')return snap(await(opened||=window.__db(conn,'hello')));return snap(await ask('get',p))},
@@ -98,7 +100,7 @@ function fakeFirebase({uid}){
     transaction:async fn=>{
       let current=null;
       for(let i=0;i<25;i++){
-        const next=fn(current==null?null:structuredClone(current));
+        const next=fn(current==null?null:structuredClone(gaps(current)));
         if(next===undefined){if(i||current!=null)return{committed:false,snapshot:snap(current)};current=await ask('get',p);if(current==null)return{committed:false,snapshot:snap(null)};continue}
         const r=await ask('swap',p,plain(next),JSON.stringify(current));if(r.done)return{committed:true,snapshot:snap(r.current)};current=r.current;
       }
