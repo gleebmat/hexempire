@@ -1,0 +1,17 @@
+{
+  "rules": {
+    "stats": {
+      ".read": false,
+      "$day": {
+        ".validate": "$day.matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/)",
+        "$site": {
+          ".validate": "$site.matches(/^(web|itch|crazygames|y8|android)$/)",
+          "$event": {
+            ".write": "$event.matches(/^(open|online|cup)$/)",
+            ".validate": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+          }
+        }
+      }
+    }
+  }
+}

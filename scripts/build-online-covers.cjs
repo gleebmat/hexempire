@@ -1,0 +1,32 @@
+// Store covers that say "Play online": the key art, the logo, a ribbon and four rival portraits.
+// Usage: node scripts/build-online-covers.cjs [name]   Writes into marketing/store-kit (and the website share picture).
+const {execFileSync}=require('node:child_process'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright');
+const ROOT=path.join(__dirname,'..'),KIT=path.join(ROOT,'marketing/store-kit'),BG=path.join(ROOT,'output/cover-bg');
+// centre/zoom of the art and the dark patch behind the logo come from scripts/build-covers.py; logo/rib: x, y, width as parts of the frame.
+const wide={art:[[.5,.5],1,[.32,.52,.66,.58]],logo:[.32,.35,.42],rib:[.32,.73,.46],seats:[.32,.89],p:14,tag:''};
+// CrazyGames allows no text but the title on its covers, so its covers stay as scripts/build-covers.py makes them.
+const SIZES={
+  'wide-cover-1280x720':{w:1280,h:720,...wide},
+  'share-1200x630':{w:1200,h:630,...wide,out:path.join(ROOT,'assets/ui/share.jpg')},
+  'banner-1024x500':{w:1024,h:500,...wide,art:[[.5,.42],1,[.33,.52,.7,.58]],logo:[.33,.34,.38],rib:[.33,.72,.44],seats:[.33,.89],p:14},
+  'itch-cover-630x500':{w:630,h:500,art:[[.74,.46],1.02,[.5,.56,.72,.58]],logo:[.5,.32,.60],rib:[.5,.74,.82],seats:[.5,.90],p:14},
+  'y8/card-760x570':{w:760,h:570,art:[[.74,.46],1,[.5,.56,.72,.58]],logo:[.5,.32,.58],rib:[.5,.74,.80],seats:[.5,.90],p:14},
+};
+const only=process.argv[2];
+(async()=>{
+  fs.mkdirSync(BG,{recursive:true});
+  const jobs=Object.entries(SIZES).filter(([n])=>!only||n.includes(only));
+  const py=`import sys,json;sys.path.insert(0,'scripts');from importlib import import_module as m;c=m('build-covers').cover
+for n,w,h,a in json.loads(sys.argv[1]):c((w,h),tuple(a[0]),a[1],None,tuple(a[2])).save(sys.argv[2]+'/'+n.replace('/','-')+'.jpg',quality=95)`;
+  execFileSync('python',['-c',py,JSON.stringify(jobs.map(([n,s])=>[n,s.w,s.h,s.art])),BG],{cwd:ROOT,stdio:'inherit'});
+  const browser=await chromium.launch(),page=await browser.newPage();
+  for(const[n,s]of jobs){
+    await page.setViewportSize({width:s.w,height:s.h});
+    const l={logo:s.logo,rib:s.rib,seats:s.seats,p:s.p,tag:s.tag||'',t:s.t||4,tagAt:s.tagAt};
+    const url='file:///'+path.join(ROOT,'marketing/cover/online-cover.html').replace(/\\/g,'/')+`?w=${s.w}&h=${s.h}&bg=${encodeURIComponent('../../output/cover-bg/'+n.replace('/','-')+'.jpg')}&l=${encodeURIComponent(JSON.stringify(l))}`;
+    await page.goto(url);await page.waitForSelector('body[data-ready]');
+    const out=s.out||path.join(KIT,n+'.jpg');
+    await page.locator('#c').screenshot({path:out,type:'jpeg',quality:92});console.log('made',path.relative(ROOT,out));
+  }
+  await browser.close();
+})().catch(e=>{console.error(e);process.exitCode=1});

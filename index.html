@@ -994,7 +994,7 @@ const firebaseConfig = {
     appId: "1:373799459565:web:bb1210a8391c969457cae4"
   };
 /* ====== END OF FIREBASE CONFIG ====== */
-const TM={bid:30,res:7,place:30,sum:9},QT={fill:15000,solo:35000,wait:12000};
+const TM={bid:30,res:7,place:30,sum:9},QT={fill:15000,solo:15000,wait:12000};
 let FB=null,fbQ=null,AUTHCB=null,scr='menu',AUTHM='in',REG=null,Q=null;
 const CODE=()=>Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[rnd(24)]).join('');
 const b64u=s=>btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -1507,6 +1507,6 @@ shopItems=function(){
 <script src="ui/conquest.js"></script>
 <script src="ui/season-languages.js"></script>
 <script src="ui/message-languages.js"></script>
-<script src="ui/online.js"></script>
+<script src="ui/online.js"></script><script src="ui/visit-stats.js"></script>
 <script src="ui/warmup.js"></script>
 <script>boot();</script></body></html>

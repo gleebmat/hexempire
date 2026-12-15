@@ -20,6 +20,8 @@ Prepared 13 December 2026, rewritten on 14 December 2026: online play comes firs
 
 **State, 14 December 2026:** website and itch.io are live with online play; CrazyGames build `cde6b7f9` was submitted for review (multiplayer, private lobbies and instant multiplayer ticked; tags 2D, Building, Brain, Management, Battle); Y8 build 003 (1.1.0) was submitted for review, login and an online match checked there.
 
+**16 December 2026:** website and itch.io carry the update with the visit counter and the 15-second bot wait (CrazyGames and Y8 keep their submitted builds until their reviews end). itch.io lists server-based online for 1-4 players in 11 languages. The "Play online" covers (`scripts/build-online-covers.cjs`) are on itch.io, the website share picture and the Y8 game card. CrazyGames covers stay title-only, because its rules allow no other text. Y8 list thumbnails must show gameplay.
+
 Files in this folder:
 
 | File | Use |

@@ -18,6 +18,7 @@ def cover(size, centre, zoom, logo, dark):
     shade = 1 - dark[3] * np.exp(-r ** 2 * 1.3); edge = np.hypot(xx / W - .5, yy / H - .5); shade *= 1 - .42 * np.clip((edge - .42) / .34, 0, 1)
     a = np.asarray(im, np.float32) * shade[..., None]; a[..., 2] += (1 - shade) * 10
     im = Image.fromarray(a.clip(0, 255).astype(np.uint8)).convert('RGBA')
+    if logo is None: return im.convert('RGB').resize(size, Image.LANCZOS)
     lw = int(logo[2] * W); mark = LOGO.resize((lw, LOGO.height * lw // LOGO.width), Image.LANCZOS)
     at = (int(logo[0] * W - lw / 2), int(logo[1] * H - mark.height / 2))
     glow = Image.new('RGBA', im.size); glow.paste((255, 196, 96, 255), at, mark.getchannel('A')); glow = glow.filter(ImageFilter.GaussianBlur(W * .022)); glow.putalpha(glow.getchannel('A').point(lambda v: int(v * .55)))
