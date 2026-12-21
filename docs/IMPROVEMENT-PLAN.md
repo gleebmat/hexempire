@@ -27,7 +27,7 @@ This plan is based on playing the game as a brand-new player (21 December 2026),
 
 ### 3. A calmer first screen
 
-- In the first match, hide what is not needed yet: the star and goal chips, the workshop label, and the 0 % row.
+- In the first match, hide what is not needed yet (the star and goal chips, the workshop label) and explain the 100/50/25/0 % column in one hint the first time it matters.
 - Show the round banner before the priority list appears, not on top of it.
 - Suggest a bid in the first match (the slider starts at 0 today), so the first auction teaches something.
 
