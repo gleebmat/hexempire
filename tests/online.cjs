@@ -65,7 +65,7 @@ login(){sessionStorage.setItem('y8',1);user={pid:55,nickname:'LadyOfY8'};setTime
   async function visit(base,{size={width:1280,height:720}}={}){
     const c=await b.newContext({viewport:size,locale:'en-US',reducedMotion:'reduce'}),p=await c.newPage();p.on('pageerror',e=>bad.push(e.message));
     await p.exposeFunction('dbGet',at);await p.exposeFunction('dbPut',(k,v)=>{put(k,v)});
-    await p.addInitScript(()=>{window.HEX_TEST_NO_INVITE=true});await p.addInitScript(fakeFirebase);
+    await p.addInitScript(()=>{window.HEX_TEST_NO_INVITE=true;if(!window.HEX_TEST_NEW_RULER)localStorage.setItem('hxwarm','true')});await p.addInitScript(fakeFirebase);
     await p.route('https://**/*',async r=>{const u=r.request().url();
       if(u.includes('crazygames-sdk'))return r.fulfill({contentType:'text/javascript',body:crazyKit});
       if(u.includes('cdn.y8.com'))return r.fulfill({contentType:'text/javascript',body:y8Kit});

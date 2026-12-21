@@ -586,3 +586,9 @@ body:not(:has(#gv)) .round-ribbon{display:none}
   :root[data-ui] #app .tournament-page .cup-enter{margin:6px 0;gap:4px}
   :root[data-ui] #app .tournament-page .cup-enter button{min-height:44px;font-size:17px}
 }
+/* The warm-up before online play, and the goal under the first hint (ui/first-match.js). */
+.coach-line .coach-goal{display:block;margin-top:2px;font:600 .74em/1.3 Georgia,serif;color:#6b4a22}
+.coach-line .warmup-tag{flex:none;padding:3px 10px;border-radius:12px;background:#7a1f16;color:#ffe2a8;font:700 .72em/1.2 Georgia,serif;letter-spacing:.04em;text-transform:uppercase}
+.coach-line .warmup-skip{flex:none;min-height:30px;padding:3px 12px;border-radius:15px;border:1.5px solid #a77a35;background:#fff6dc;color:#5a3716;font:600 .72em/1.2 Georgia,serif;cursor:pointer}
+.coach-line .warmup-skip:hover{background:#ffe9b0}
+@media(max-width:560px){.coach-line:has(.warmup-tag){flex-wrap:wrap;row-gap:4px;padding:6px 10px}.coach-line:has(.warmup-tag) img{display:none}.coach-line:has(.warmup-tag) span{order:3;flex-basis:100%;font-size:.92em}.coach-line .warmup-skip{margin-inline-start:auto;min-height:28px}}
