@@ -9,6 +9,9 @@ const SIZES={
   'wide-cover-1280x720':{w:1280,h:720,...wide},
   'share-1200x630':{w:1200,h:630,...wide,out:path.join(ROOT,'assets/ui/share.jpg')},
   'banner-1024x500':{w:1024,h:500,...wide,art:[[.5,.42],1,[.33,.52,.7,.58]],logo:[.33,.34,.38],rib:[.33,.72,.44],seats:[.33,.89],p:14},
+  // Y8 promo slots (its reviewers asked for the game card look there).
+  'y8/promo-landscape-1':{w:1920,h:1080,...wide},
+  'y8/promo-portrait-1':{w:1080,h:1920,art:[[.80,.5],1,[.5,.5,.7,.6]],logo:[.5,.38,.86],rib:[.5,.645,.92],seats:[.5,.76],p:15},
   'itch-cover-630x500':{w:630,h:500,art:[[.74,.46],1.02,[.5,.56,.72,.58]],logo:[.5,.32,.60],rib:[.5,.74,.82],seats:[.5,.90],p:14},
   'y8/card-760x570':{w:760,h:570,art:[[.74,.46],1,[.5,.56,.72,.58]],logo:[.5,.32,.58],rib:[.5,.74,.80],seats:[.5,.90],p:14},
 };

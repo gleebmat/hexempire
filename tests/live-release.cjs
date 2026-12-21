@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
 (async()=>{const b=await chromium.launch();try{
  const p=await b.newPage({viewport:{width:1440,height:900}}),errors=[];p.on('pageerror',e=>errors.push(e.message));
  const ready=async()=>{await p.locator('[data-a=play]').waitFor();await p.evaluate(()=>document.fonts.ready);};
- const response=await p.addInitScript(()=>{window.HEX_TEST_NO_INVITE=true});await p.goto('https://hexempire-game.web.app/',{waitUntil:'domcontentloaded',timeout:60000});await ready();assert.equal(response.status(),200);assert.equal(await p.title(),'HexEmpire');
+ await p.addInitScript(()=>{window.HEX_TEST_NO_INVITE=true});const response=await p.goto('https://hexempire-game.web.app/game.html',{waitUntil:'domcontentloaded',timeout:60000});await ready();assert.equal(response.status(),200);assert.equal(await p.title(),'HexEmpire');
  assert.equal(await p.evaluate(()=>getCfg().projectId),'hexempire-game');
  assert.equal((await p.request.get('https://hexempire-game.web.app/assets/ui/favicon.svg')).status(),200);
  await p.evaluate(()=>{S.set('hx',{n:'Release check',a:'p01'});S.set('hxg',{d:0,guide:{offered:true,tips:{quests:true,shop:true,glory:true}}})});await p.reload({waitUntil:'domcontentloaded'});await ready();await p.locator('[data-a=play]').click();

@@ -22,6 +22,8 @@ Prepared 13 December 2026, rewritten on 14 December 2026: online play comes firs
 
 **16 December 2026:** website and itch.io carry the update with the visit counter and the 15-second bot wait (CrazyGames and Y8 keep their submitted builds until their reviews end). itch.io lists server-based online for 1-4 players in 11 languages. The "Play online" covers (`scripts/build-online-covers.cjs`) are on itch.io, the website share picture and the Y8 game card. CrazyGames covers stay title-only, because its rules allow no other text. Y8 list thumbnails must show gameplay.
 
+**21 December 2026:** CrazyGames turned the game down ("criteria not met": overall quality not yet at their level); a new submission needs clear improvements and is possible again from 10 January 2027 (holiday pause for developers without a launched game). Y8 asked for changes to the media only: screenshots must show the match itself, promos should look like the game card. Done: six match screenshots per slot, the "Play online" promos, sent back for review with build 003. itch.io page got a banner (`itch-banner-1280x170.jpg`) so itch's Follow/Collection buttons no longer cover the game on laptop screens.
+
 Files in this folder:
 
 | File | Use |

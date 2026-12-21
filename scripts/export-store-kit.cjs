@@ -38,10 +38,9 @@ async function y8(browser){
   for(const [name,viewport] of [['wide',{width:1280,height:720}],['standard',{width:960,height:720}]]){
     const {page,context}=await open(browser,viewport,{deviceScaleFactor:2}),shot=async(id,fn,arg)=>{await page.evaluate(fn,arg);await page.waitForTimeout(1900);await page.screenshot({path:path.join(dir,name+'-'+id+'.png')})};
     await shot('1-placing',advance,{n:0,rounds:8,phase:'place'});await shot('2-auction',advance,{n:0,rounds:7,phase:'bid'});
-    await shot('3-victory',advance,{n:3,rounds:5,phase:'end'});await shot('5-results',advance,{n:0,rounds:7,phase:'res'});
-    await page.reload();await page.evaluate(()=>document.fonts.ready);await page.locator('[data-a=play]').click();
-    await shot('4-conquest',()=>conquestScreen(8));
-    await page.evaluate(()=>{A.inventory();chestInfo(4)});await page.locator('#treasure-dialog [data-open-chest="4"]').first().click();await page.waitForTimeout(600);await shot('6-treasure',()=>{});
+    // Y8 takes only the match itself (no menus, maps, results or reward screens): more moments from battles in other lands.
+    await page.evaluate(()=>{Fortune.conquestOpen=()=>true});
+    for(const[id,arg]of[['3-placing-land',{n:9,rounds:4,phase:'place'}],['4-auction-land',{n:13,rounds:3,phase:'bid'}],['5-placing-late',{n:17,rounds:5,phase:'place'}],['6-auction-early',{n:21,rounds:2,phase:'bid'}]])await shot(id,advance,arg);
     await context.close();
   }
 }
