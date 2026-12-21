@@ -119,7 +119,7 @@ login(){sessionStorage.setItem('y8',1);user={pid:55,nickname:'LadyOfY8'};setTime
     // CrazyGames: a guest plays online at once; signing in on the site brings the progress along.
     const crazy=await visit(unpack('crazygames-basic'),{size:{width:800,height:450}});
     assert.equal(await crazy.locator('[data-a=choice],.google-signin').count(),0,'no outside sign-in');
-    await crazy.locator('[data-a=qm]').click();await crazy.locator('#qs').waitFor();await crazy.locator('[data-a=qcancel]').click();await declineTour(crazy);
+    await crazy.evaluate(()=>S.set('hxwarm',true));await crazy.locator('[data-a=qm]').click();await crazy.locator('#qs').waitFor();await crazy.locator('[data-a=qcancel]').click();await declineTour(crazy);
     const guest=await crazy.evaluate(()=>acc.uid);put('users/'+guest+'/pr/d',555);
     await Promise.all([crazy.waitForNavigation(),crazy.locator('.keep-progress').click()]);
     await crazy.waitForFunction(()=>window.acc!==0&&typeof acc!=='undefined'&&acc?.uid==='cg-77'&&scr==='title');
@@ -132,7 +132,7 @@ login(){sessionStorage.setItem('y8',1);user={pid:55,nickname:'LadyOfY8'};setTime
 
     // Y8: guest play first, then the Y8 button; whoever is signed in on Y8 is recognised at the start.
     const y8=await visit(unpack('y8'));assert.equal(await y8.evaluate(()=>y8App),'6b1f1e5ad2338c4cb7d63d3a');
-    await y8.locator('[data-a=qm]').click();await y8.locator('#qs').waitFor();await y8.locator('[data-a=qcancel]').click();await declineTour(y8);
+    await y8.evaluate(()=>S.set('hxwarm',true));await y8.locator('[data-a=qm]').click();await y8.locator('#qs').waitFor();await y8.locator('[data-a=qcancel]').click();await declineTour(y8);
     await y8.locator('.keep-progress').click();await y8.waitForFunction(()=>acc?.uid==='y8-55'&&scr==='cards');assert.equal(await y8.locator('.mtop .pn2').innerText(),'LadyOfY8');
     await y8.evaluate(()=>{sessionStorage.removeItem('fake-user')});await y8.reload();await y8.waitForFunction(()=>typeof acc!=='undefined'&&acc?.uid==='y8-55'&&scr==='title');assert.deepEqual(await y8.evaluate(()=>calls),['custom']);
     await y8.locator('[data-a=cup]').click();await y8.waitForFunction(()=>scr==='cup');await y8.close();

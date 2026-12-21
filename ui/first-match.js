@@ -41,3 +41,27 @@ finalCourt=function(){
   return html.replace(/<button class="pri" data-a="(battleNext|battleRetry)">/,'<button data-a="$1">')
     .replace('<footer>','<footer><button class="pri" data-a="qm">'+iconSVG('crown',20)+' '+gameText('Find rivals online')+'</button>');
 };
+
+/* A calmer first round of the guided battle: the star goals wait until round 2, the round ribbon
+   does not cover the list while the first hint speaks, and the percentage column is explained once. */
+addPhrases(`
+The % is how much of your bid you pay for the tile you get.|百分比表示你为得到的地块支付出价的多少。|% बताता है कि मिली टाइल के लिए आप अपनी बोली का कितना हिस्सा चुकाते हैं।|El % indica qué parte de tu puja pagas por la casilla que recibes.|النسبة تبيّن كم تدفع من مزايدتك مقابل القطعة التي تحصل عليها.|Le % indique la part de votre enchère payée pour la tuile obtenue.|% দেখায় পাওয়া টাইলের জন্য আপনার দরের কতটা দিতে হয়।|O % mostra quanto do seu lance você paga pela peça que recebe.|% — какую часть ставки вы платите за полученную плитку.|% menunjukkan berapa bagian tawaranmu yang dibayar untuk petak yang didapat.
+`);
+phraseTable.get('the % is how much of your bid you pay for the tile you get.').de='Das % zeigt, wie viel deines Gebots du für das erhaltene Plättchen zahlst.';
+const renderBeforeCalm=render;
+render=function(...args){
+  const out=renderBeforeCalm(...args);
+  const calm=!!(G?.coach&&G.round===1&&scr==='game');
+  $('#gv')?.classList.toggle('first-round',calm);
+  if(calm)document.querySelector('.round-ribbon')?.remove();
+  return out;
+};
+const coachBeforeCalm=showCoach;
+showCoach=function(){
+  coachBeforeCalm();
+  const line=app.querySelector('.coach-line span');
+  if(line&&G?.round===1&&G.phase==='bid'&&coachStep==='Now set your bid. The highest bid chooses first.'){
+    line.querySelector('.coach-goal')?.remove();
+    line.insertAdjacentHTML('beforeend','<small class="coach-goal">'+gameText('The % is how much of your bid you pay for the tile you get.')+'</small>');
+  }
+};

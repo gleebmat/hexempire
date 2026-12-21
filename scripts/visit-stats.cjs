@@ -23,7 +23,7 @@ function merge(a,b){for(const[k,v]of Object.entries(b)){if(v&&typeof v==='object
   const days=+process.argv[2]||14,from=new Date(Date.now()-(days-1)*864e5).toISOString().slice(0,10);
   const r=await fetch(url+'/stats.json?orderBy="$key"&startAt="'+from+'"',{headers});if(!r.ok)throw Error('Could not read counts: '+r.status);
   const data=await r.json()||{},sites=['web','itch','crazygames','y8','android'],sum={};
-  console.log('day        '+sites.map(s=>s.padEnd(12)).join('')+'   (opened / online games / cup games)');
-  for(const[d,v]of Object.entries(data).sort()){console.log(d+' '+sites.map(s=>{const x=v[s]||{};for(const e of['open','online','cup'])(sum[s]||={})[e]=(sum[s][e]||0)+(x[e]||0);return `${x.open||0}/${x.online||0}/${x.cup||0}`.padEnd(12)}).join(''))}
-  console.log('total      '+sites.map(s=>{const x=sum[s]||{};return `${x.open||0}/${x.online||0}/${x.cup||0}`.padEnd(12)}).join(''));
+  console.log('day        '+sites.map(s=>s.padEnd(14)).join('')+'   (opened / online / cup / first match started / first match finished)');
+  for(const[d,v]of Object.entries(data).sort()){console.log(d+' '+sites.map(s=>{const x=v[s]||{};for(const e of['open','online','cup','first','firstend'])(sum[s]||={})[e]=(sum[s][e]||0)+(x[e]||0);return `${x.open||0}/${x.online||0}/${x.cup||0}/${x.first||0}/${x.firstend||0}`.padEnd(14)}).join(''))}
+  console.log('total      '+sites.map(s=>{const x=sum[s]||{};return `${x.open||0}/${x.online||0}/${x.cup||0}/${x.first||0}/${x.firstend||0}`.padEnd(14)}).join(''));
 })().catch(e=>{console.error(e.message);process.exitCode=1});

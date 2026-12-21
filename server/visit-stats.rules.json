@@ -7,7 +7,7 @@
         "$site": {
           ".validate": "$site.matches(/^(web|itch|crazygames|y8|android)$/)",
           "$event": {
-            ".write": "$event.matches(/^(open|online|cup)$/)",
+            ".write": "$event.matches(/^(open|online|cup|first|firstend)$/)",
             ".validate": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
           }
         }

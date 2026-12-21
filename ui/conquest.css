@@ -592,3 +592,4 @@ body:not(:has(#gv)) .round-ribbon{display:none}
 .coach-line .warmup-skip{flex:none;min-height:30px;padding:3px 12px;border-radius:15px;border:1.5px solid #a77a35;background:#fff6dc;color:#5a3716;font:600 .72em/1.2 Georgia,serif;cursor:pointer}
 .coach-line .warmup-skip:hover{background:#ffe9b0}
 @media(max-width:560px){.coach-line:has(.warmup-tag){flex-wrap:wrap;row-gap:4px;padding:6px 10px}.coach-line:has(.warmup-tag) img{display:none}.coach-line:has(.warmup-tag) span{order:3;flex-basis:100%;font-size:.92em}.coach-line .warmup-skip{margin-inline-start:auto;min-height:28px}}
+#gv.first-round .goal-tracker{display:none}

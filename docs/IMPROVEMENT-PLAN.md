@@ -53,3 +53,7 @@ This plan is based on playing the game as a brand-new player (21 December 2026),
 3. Faster online matches (4).
 4. Feel (5) and the two new counts (6).
 5. Test on phone and laptop sizes, publish on the website and itch.io, watch the counts for a week, then submit to CrazyGames as a new submission from 10 January 2027.
+
+## Status (21 December 2026)
+
+All six steps are built (ui/first-match.js, ui/match-feel.js, ui/visit-stats.js) and live on the website and itch.io. The suggested first bid was left out: the warm-up hint already asks for a bid and now explains the percentage column. `node scripts/visit-stats.cjs` shows the new first-match counts.
