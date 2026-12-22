@@ -29,7 +29,7 @@ c.innerHTML=`<img id="bg" src="${q.get('bg')}"><img id="logo" src="../brand/logo
 <path d="M960 120 L830 105 L825 205 L960 220 L915 168Z" fill="url(#tail)" stroke="#2a0606" stroke-width="5"/>
 <path d="M120 75 Q500 15 880 75 L880 190 Q500 130 120 190Z" fill="url(#red)" stroke="url(#trim)" stroke-width="9"/>
 <path d="M135 92 Q500 34 865 92 M135 174 Q500 116 865 174" fill="none" stroke="#f3c768" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".8"/>
-<text font-family="Cinzel" font-weight="800" font-size="96" letter-spacing="6" text-anchor="middle" fill="url(#gold)" stroke="#3a0a04" stroke-width="7" paint-order="stroke" dy="2"><textPath href="#arc" startOffset="50%">PLAY ONLINE</textPath></text>
+<text font-family="Cinzel" font-weight="800" font-size="${L.text?68:96}" letter-spacing="${L.text?2:6}" text-anchor="middle" fill="url(#gold)" stroke="#3a0a04" stroke-width="7" paint-order="stroke" dy="2"><textPath href="#arc" startOffset="50%">${L.text||'PLAY ONLINE'}</textPath></text>
 </svg>${L.seats?`<div id="seats">${[1,3,4,6].map(i=>`<div class="seat" style="background-image:url(../../assets/ui/portraits/p0${i}.webp)"></div>`).join('')}</div>`:''}
 ${L.tag?`<div id="tag">${L.tag}</div>`:''}`;
 const logo=c.querySelector('#logo');at(logo,L.logo[0],L.logo[1]).style.width=L.logo[2]*W+'px';

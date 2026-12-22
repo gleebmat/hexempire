@@ -65,7 +65,7 @@ Bid for land against real rulers, build your kingdom and win the crown.
 
 ## Steps
 
-1. Look at `node scripts/visit-stats.cjs 30`: how many new players finished their first match? If most stop early, improve that before submitting.
+1. Look at `node scripts/visit-stats.cjs 30`: how many new players finished their first match? If most stop early, improve that before submitting. With only a handful of visitors the numbers say little; in that case watch two or three friends play their first match instead.
 2. Rebuild with `python scripts/prepare-web-release.py`, so the newest version goes in.
 3. **You:** sign in at developer.crazygames.com and start a new submission. Read the agreement yourself; the first submission used the non-exclusive option.
 4. Fill in the form with the texts above, and add the covers and videos. **You:** drop the zip into the upload box.
@@ -75,4 +75,4 @@ Bid for land against real rulers, build your kingdom and win the crown.
 
 ## Open risk: the name
 
-CrazyGames says a name should not be easily confused with other games, and it already hosts the well-known "Hex Empire" from 2009. The owner decided on 13 December 2026 to keep HexEmpire. If a reviewer objects, a subtitle such as "HexEmpire: Crown Auction" is ready to offer (the covers would then need that title).
+CrazyGames says a name should not be easily confused with other games, and it already hosts the well-known "Hex Empire" from 2009. The owner decided on 13 December 2026 to keep HexEmpire. If a reviewer objects, the backup name is "HexEmpire: Crown Auction". Its three covers are ready in the `subtitle` folder. The preview videos open with the normal cover, so they would need a new cut with `scripts/cut-store-videos.py`.

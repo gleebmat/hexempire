@@ -14,10 +14,14 @@ const SIZES={
   'y8/promo-portrait-1':{w:1080,h:1920,art:[[.80,.5],1,[.5,.5,.7,.6]],logo:[.5,.38,.86],rib:[.5,.645,.92],seats:[.5,.76],p:15},
   'itch-cover-630x500':{w:630,h:500,art:[[.74,.46],1.02,[.5,.56,.72,.58]],logo:[.5,.32,.60],rib:[.5,.74,.82],seats:[.5,.90],p:14},
   'y8/card-760x570':{w:760,h:570,art:[[.74,.46],1,[.5,.56,.72,.58]],logo:[.5,.32,.58],rib:[.5,.74,.80],seats:[.5,.90],p:14},
+  // Backup title for CrazyGames, only if a reviewer objects to the name: HexEmpire: Crown Auction. The ribbon is part of the title.
+  'subtitle/crazygames-cover-landscape-1920x1080':{w:1920,h:1080,art:[[.5,.5],1,[.33,.5,.62,.5]],logo:[.335,.41,.47],rib:[.335,.83,.5],text:'CROWN AUCTION'},
+  'subtitle/crazygames-cover-portrait-800x1200':{w:800,h:1200,art:[[.80,.5],1,[.5,.72,.62,.52]],logo:[.5,.61,.86],rib:[.5,.885,.94],text:'CROWN AUCTION'},
+  'subtitle/crazygames-cover-square-800x800':{w:800,h:800,art:[[.80,.42],1.06,[.5,.66,.6,.5]],logo:[.5,.50,.72],rib:[.5,.86,.88],text:'CROWN AUCTION'},
 };
 const only=process.argv[2];
 (async()=>{
-  fs.mkdirSync(BG,{recursive:true});
+  fs.mkdirSync(BG,{recursive:true});fs.mkdirSync(path.join(KIT,'subtitle'),{recursive:true});
   const jobs=Object.entries(SIZES).filter(([n])=>!only||n.includes(only));
   const py=`import sys,json;sys.path.insert(0,'scripts');from importlib import import_module as m;c=m('build-covers').cover
 for n,w,h,a in json.loads(sys.argv[1]):c((w,h),tuple(a[0]),a[1],None,tuple(a[2])).save(sys.argv[2]+'/'+n.replace('/','-')+'.jpg',quality=95)`;
@@ -25,7 +29,7 @@ for n,w,h,a in json.loads(sys.argv[1]):c((w,h),tuple(a[0]),a[1],None,tuple(a[2])
   const browser=await chromium.launch(),page=await browser.newPage();
   for(const[n,s]of jobs){
     await page.setViewportSize({width:s.w,height:s.h});
-    const l={logo:s.logo,rib:s.rib,seats:s.seats,p:s.p,tag:s.tag||'',t:s.t||4,tagAt:s.tagAt};
+    const l={logo:s.logo,rib:s.rib,seats:s.seats,p:s.p,tag:s.tag||'',t:s.t||4,tagAt:s.tagAt,text:s.text};
     const url='file:///'+path.join(ROOT,'marketing/cover/online-cover.html').replace(/\\/g,'/')+`?w=${s.w}&h=${s.h}&bg=${encodeURIComponent('../../output/cover-bg/'+n.replace('/','-')+'.jpg')}&l=${encodeURIComponent(JSON.stringify(l))}`;
     await page.goto(url);await page.waitForSelector('body[data-ready]');
     const out=s.out||path.join(KIT,n+'.jpg');
