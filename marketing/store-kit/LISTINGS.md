@@ -105,6 +105,8 @@ Play online against real rulers: bid for land, build your kingdom and win the da
 
 ## CrazyGames (Basic Launch)
 
+> **New submission from 10 January 2027:** use the texts, files and steps in [CRAZYGAMES-SUBMISSION.md](CRAZYGAMES-SUBMISSION.md). The section below is the first submission.
+
 **Game name:** HexEmpire
 
 > Important: CrazyGames already hosts a different, well-known 2009 game called **Hex Empire**. Their [gameplay requirements](https://docs.crazygames.com/requirements/gameplay/) ask for an original game name, so the name may be questioned. The owner decided on 13 December 2026 to keep **HexEmpire**. If a reviewer asks for a change, offer a subtitle such as “HexEmpire: Crown Auction”.

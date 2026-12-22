@@ -13,5 +13,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await p.evaluate(()=>{for(let k=0;k<30&&G.phase!=='end';k++){if(G.phase==='bid'){G.bidv=5;lock()}else if(G.phase==='res')toPlace();else if(G.phase==='place'){const m=me(),x=best(m,G.hold,0);if(x.m){put(m,G.hold,...x.m);m.placed=G.hold}m.done=1;fin()}else if(G.phase==='sum')afterSum();stop()}render()});
   await p.locator('footer button.pri[data-a=qm]').waitFor();
   assert.equal(await p.evaluate(()=>newRuler()),false,'the warm-up is offered only once');
+  // The smallest portal frame: every number on land is at least 11 px, before and after a resize.
+  await p.evaluate(()=>{localStorage.clear()});await p.setViewportSize({width:800,height:450});await p.reload();await p.locator('[data-a=qm]').click();await p.locator('.corner-number').first().waitFor();await p.waitForTimeout(700);
+  const least=()=>p.evaluate(()=>Math.min(...[...document.querySelectorAll('#gv .corner-number text')].map(t=>t.getAttribute('font-size')*t.getScreenCTM().a)));
+  assert.ok(await least()>=10.95,'readable land numbers at 800x450');
+  await p.setViewportSize({width:1280,height:720});await p.waitForTimeout(500);assert.ok(await least()>=10.95);
   assert.deepEqual(bad,[]);console.log('Passed: the first "Play online" is a skippable guided warm-up with the goal, ending in "Find rivals online", shown once; calmer first round and shorter online turns.');
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});

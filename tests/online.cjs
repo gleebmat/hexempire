@@ -61,7 +61,10 @@ login(){sessionStorage.setItem('y8',1);user={pid:55,nickname:'LadyOfY8'};setTime
   const temp=[],unpack=name=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'hx-online-'));temp.push(dir);execFileSync('python',['-c','import sys,zipfile;zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])',path.resolve('output/HexEmpire-'+name+'.zip'),dir]);return serve(dir)};
   const bad=[];
   // The tour that newcomers are offered in the menu is declined.
-  const declineTour=async p=>{await p.locator('#ruler-guide').waitFor();await p.keyboard.press('Escape');await p.locator('#ruler-guide').waitFor({state:'detached'})};
+  const declineTour=async p=>{await p.locator('#ruler-guide').waitFor();await p.keyboard.press('Escape');
+    // CrazyGames keeps Escape for its own fullscreen, so the window stays until its button is used.
+    if(await p.evaluate(()=>window.HEXDOMINO_PORTAL?.provider==='crazygames')){assert.equal(await p.locator('#ruler-guide').count(),1);await p.locator('[data-guide-skip]').click()}
+    await p.locator('#ruler-guide').waitFor({state:'detached'})};
   async function visit(base,{size={width:1280,height:720}}={}){
     const c=await b.newContext({viewport:size,locale:'en-US',reducedMotion:'reduce'}),p=await c.newPage();p.on('pageerror',e=>bad.push(e.message));
     await p.exposeFunction('dbGet',at);await p.exposeFunction('dbPut',(k,v)=>{put(k,v)});

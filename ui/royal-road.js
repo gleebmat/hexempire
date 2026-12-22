@@ -157,10 +157,10 @@ function celebrate(anchor){
   for(let i=0;i<70;i++){const s=document.createElement('i');s.style.cssText='--x:'+(Math.random()*2-1).toFixed(2)+';--r:'+Math.floor(Math.random()*720)+'deg;--d:'+(900+Math.random()*1300|0)+'ms;--delay:'+(Math.random()*250|0)+'ms;left:'+(30+Math.random()*40)+'%;background:'+colors[i%colors.length];box.append(s)}
   (anchor?.closest('section')||document.body).append(box);setTimeout(()=>box.remove(),2800);
 }
-function coinShower(rect,count){
+function coinShower(rect,count,icon='doubloon',reach=1){
   if(quietMotion()||!rect)return;
-  for(let i=0;i<count;i++){const c=document.createElement('span');c.className='coin-fly';c.innerHTML=iconSVG('doubloon',22);
-    c.style.cssText='left:'+(rect.left+rect.width/2)+'px;top:'+(rect.top)+'px;--dx:'+((Math.random()*2-1)*140|0)+'px;--dy:'+(-80-Math.random()*160|0)+'px;--delay:'+(i*35)+'ms';
+  for(let i=0;i<count;i++){const c=document.createElement('span');c.className='coin-fly';c.innerHTML=iconSVG(icon,22);
+    c.style.cssText='left:'+(rect.left+rect.width/2)+'px;top:'+(rect.top)+'px;--dx:'+((Math.random()*2-1)*140*reach|0)+'px;--dy:'+((-80-Math.random()*160)*reach|0)+'px;--delay:'+(i*35)+'ms';
     document.body.append(c);setTimeout(()=>c.remove(),1400+i*35)}
 }
 function floatText(rect,text){
